@@ -17,7 +17,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | F03 | `labels.py` | Ferri | F1 · 22 Nov | done | LABELS, SEEN/UNSEEN(_IDX), NUM_LABELS | §13.2 |
 | F04 | Split per pasien + filter unseen + `data_stats.json` | Ferri | F1 · 22 Nov | done | `scripts/make_splits.py`; train 73.901 / val 7.904 / test 25.596 citra, assert pasien bocor lolos | §13.2 |
 | F05 | `dataset.py` | Ferri | F1 · 22 Nov | done | `CXRDataset`/`make_loader`, `frac` untuk smoke; diuji di kernel Kaggle: semua 107.401 file ada, batch 64×3×224×224 | §13.2 |
-| F06 | `model.py` (ZSL + supervised) | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F06 | `model.py` (ZSL + supervised) | Ferri | F1 · 22 Nov | done | `ZSLModel` (DenseNet-121/ResNet50, τ 0.07, bias), `SupervisedModel`, `build_model`; forward 2×14 diuji di Kaggle | §13.2 |
 | F07 | `losses.py` (BCE, ASL) | Ferri | F1 · 22 Nov | done | `BCELoss`, `AsymmetricLoss`, `build_loss`; hanya kolom seen, gradien unseen = 0 (diuji di Kaggle) | §13.2 |
 | F08 | `train.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
 | F09 | `evaluate.py` (metrik, bootstrap, paired bootstrap) | Ferri | F1 · 22 Nov | todo | | §13.2 |
