@@ -30,7 +30,8 @@ Angka **hanya** dari `results/<run_id>/metrics.json` dan `config.yaml`. Jangan m
      lemah. CI overlap → jangan klaim "lebih baik".
    - Label unseen dengan perubahan terbesar; posisi H relatif terhadap E09 dan E08.
    - Red flags: mAUROC_U ≈ 0,5 (tidak lebih baik dari acak), best_epoch = 1 atau = epoch maksimum,
-     val dan test mAUROC_S berselisih > 0,03, error/NaN di log.txt (cukup grep `error|nan|warn` dari `log.txt`, jangan baca seluruhnya).
+     val dan test mAUROC_S berselisih > 0,03, error/NaN di log.txt (cukup grep `error|nan|warn` dari `log.txt`, jangan baca seluruhnya),
+     `checkpoint_link.txt` masih berisi path `/kaggle/working` (harus URL Kaggle Dataset `<run_id>`; smoke dikecualikan).
 5. **Implikasi** dan **Catatan untuk laporan**: keputusan konkret untuk run berikutnya (mis. teks/loss
    mana yang dipakai E10–E13) dan 1–2 kalimat siap kutip.
 6. **summary.md**: tambahkan **satu baris** di akhir tabel (append; jangan membaca folder lain). Jika

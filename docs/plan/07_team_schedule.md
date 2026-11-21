@@ -44,6 +44,7 @@ python -m common.train --config configs/<nama>/<ID>.yaml
 2. Jangan mengubah isi `common/` maupun config. Jika perlu perubahan (mis. batch size karena memori), laporkan ke Ferri.
 3. Jika run gagal, kirim `log.txt` ke grup; lanjutkan dari checkpoint terakhir setelah diperbaiki.
 4. Setelah selesai, push `results/<run_id>/` (config, `metrics.json`, `scores_val.npy`, `scores_test.npy`, `log.txt`, `checkpoint_link.txt`).
+   Checkpoint `/kaggle/working` hilang setelah sesi: simpan output kernel sebagai Kaggle Dataset private bernama `<run_id>` dan tulis URL dataset itu di `checkpoint_link.txt`.
 5. Update singkat di grup: run mana yang berjalan, perkiraan selesai, dan hambatan.
 
 ### 13.5 Pembagian analisis dan laporan (Fase 2–3)

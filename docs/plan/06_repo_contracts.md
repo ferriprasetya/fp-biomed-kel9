@@ -53,7 +53,7 @@ results/<run_id>/
 ├── scores_val.npy       # N_val × 14
 ├── scores_test.npy      # N_test × 14
 ├── log.txt
-└── checkpoint_link.txt  # tautan ke checkpoint (Kaggle/Drive)
+└── checkpoint_link.txt  # URL Kaggle Dataset private <run_id> berisi best.pt (bukan path /kaggle/working)
 ```
 
 Penamaan `run_id`: `E05_T3_bce_densenet121_s42`.
