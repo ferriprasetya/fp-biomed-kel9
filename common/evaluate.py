@@ -2,8 +2,9 @@
 
 Semua fungsi menerima y (N × 14, 0/1) dan skor (N × 14, probabilitas) berurutan labels.py.
 - mAUROC_S / mAUROC_U: rata-rata AUROC seen (10) / unseen (4); H = harmonic mean keduanya.
-- zsl_mAUROC_U: setting ZSL, kandidat hanya 4 unseen → skor dinormalisasi softmax antar 4 unseen.
-- P/R/F1@k: GZSL top-k dari 14 penyakit per citra, micro-average.
+- zsl_mAUROC_U (sekunder): setting ZSL, kandidat hanya 4 unseen → softmax atas logit antar 4 unseen.
+- P/R/F1@k: GZSL top-k dari 14 penyakit per citra, micro-average; `gzsl_at_k_findings` sama tetapi hanya
+  citra dengan ≥ 1 label (pembanding kasar Hayat dkk., yang tampaknya membuang No Finding).
 - Label tanpa positif (mis. subset smoke) → AUROC NaN, rata-rata pakai nanmean.
 """
 import numpy as np
@@ -23,7 +24,9 @@ def harmonic(S, U):
 
 
 def zsl_scores(s):
-    e = np.exp(s[:, UNSEEN_IDX] - s[:, UNSEEN_IDX].max(1, keepdims=True))
+    p = np.clip(s[:, UNSEEN_IDX], 1e-7, 1 - 1e-7)
+    z = np.log(p / (1 - p))  # skor tersimpan = sigmoid → kembalikan ke logit sebelum softmax
+    e = np.exp(z - z.max(1, keepdims=True))
     return e / e.sum(1, keepdims=True)
 
 
@@ -67,6 +70,7 @@ def test_metrics(y, s, n_boot=N_BOOT):
         "mAUROC_S_ci": ci[0].tolist(), "mAUROC_U_ci": ci[1].tolist(), "H_ci": ci[2].tolist(),
         "zsl_mAUROC_U": float(np.nanmean(per_label(roc_auc_score, y[:, UNSEEN_IDX], zsl_scores(s)))),
         "gzsl_at_k": {f"k{k}": topk_prf(y, s, k) for k in (2, 3)},
+        "gzsl_at_k_findings": {f"k{k}": topk_prf(y[y.sum(1) > 0], s[y.sum(1) > 0], k) for k in (2, 3)},
         "mAP": float(np.nanmean(per_label(average_precision_score, y, s))),
     }
 
@@ -105,11 +109,15 @@ if __name__ == "__main__":
     assert abs(r["mAUROC_S"] - 0.5) < 0.03 and abs(r["mAUROC_U"] - 0.5) < 0.05, r
     assert r["mAUROC_U_ci"][0] < r["mAUROC_U"] < r["mAUROC_U_ci"][1]
     assert set(m) == {"auroc", "mAUROC_S", "mAUROC_U", "H", "mAUROC_S_ci", "mAUROC_U_ci", "H_ci",
-                      "zsl_mAUROC_U", "gzsl_at_k", "mAP"} and list(m["auroc"]) == LABELS
+                      "zsl_mAUROC_U", "gzsl_at_k", "gzsl_at_k_findings", "mAP"} and list(m["auroc"]) == LABELS
     pb = paired_bootstrap(y, perfect, rand, n_boot=50)
     assert pb["delta"] > 0.4 and pb["ci"][0] > 0 and pb["p_le_0"] == 0, pb
     yk = np.zeros((1, 14), int); yk[0, [0, 1]] = 1
     assert topk_prf(yk, np.arange(14)[::-1][None].astype(float), 2) == {"P": 1.0, "R": 1.0, "F1": 1.0}
+    yf = np.zeros((2, 14), int); yf[1, [0, 1]] = 1  # baris 0 = No Finding
+    sf = np.tile(np.arange(14)[::-1].astype(float), (2, 1))
+    mf = test_metrics(yf, sf, n_boot=2)
+    assert mf["gzsl_at_k"]["k2"]["P"] == 0.5 and mf["gzsl_at_k_findings"]["k2"]["P"] == 1.0, mf
     y1 = y.copy(); y1[:, 13] = 0  # label tanpa positif → NaN, tidak merusak rata-rata
     assert np.isnan(test_metrics(y1, rand, n_boot=10)["auroc"]["Hernia"])
     print("evaluate OK", {k: round(r[k], 3) for k in ["mAUROC_S", "mAUROC_U", "H", "zsl_mAUROC_U", "mAP"]})

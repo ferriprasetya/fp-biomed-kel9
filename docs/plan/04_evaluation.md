@@ -15,7 +15,9 @@
 | **mAUROC-S** | Rata-rata AUROC 10 penyakit seen | Utama |
 | **mAUROC-U** | Rata-rata AUROC 4 penyakit unseen | **Metrik kunci RQ1** |
 | **H** | Harmonic mean: `2·S·U / (S + U)` | Utama untuk GZSL |
-| **P@k, R@k, F1@k** (k = 2, 3) | Presisi, recall, F1 dari k prediksi teratas per citra (GZSL, 14 penyakit) | Sekunder; tidak butuh threshold; sebanding dengan Hayat dkk. |
+| **P@k, R@k, F1@k** (k = 2, 3) | Presisi, recall, F1 dari k prediksi teratas per citra (GZSL, 14 penyakit) | Sekunder; tidak butuh threshold; micro-average (definisi "overall" Hayat dkk.). Test resmi memuat ±39% citra No Finding (selalu 0 hit) |
+| **P@k, R@k, F1@k findings** | Sama, tetapi hanya citra dengan ≥ 1 label (`gzsl_at_k_findings`) | Sekunder; pembanding kasar Hayat dkk., yang tampaknya membuang No Finding (45.742 citra, hlm. 8) |
+| **zsl_mAUROC_U** | AUROC 4 unseen dengan kandidat hanya unseen (softmax atas logit antar 4 unseen) | Sekunder; tidak dilaporkan Hayat dkk., bukan pembanding literatur |
 | **mAP** | Mean average precision per penyakit | Sekunder; sensitif terhadap ketimpangan kelas |
 
 Threshold tetap **tidak** dipakai untuk penyakit unseen, karena menentukannya butuh label unseen. P/R/F1@k dipakai sebagai pengganti.

@@ -71,6 +71,7 @@ Contoh `metrics.json`:
     "mAUROC_S_ci": [0.77, 0.79], "mAUROC_U_ci": [0.61, 0.65], "H_ci": [0.69, 0.71],
     "zsl_mAUROC_U": 0.64,
     "gzsl_at_k": {"k2": {"P": 0.0, "R": 0.0, "F1": 0.0}, "k3": {"P": 0.0, "R": 0.0, "F1": 0.0}},
+    "gzsl_at_k_findings": {"k2": {"P": 0.0, "R": 0.0, "F1": 0.0}, "k3": {"P": 0.0, "R": 0.0, "F1": 0.0}},
     "mAP": 0.0
   },
   "train_time_min": 0

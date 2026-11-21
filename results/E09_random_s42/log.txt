@@ -1,0 +1,2 @@
+E09_random_s42: uniform random scores, seed 42, 77.8s
+val mAUROC_S 0.4940 | test S 0.5003 U 0.4867 H 0.4934
