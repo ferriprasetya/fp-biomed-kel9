@@ -20,7 +20,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | F06 | `model.py` (ZSL + supervised) | Ferri | F1 · 22 Nov | done | `ZSLModel` (DenseNet-121/ResNet50, τ 0.07, bias), `SupervisedModel`, `build_model`; forward 2×14 diuji di Kaggle | §13.2 |
 | F07 | `losses.py` (BCE, ASL) | Ferri | F1 · 22 Nov | done | `BCELoss`, `AsymmetricLoss`, `build_loss`; hanya kolom seen, gradien unseen = 0 (diuji di Kaggle) | §13.2 |
 | F08 | `train.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
-| F09 | `evaluate.py` (metrik, bootstrap, paired bootstrap) | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F09 | `evaluate.py` (metrik, bootstrap, paired bootstrap) | Ferri | F1 · 22 Nov | done | `build_metrics` (schema §12.3), `bootstrap_ci`, `paired_bootstrap`; zsl_mAUROC_U = softmax antar 4 unseen; self-check sintetis lolos | §13.2 |
 | F10 | Teks T1 + T2 (`sources.csv`) | Ferri | F1 · 22 Nov | done | T2: DO 5, MeSH 5, NCIt 3, HPO 1 (RadLex tidak tersedia via OLS); verbatim, perlu review tim | §13.2 |
 | F11 | `encode_text.py` + embedding T1/T2 | Ferri | F1 · 22 Nov | done | 14×768 L2; cos antarkelas tinggi (T1 mean 0.95, T2 mean 0.98), sifat mean pooling BERT, pantau di A03 | §13.2 |
 | F12 | Config E01–E04, E07–E09 + `base.yaml` | Ferri | F1 · 22 Nov | todo | | §13.2 |
