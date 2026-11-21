@@ -1,0 +1,15 @@
+label,source,term_id,term_label,url,retrieved,note
+Atelectasis,MeSH,D001261,Pulmonary Atelectasis,https://meshb.nlm.nih.gov/record/ui?ui=D001261,2026-11-22,tidak ada di DO
+Cardiomegaly,MeSH,D006332,Cardiomegaly,https://meshb.nlm.nih.gov/record/ui?ui=D006332,2026-11-22,tidak ada di DO; 2 kalimat pertama
+Effusion,MeSH,D010996,Pleural Effusion,https://meshb.nlm.nih.gov/record/ui?ui=D010996,2026-11-22,DO hanya punya entri Symptom Ontology (SYMP:0000107)
+Infiltration,NCIt,C102531,Pulmonary Infiltrate,https://ncit.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NCI_Thesaurus&code=C102531,2026-11-22,tidak ada di DO/MeSH; RadLex tidak tersedia via OLS
+Mass,NCIt,C35159,Pulmonary Mass,https://ncit.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NCI_Thesaurus&code=C35159,2026-11-22,tidak ada di DO/MeSH; RadLex tidak tersedia via OLS
+Nodule,MeSH,D003074,Solitary Pulmonary Nodule,https://meshb.nlm.nih.gov/record/ui?ui=D003074,2026-11-22,tidak ada di DO; kalimat pertama
+Pneumonia,DO,DOID:552,pneumonia,https://disease-ontology.org/?id=DOID:552,2026-11-22,2 kalimat pertama
+Pneumothorax,DO,DOID:1673,pneumothorax,https://disease-ontology.org/?id=DOID:1673,2026-11-22,
+Consolidation,NCIt,C124059,Pulmonary Consolidation,https://ncit.nci.nih.gov/ncitbrowser/ConceptReport.jsp?dictionary=NCI_Thesaurus&code=C124059,2026-11-22,tidak ada di DO/MeSH; RadLex tidak tersedia via OLS
+Edema,DO,DOID:11396,pulmonary edema,https://disease-ontology.org/?id=DOID:11396,2026-11-22,
+Emphysema,DO,DOID:9675,pulmonary emphysema,https://disease-ontology.org/?id=DOID:9675,2026-11-22,
+Fibrosis,DO,DOID:3770,pulmonary fibrosis,https://disease-ontology.org/?id=DOID:3770,2026-11-22,dipotong sebelum klausa relasi ontologi 'has_symptom ...'
+Pleural_Thickening,HPO,HP:0031944,Pleural thickening,https://hpo.jax.org/browse/term/HP:0031944,2026-11-22,tidak ada di DO/MeSH/NCIt; RadLex tidak tersedia via OLS
+Hernia,MeSH,D006551,"Hernia, Hiatal",https://meshb.nlm.nih.gov/record/ui?ui=D006551,2026-11-22,DO DOID:12642 tanpa definisi; hernia di ChestX-ray14 umumnya hiatal

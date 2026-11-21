@@ -21,7 +21,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | F07 | `losses.py` (BCE, ASL) | Ferri | F1 · 22 Nov | done | `BCELoss`, `AsymmetricLoss`, `build_loss`; hanya kolom seen, gradien unseen = 0 (diuji di Kaggle) | §13.2 |
 | F08 | `train.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
 | F09 | `evaluate.py` (metrik, bootstrap, paired bootstrap) | Ferri | F1 · 22 Nov | todo | | §13.2 |
-| F10 | Teks T1 + T2 (`sources.csv`) | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F10 | Teks T1 + T2 (`sources.csv`) | Ferri | F1 · 22 Nov | done | T2: DO 5, MeSH 5, NCIt 3, HPO 1 (RadLex tidak tersedia via OLS); verbatim, perlu review tim | §13.2 |
 | F11 | `encode_text.py` + embedding T1/T2 | Ferri | F1 · 22 Nov | todo | | §13.2 |
 | F12 | Config E01–E04, E07–E09 + `base.yaml` | Ferri | F1 · 22 Nov | todo | | §13.2 |
 | F13 | `random_baseline.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |

@@ -1,0 +1,16 @@
+{
+  "Atelectasis": "atelectasis",
+  "Cardiomegaly": "cardiomegaly",
+  "Effusion": "pleural effusion",
+  "Infiltration": "pulmonary infiltrate",
+  "Mass": "lung mass",
+  "Nodule": "lung nodule",
+  "Pneumonia": "pneumonia",
+  "Pneumothorax": "pneumothorax",
+  "Consolidation": "lung consolidation",
+  "Edema": "pulmonary edema",
+  "Emphysema": "pulmonary emphysema",
+  "Fibrosis": "pulmonary fibrosis",
+  "Pleural_Thickening": "pleural thickening",
+  "Hernia": "hiatal hernia"
+}
