@@ -5,3 +5,4 @@ Satu baris per run, ditambahkan (append) di akhir tabel setelah setiap eksperime
 
 | Tanggal | run_id | Pelaksana | Teks | Loss | Backbone | Seed | val mAUROC_S | mAUROC_S | mAUROC_U | H | Status | Temuan kunci / tindak lanjut |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-22 | SMOKE_E01_T1_bce_densenet121_s42 | Ferri | T1 | BCE | DenseNet-121 | 42 | 0.547 | 0.523 | 0.545 | 0.534 | smoke | Pipeline lolos §10.3; ±30 menit/epoch untuk run penuh di T4 |

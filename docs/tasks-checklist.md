@@ -30,7 +30,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | F16 | `merge_results.py` | Ferri | F1 · 23 Nov | todo | | §13.2 |
 | F17 | `gradcam.py` | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
 | F18 | Notebook matriks kemiripan teks | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
-| F19 | Smoke test lolos (Ferri) | Ferri | F1 · 22 Nov | todo | | §10.3, §13.2 |
+| F19 | Smoke test lolos (Ferri) | Ferri | F1 · 22 Nov | done | `SMOKE_E01_T1_bce_densenet121_s42`, [result.md](experiments/SMOKE_E01_T1_bce_densenet121_s42/result.md); T4 0,61 menit/epoch (2%) | §10.3, §13.2 |
 
 ## Persiapan anggota
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
