@@ -1,0 +1,4 @@
+run_id: E04_T2_asl_densenet121_s42
+experiment: E04
+text: T2
+loss: asl

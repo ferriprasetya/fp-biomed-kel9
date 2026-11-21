@@ -1,0 +1,4 @@
+run_id: E09_random_s42
+experiment: E09
+model: random
+# tidak memakai train.py: python scripts/random_baseline.py --seed 42

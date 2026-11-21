@@ -1,0 +1,22 @@
+# Default hiperparameter (docs/plan/03_model_training.md §8.1). Config run hanya menimpa key yang berbeda.
+model: zsl              # zsl | supervised
+backbone: densenet121   # densenet121 | resnet50
+text: T1                # T1 | T2 | T3 → embeddings/class_emb_<text>.pt
+loss: bce               # bce | asl (γ+ 0, γ- 4, clip 0.05)
+tau: 0.07
+dropout: 0.2
+lr: 1.0e-4
+weight_decay: 1.0e-4
+batch_size: 64          # turunkan ke 32 jika OOM; catat di config run
+epochs: 10
+patience: 2             # early stopping pada val mAUROC_S
+lr_factor: 0.1          # ReduceLROnPlateau
+lr_patience: 1
+amp: true
+seed: 42
+frac: 1.0               # smoke test: --set frac=0.02 epochs=1
+num_workers: 2
+train_split: train
+val_split: val
+image_dir: null         # null → dicari otomatis di /kaggle/input
+n_boot: 1000

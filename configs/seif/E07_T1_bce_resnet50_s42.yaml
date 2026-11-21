@@ -1,0 +1,5 @@
+run_id: E07_T1_bce_resnet50_s42
+experiment: E07
+backbone: resnet50
+text: T1
+loss: bce

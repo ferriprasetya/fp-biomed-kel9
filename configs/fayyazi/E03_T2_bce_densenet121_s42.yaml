@@ -1,0 +1,4 @@
+run_id: E03_T2_bce_densenet121_s42
+experiment: E03
+text: T2
+loss: bce

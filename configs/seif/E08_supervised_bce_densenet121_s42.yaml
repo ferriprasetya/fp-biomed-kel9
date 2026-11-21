@@ -1,0 +1,7 @@
+run_id: E08_supervised_bce_densenet121_s42
+experiment: E08
+# upper bound: 14 label, semua citra train (split tanpa filter unseen)
+model: supervised
+loss: bce
+train_split: train_full
+val_split: val_full
