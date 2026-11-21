@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import torch
 from PIL import Image
-from torch.utils.data import DataLoader, Dataset
+from torch.utils.data import DataLoader, Dataset, RandomSampler, SequentialSampler
 from torchvision import transforms as T
 
 from common.labels import LABELS, UNSEEN_IDX
@@ -57,7 +57,7 @@ class CXRDataset(Dataset):
 
 def make_loader(split, batch_size=64, num_workers=2, **kw):
     ds = CXRDataset(split, **kw)
-    return DataLoader(ds, batch_size=batch_size, shuffle=(split == "train"), num_workers=num_workers,
+    return DataLoader(ds, batch_size=batch_size, shuffle=kw.get("train", split == "train"), num_workers=num_workers,
                       pin_memory=torch.cuda.is_available(), drop_last=False)
 
 
@@ -66,6 +66,13 @@ if __name__ == "__main__":  # self-check: python -m common.dataset [image_dir]
     import time
 
     image_dir = sys.argv[1] if len(sys.argv) > 1 else find_image_dir()
+    nc = dict(image_dir=image_dir, check_files=False)
+    for split, train, want in [("train", None, RandomSampler), ("train_full", True, RandomSampler),
+                               ("train_full", False, SequentialSampler), ("val", None, SequentialSampler),
+                               ("test", False, SequentialSampler)]:
+        kw = nc if train is None else {**nc, "train": train}
+        assert isinstance(make_loader(split, **kw).sampler, want), (split, train)
+    print("sampler OK")
     for split in ["train", "val", "test"]:
         t = time.time()
         ds = CXRDataset(split, image_dir=image_dir)
