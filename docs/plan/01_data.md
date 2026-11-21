@@ -4,7 +4,8 @@
 
 - **ChestX-ray14 (NIH Clinical Center):** 112.120 citra rontgen dada frontal dari 30.805 pasien, 14 label penyakit + "No Finding".
 - Label dihasilkan otomatis dari laporan radiologi dengan NLP, sehingga mengandung noise. Ini dicatat sebagai keterbatasan.
-- Sumber unduhan: halaman resmi NIH atau mirror Kaggle (`nih-chest-xrays/data`).
+- Dataset asli (citra 1024 × 1024, CSV label, split list resmi): https://www.kaggle.com/datasets/nih-chest-xrays/data
+- Dataset resize yang dipakai tim (224 × 224): https://www.kaggle.com/datasets/khanfashee/nih-chest-x-ray-14-224x224-resized
 
 ### 5.2 Daftar label (urutan baku)
 
@@ -48,7 +49,7 @@ Tidak ada informasi tentang penyakit unseen (citra, label, maupun teksnya) yang 
 
 ### 5.5 Preprocessing
 
-- Pakai mirror Kaggle `khanfashee/nih-chest-x-ray-14-224x224-resized` (sudah 224 × 224, grayscale PNG, CC0). Split list resmi diambil dari `nih-chest-xrays/data` (disalin ke `splits/`).
+- Pakai mirror Kaggle [`khanfashee/nih-chest-x-ray-14-224x224-resized`](https://www.kaggle.com/datasets/khanfashee/nih-chest-x-ray-14-224x224-resized) (sudah 224 × 224, grayscale PNG, CC0). Split list resmi diambil dari [`nih-chest-xrays/data`](https://www.kaggle.com/datasets/nih-chest-xrays/data) (disalin ke `splits/`).
 - Normalisasi ImageNet (mean/std).
 - Augmentasi train: rotasi acak ±10°, sedikit perubahan brightness/contrast. Tidak ada flip vertikal.
 - Statistik akhir (jumlah citra train/val/test, distribusi label) dicatat di `results/data_stats.json`.

@@ -65,9 +65,12 @@ Kontrak I/O antarbagian dan format `metrics.json` dijelaskan di
 
 ## Menjalankan
 
-**Data.** Citra ChestX-ray14 tidak disimpan di repo. Unduh dari
-[NIH Clinical Center](https://nihcc.app.box.com/v/ChestXray-NIHCC) atau pakai dataset Kaggle tim
-(citra sudah di-resize 224 × 224). Folder `data/` dan checkpoint sudah di-ignore oleh git.
+**Data.** Citra ChestX-ray14 tidak disimpan di repo.
+- Dataset yang dipakai (224 × 224, grayscale PNG): https://www.kaggle.com/datasets/khanfashee/nih-chest-x-ray-14-224x224-resized
+- Dataset asli (1024 × 1024, sumber split list resmi): https://www.kaggle.com/datasets/nih-chest-xrays/data
+
+`train_val_list.txt` dan `test_list.txt` resmi sudah ada di `splits/`. Folder `data/` dan checkpoint
+sudah di-ignore oleh git.
 
 ```bash
 pip install -r requirements.txt
