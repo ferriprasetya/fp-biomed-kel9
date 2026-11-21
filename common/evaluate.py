@@ -81,6 +81,20 @@ def build_metrics(run_id, y_val, s_val, y_test, s_test, best_epoch=None, train_t
             "test": test_metrics(y_test, s_test, n_boot), "train_time_min": round(float(train_time_min), 2)}
 
 
+def save_run(out_dir, config_text, metrics, s_val, s_test, log_text, checkpoint_link):
+    """Tulis 6 file results/<run_id>/ (§12.3)."""
+    import json
+    from pathlib import Path
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "config.yaml").write_text(config_text)
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+    np.save(out / "scores_val.npy", s_val.astype(np.float32))
+    np.save(out / "scores_test.npy", s_test.astype(np.float32))
+    (out / "log.txt").write_text(log_text)
+    (out / "checkpoint_link.txt").write_text(checkpoint_link + "\n")
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(0)
     y = (rng.random((2000, 14)) < 0.2).astype(int)
