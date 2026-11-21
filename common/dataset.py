@@ -34,7 +34,10 @@ class CXRDataset(Dataset):
     def __init__(self, split, image_dir=None, frac=1.0, seed=42, train=None, check_files=True):
         df = pd.read_csv(ROOT / "splits" / f"{split}.csv")
         if frac < 1.0:  # smoke test (§10.3): subset acak, urutan CSV dipertahankan
-            df = df.sample(frac=frac, random_state=seed).sort_index()
+            sub = df.sample(frac=frac, random_state=seed)
+            # label langka (mis. Hernia) bisa 0 positif di subset → AUROC NaN; tambah 1 positif per label kosong
+            extra = [df.index[df[l] == 1][0] for l in LABELS if sub[l].sum() == 0 and df[l].sum() > 0]
+            df = df.loc[sorted(set(sub.index) | set(extra))]
         self.df = df.reset_index(drop=True)
         self.image_dir = Path(image_dir) if image_dir else find_image_dir()
         self.paths = [self.image_dir / f for f in self.df["Image Index"]]
