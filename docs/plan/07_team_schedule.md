@@ -3,7 +3,7 @@
 ### 13.1 Prinsip
 
 - **Ferri mengerjakan seluruh fondasi dan persiapan**: kode, data, teks T1–T3, embedding, config tiap eksperimen, skrip analisis.
-- **Fathur, Akmal, dan Akbar hanya menjalankan eksperimen milik masing-masing** di akun GPU sendiri, memakai config yang sudah disiapkan Ferri, lalu menyerahkan hasilnya.
+- **Fathur, Fayyazi, dan Seif hanya menjalankan eksperimen milik masing-masing** di akun GPU sendiri, memakai config yang sudah disiapkan Ferri, lalu menyerahkan hasilnya.
 - Eksperimen dimulai **setelah Ferri mengumumkan "fondasi siap"** (smoke test lolos dan semua config tersedia).
 
 ### 13.2 Tugas Ferri (fondasi dan persiapan)
@@ -29,14 +29,14 @@ python -m common.train --config configs/<nama>/<ID>.yaml
 | Anggota | Eksperimen | Config | Pertanyaan yang dijawab | Urutan menjalankan |
 |---|---|---|---|---|
 | **Muhammad Fathur Aziz** | **E01** DenseNet-121 · T1 · BCE<br>**E02** DenseNet-121 · T1 · ASL | `configs/fathur/E01.yaml`, `E02.yaml` | Seberapa baik nama label saja (baseline teks) | E01 → E02 |
-| **Mohammad Akmal Fayyazi** | **E03** DenseNet-121 · T2 · BCE<br>**E04** DenseNet-121 · T2 · ASL<br>*(opsional, Fase 2)* **E13** encoder CXR-BERT | `configs/akmal/E03.yaml`, `E04.yaml`, `E13.yaml` | Apakah definisi ontologi klinis membantu | E03 → E04 |
-| **Seifeldein Akbar** | **E09** baseline acak (tanpa training)<br>**E07** ResNet50 · T1 · BCE<br>**E08** DenseNet-121 supervised 14 label · BCE<br>*(Fase 2)* **E12** ResNet50 · teks & loss terbaik | `configs/akbar/E07.yaml`, `E08.yaml`, `E12.yaml`; E09 lewat `scripts/random_baseline.py` | Pengaruh backbone, lantai, dan batas atas | E09 → E07 → E08 |
+| **Mohammad Akmal Fayyazi** | **E03** DenseNet-121 · T2 · BCE<br>**E04** DenseNet-121 · T2 · ASL<br>*(opsional, Fase 2)* **E13** encoder CXR-BERT | `configs/fayyazi/E03.yaml`, `E04.yaml`, `E13.yaml` | Apakah definisi ontologi klinis membantu | E03 → E04 |
+| **Seifeldein Akbar** | **E09** baseline acak (tanpa training)<br>**E07** ResNet50 · T1 · BCE<br>**E08** DenseNet-121 supervised 14 label · BCE<br>*(Fase 2)* **E12** ResNet50 · teks & loss terbaik | `configs/seif/E07.yaml`, `E08.yaml`, `E12.yaml`; E09 lewat `scripts/random_baseline.py` | Pengaruh backbone, lower bound, dan upper bound | E09 → E07 → E08 |
 | **Ferri Adi Prasetya** | **E05** DenseNet-121 · T3 · BCE<br>**E06** DenseNet-121 · T3 · ASL | `configs/ferri/E05.yaml`, `E06.yaml` | Apakah deskripsi LLM membantu | E05 → E06 |
 
 **Tambahan setelah run selesai (tanpa training ulang):**
 - **Fathur:** menjalankan `merge_results.py` setiap malam mulai Rabu dan membagikan tabel gabungan.
-- **Akbar:** menjalankan `gradcam.py` pada checkpoint E01 dan model terbaik (Rabu dan Fase 2).
-- **Akmal:** menjalankan notebook matriks kemiripan teks pada embedding T1/T2/T3 (Rabu).
+- **Seif:** menjalankan `gradcam.py` pada checkpoint E01 dan model terbaik (Rabu dan Fase 2).
+- **Fayyazi:** menjalankan notebook matriks kemiripan teks pada embedding T1/T2/T3 (Rabu).
 
 ### 13.4 Kewajiban setiap pemilik eksperimen
 
@@ -52,8 +52,8 @@ python -m common.train --config configs/<nama>/<ID>.yaml
 |---|---|---|
 | Ferri | Analisis kesalahan | Metode (arsitektur, training, sisi teks) |
 | Fathur | Kinerja per penyakit, interpretasi bootstrap | Data, protokol evaluasi, hasil |
-| Akmal | Interpretasi kemiripan teks | Diskusi |
-| Akbar | Interpretasi Grad-CAM | Pendahuluan, related work, kerangka laporan |
+| Fayyazi | Interpretasi kemiripan teks | Diskusi |
+| Seif | Interpretasi Grad-CAM | Pendahuluan, related work, kerangka laporan |
 
 ---
 
@@ -63,7 +63,7 @@ Tenggat akhir diperkirakan **sekitar 12 Desember 2026** (±3 minggu). Sesuaikan 
 
 ### Fase 1 — Fondasi dan run inti (22–25 Nov) → Checkpoint 50% pada 26 Nov
 
-| Hari | Ferri | Fathur | Akmal | Akbar |
+| Hari | Ferri | Fathur | Fayyazi | Seif |
 |---|---|---|---|---|
 | **Min 22** | Repo, resize, split, kode inti, `evaluate.py` lengkap, teks T1 dan T2, embedding T1/T2, config E01–E04 dan E07–E09, `random_baseline.py`, smoke test. **Umumkan "fondasi siap" (target ±21.00)** | Siapkan akun Kaggle + akses dataset tim; jalankan smoke test dengan config E01 | Siapkan akun Kaggle; jalankan smoke test dengan config E03 | Siapkan akun Kaggle; jalankan smoke test dengan config E07 dan E08 |
 | **Sen 23** | Siaga bug pagi. T3 (prompt, validasi, embedding), config E05/E06, mulai **E05** sore. `merge_results.py`, `gradcam.py`, notebook kemiripan | **Mulai E01** | **Mulai E03** | **E09**, lalu **mulai E07** |
@@ -101,7 +101,7 @@ Satu-satunya titik tunggu adalah pengumuman **"fondasi siap" Minggu malam**. Jik
 | Risiko | Dampak | Mitigasi |
 |---|---|---|
 | Resize citra molor di Hari 1 | Semua jalur tertahan | Sementara baca citra asli dan resize saat loading; lebih lambat tapi tidak berhenti |
-| Fondasi (Ferri) belum selesai Minggu malam | Semua run penuh tertunda | Prioritaskan kode inti + T1 + config E01/E07/E08/E09 dulu agar Fathur dan Akbar bisa mulai; T2 menyusul Senin pagi untuk Akmal |
+| Fondasi (Ferri) belum selesai Minggu malam | Semua run penuh tertunda | Prioritaskan kode inti + T1 + config E01/E07/E08/E09 dulu agar Fathur dan Seif bisa mulai; T2 menyusul Senin pagi untuk Fayyazi |
 | Beban Ferri terlalu besar (fondasi + persiapan + T3) | E05/E06 dan skrip pendukung molor | E05 paling lambat Selasa pagi, E06 Rabu; `gradcam.py` dan notebook kemiripan boleh selesai Rabu; jika tetap molor, E06 digeser ke Fase 2 (ASL prioritas 3 di 10.2) |
 | Run penuh terlalu lama | Jadwal Fase 1 meleset | Ukur durasi per epoch saat smoke test; jika perlu turunkan epoch maks ke 6 atau pakai 50% train **seragam untuk semua run** |
 | Kuota GPU habis | Run tertunda | Tiap orang pakai akun sendiri; jalankan BCE dulu, ASL setelahnya |

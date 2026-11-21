@@ -3,11 +3,11 @@
 ### 12.1 Struktur folder
 
 ```
-fp-zsl-cxr/
+fp-biomed-kel9/
 ├── common/                 # dibekukan setelah Hari 1; perubahan wajib diumumkan
 │   ├── labels.py           # urutan 14 label, indeks seen/unseen
 │   ├── dataset.py          # Dataset & DataLoader
-│   ├── model.py            # backbone + proyeksi + skor kosinus
+│   ├── model.py            # backbone + proyeksi + skor cosine similarity
 │   ├── losses.py           # BCE, ASL
 │   ├── train.py            # loop training, early stopping, simpan output
 │   ├── evaluate.py         # semua metrik + bootstrap
@@ -80,4 +80,3 @@ Contoh `metrics.json`:
 Angka di atas hanya contoh format.
 
 ---
-

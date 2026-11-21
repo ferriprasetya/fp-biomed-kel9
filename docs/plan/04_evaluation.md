@@ -30,9 +30,9 @@ Threshold tetap **tidak** dipakai untuk penyakit unseen, karena menentukannya bu
 
 | Baseline | Cara | Fungsi |
 |---|---|---|
-| Acak | Skor acak uniform | Lantai kinerja (AUROC ≈ 0,5) |
+| Acak | Skor acak uniform | Lower bound (AUROC ≈ 0,5) |
 | T1 | Nama label | Baseline teks; pembanding utama T2/T3 |
-| Supervised penuh | Bagian 7.4 | Batas atas |
+| Supervised penuh | Bagian 7.4 | Upper bound |
 | Hayat dkk. (dikutip) | Angka dari paper | Acuan kisaran, tidak dijalankan ulang |
 
 ---
@@ -41,8 +41,8 @@ Threshold tetap **tidak** dipakai untuk penyakit unseen, karena menentukannya bu
 
 | Analisis | Isi | Pemilik |
 |---|---|---|
-| Grad-CAM | Peta perhatian pada 3–5 citra per penyakit unseen, untuk model T1 dan model terbaik | Akbar |
-| Kemiripan teks | Matriks cosine 14×14 antar-embedding penyakit untuk T1, T2, T3; dibandingkan dengan co-occurrence label di dataset | Akmal |
+| Grad-CAM | Attention map pada 3–5 citra per penyakit unseen, untuk model T1 dan model terbaik | Seif |
+| Kemiripan teks | Matriks cosine 14×14 antar-embedding penyakit untuk T1, T2, T3; dibandingkan dengan co-occurrence label di dataset | Fayyazi |
 | Analisis kesalahan | Penyakit unseen dengan AUROC terendah; contoh false positive/negative; penyakit seen yang paling sering "tertukar" | Ferri + Fathur |
 | Kinerja per penyakit | Grafik AUROC per penyakit untuk semua konfigurasi | Fathur |
 

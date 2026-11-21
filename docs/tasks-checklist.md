@@ -1,0 +1,87 @@
+# Tasks Checklist
+
+Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/plan/` sesuai kolom **Ref**
+(§13–§15 = `07_team_schedule.md`, §10 = `05_experiments.md`). Jangan menyalin detail ke sini.
+
+- **Status:** `todo` · `doing` · `blocked` · `done` · `dropped`.
+- **Notes:** progres parsial (apa yang sudah/belum), penyebab blocked, `run_id`, atau link `result.md`.
+- **Aturan edit:** satu task satu baris; ubah hanya kolom Status/Notes baris yang kamu kerjakan; jangan
+  merapikan ulang tabel (menghindari conflict). Task baru ditambahkan di akhir kelompoknya.
+- **Prefix ID:** F = fondasi, X = eksperimen, A = analisis, R = laporan, M = milestone.
+
+## Fondasi (Ferri)
+| ID | Task | Assignee | Fase/target | Status | Notes | Ref |
+|---|---|---|---|---|---|---|
+| F01 | Repo + struktur folder | Ferri | F1 · 22 Nov | done | | §13.2 |
+| F02 | Resize citra 224 → Kaggle dataset tim | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F03 | `labels.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F04 | Split per pasien + filter unseen + `data_stats.json` | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F05 | `dataset.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F06 | `model.py` (ZSL + supervised) | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F07 | `losses.py` (BCE, ASL) | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F08 | `train.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F09 | `evaluate.py` (metrik, bootstrap, paired bootstrap) | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F10 | Teks T1 + T2 (`sources.csv`) | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F11 | `encode_text.py` + embedding T1/T2 | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F12 | Config E01–E04, E07–E09 + `base.yaml` | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F13 | `random_baseline.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F14 | Teks T3 (prompt, raw, validated, README) + embedding T3 | Ferri | F1 · 23 Nov | todo | | §13.2 |
+| F15 | Config E05/E06 | Ferri | F1 · 23 Nov | todo | | §13.2 |
+| F16 | `merge_results.py` | Ferri | F1 · 23 Nov | todo | | §13.2 |
+| F17 | `gradcam.py` | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
+| F18 | Notebook matriks kemiripan teks | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
+| F19 | Smoke test lolos (Ferri) | Ferri | F1 · 22 Nov | todo | | §10.3, §13.2 |
+
+## Persiapan anggota
+| ID | Task | Assignee | Fase/target | Status | Notes | Ref |
+|---|---|---|---|---|---|---|
+| P01 | Akun Kaggle + akses dataset tim; smoke test config E01 | Fathur | F1 · 22 Nov | todo | | §14 |
+| P02 | Akun Kaggle; smoke test config E03 | Fayyazi | F1 · 22 Nov | todo | | §14 |
+| P03 | Akun Kaggle; smoke test config E07 dan E08 | Seif | F1 · 22 Nov | todo | | §14 |
+
+## Eksperimen
+| ID | Task | Assignee | Fase/target | Status | Notes | Ref |
+|---|---|---|---|---|---|---|
+| X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | todo | | §13.3 |
+| X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | | §13.3 |
+| X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | todo | | §13.3 |
+| X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | todo | | §13.3 |
+| X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | | §13.3 |
+| X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | | §13.3 |
+| X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | todo | | §13.3 |
+| X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | todo | | §13.3 |
+| X09 | E09 baseline acak (lower bound) | Seif | F1 · 23 Nov | todo | | §13.3 |
+| X10 | E10–E11 seed 43, 44 config terbaik | Pemilik config terbaik | F2 · 27 Nov–4 Des | todo | | §14 |
+| X12 | E12 ResNet50 · teks & loss terbaik | Seif | F2 · 27 Nov–4 Des | todo | | §13.3 |
+| X13 | E13 encoder CXR-BERT (opsional) | Fayyazi | F2 · 27 Nov–4 Des | todo | | §13.3 |
+
+## Analisis
+| ID | Task | Assignee | Fase/target | Status | Notes | Ref |
+|---|---|---|---|---|---|---|
+| A01 | `merge_results.py` → tabel gabungan E01–E09 (lalu tiap malam) | Fathur | F1 · 25 Nov | todo | | §13.3 |
+| A02 | Grad-CAM checkpoint E01 | Seif | F1 · 25 Nov | todo | | §13.3 |
+| A03 | Matriks kemiripan teks T1/T2/T3 | Fayyazi | F1 · 25 Nov | todo | | §13.3 |
+| A04 | Bootstrap CI + paired bootstrap perbandingan utama | Fathur | F2 · 4 Des | todo | | §13.5, §14 |
+| A05 | Analisis kesalahan | Ferri | F2 · 4 Des | todo | | §13.5 |
+| A06 | Grad-CAM final (model terbaik) + interpretasi | Seif | F2 · 4 Des | todo | | §13.5 |
+| A07 | Interpretasi kemiripan teks | Fayyazi | F2 · 4 Des | todo | | §13.5 |
+| A08 | Kinerja per penyakit | Fathur | F2 · 4 Des | todo | | §13.5 |
+
+## Laporan dan presentasi
+| ID | Task | Assignee | Fase/target | Status | Notes | Ref |
+|---|---|---|---|---|---|---|
+| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | todo | | §13.5 |
+| R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | | §13.5 |
+| R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | todo | | §13.5 |
+| R04 | Diskusi | Fayyazi | F3 · 11 Des | todo | | §13.5 |
+| R05 | Review silang tiap bab | Semua | F3 · 11 Des | todo | | §14 |
+| R06 | Slide + demo | Semua | F3 · 11 Des | todo | | §14 |
+| R07 | README repo final | Ferri | F3 · 11 Des | todo | | §14 |
+
+## Milestone
+| ID | Task | Assignee | Fase/target | Status | Notes | Ref |
+|---|---|---|---|---|---|---|
+| M01 | "Fondasi siap" diumumkan (F01–F13, F19 done) | Ferri | 22 Nov ±21.00 | todo | | §13.1, §14 |
+| M02 | Checkpoint 50% (fondasi, X01–X09, A01–A03 done) | Semua | 26 Nov | todo | | §14 |
+| M03 | Feature freeze: tidak ada eksperimen baru | Semua | 4 Des | todo | | §14 |
+| M04 | Pengumpulan | Semua | ±12 Des | todo | | §14 |

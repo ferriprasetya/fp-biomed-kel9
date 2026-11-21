@@ -42,7 +42,7 @@ Pendekatan: ResNet50 memprediksi 1.258 atribut biner dari DBpedia, lalu kelas di
 | *Unseen* = kombinasi label (836 kelas); ke-14 penyakit tetap muncul di training | *Unseen* di level **penyakit**: 4 penyakit tidak pernah muncul di training |
 | Split acak per citra, tanpa pemisahan pasien | **Split resmi NIH per pasien** + validation set per pasien |
 | Pemilihan skenario dan epoch terbaik di test set | Pemilihan model **hanya di validation set** |
-| Tidak ada baseline | Baseline acak, T1 (nama label), dan model supervised sebagai batas atas |
+| Tidak ada baseline | Baseline acak, T1 (nama label), dan model supervised sebagai upper bound |
 | Hanya "precision" (setara top-1 accuracy) | AUROC per penyakit, mean seen/unseen, harmonic mean, P/R/F1@k, bootstrap CI |
 | Atribut DBpedia biner, banyak yang tidak visual, tidak dipublikasikan | Embedding padat dari teks klinis; **semua teks dan prompt disimpan di repo** |
 | Hiperparameter tidak konsisten (LR/dropout) dan tidak bisa direproduksi | Semua konfigurasi disimpan per run; seed tetap; kode publik di repo tim |
@@ -69,7 +69,7 @@ Proyek ini **tidak mengklaim** model baru atau state-of-the-art.
 >
 > **RQ3.** Seberapa besar pengaruh backbone (DenseNet-121 vs ResNet50)?
 >
-> **RQ4.** Seberapa jauh kinerja zero-shot dari batas atas supervised?
+> **RQ4.** Seberapa jauh kinerja zero-shot dari upper bound supervised?
 
 ### 3.3 Hipotesis
 

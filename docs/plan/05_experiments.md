@@ -6,21 +6,21 @@
 |---|---|---|---|---|---|---|
 | E01 | DenseNet-121 | T1 | BCE | 42 | Inti | Fathur |
 | E02 | DenseNet-121 | T1 | ASL | 42 | Inti | Fathur |
-| E03 | DenseNet-121 | T2 | BCE | 42 | Inti | Akmal |
-| E04 | DenseNet-121 | T2 | ASL | 42 | Inti | Akmal |
+| E03 | DenseNet-121 | T2 | BCE | 42 | Inti | Fayyazi |
+| E04 | DenseNet-121 | T2 | ASL | 42 | Inti | Fayyazi |
 | E05 | DenseNet-121 | T3 | BCE | 42 | Inti | Ferri |
 | E06 | DenseNet-121 | T3 | ASL | 42 | Inti | Ferri |
-| E07 | ResNet50 | T1 | BCE | 42 | Pembanding | Akbar |
-| E08 | DenseNet-121 | — (supervised 14 label) | BCE | 42 | Batas atas | Akbar |
-| E09 | — | — (acak) | — | — | Lantai | Akbar |
+| E07 | ResNet50 | T1 | BCE | 42 | Pembanding | Seif |
+| E08 | DenseNet-121 | — (supervised 14 label) | BCE | 42 | Upper bound | Seif |
+| E09 | — | — (acak) | — | — | Lower bound | Seif |
 | E10–E11 | Konfigurasi terbaik E01–E06 | | | 43, 44 | Keandalan | Pemilik konfigurasi terbaik |
-| E12 | ResNet50 | Teks terbaik | Loss terbaik | 42 | Pembanding | Akbar |
-| E13 | DenseNet-121 | Teks terbaik, encoder CXR-BERT | Loss terbaik | 42 | Opsional | Akmal |
+| E12 | ResNet50 | Teks terbaik | Loss terbaik | 42 | Pembanding | Seif |
+| E13 | DenseNet-121 | Teks terbaik, encoder CXR-BERT | Loss terbaik | 42 | Opsional | Fayyazi |
 
 ### 10.2 Urutan prioritas jika waktu atau GPU terbatas
 
 1. E01, E03, E05 (BCE untuk ketiga teks) — menjawab RQ1.
-2. E09 dan E08 — lantai dan batas atas.
+2. E09 dan E08 — lower bound dan upper bound.
 3. E02, E04, E06 (ASL) — menjawab RQ2.
 4. E07, E12 — RQ3.
 5. E10–E11 — keandalan.

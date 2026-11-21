@@ -46,7 +46,7 @@ Urutan ini **wajib** dipakai di semua file melalui `common/labels.py`:
 
 Tidak ada informasi tentang penyakit unseen (citra, label, maupun teksnya) yang dipakai saat training atau pemilihan model.
 
-### 5.5 Prapemrosesan
+### 5.5 Preprocessing
 
 - Resize ke **224 × 224** sekali di awal, disimpan sebagai dataset terpisah (Kaggle dataset privat tim).
 - Normalisasi ImageNet (mean/std).

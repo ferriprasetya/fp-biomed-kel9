@@ -34,9 +34,9 @@ citra 224×224 ──► Backbone (DenseNet-121, pretrained ImageNet) ──► 
 
 Model tidak punya neuron output per penyakit. Setiap penyakit hanya diwakili embedding teksnya. Saat inferensi, embedding penyakit unseen cukup ditambahkan ke matriks `T`, dan skor dihitung dengan cara yang sama. Pengetahuan dari penyakit seen ditransfer lewat ruang embedding teks yang dipakai bersama.
 
-### 7.4 Batas atas supervised (pembanding)
+### 7.4 Upper bound supervised (pembanding)
 
-DenseNet-121 dengan kepala linear 14 output + sigmoid, dilatih dengan ke-14 label dan semua citra train. Model ini **melihat** penyakit unseen, sehingga hanya berfungsi sebagai batas atas, bukan pesaing.
+DenseNet-121 dengan linear head 14 output + sigmoid, dilatih dengan ke-14 label dan semua citra train. Model ini **melihat** penyakit unseen, sehingga hanya berfungsi sebagai upper bound, bukan pesaing.
 
 ---
 
