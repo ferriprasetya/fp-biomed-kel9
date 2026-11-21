@@ -3,6 +3,7 @@ model: zsl              # zsl | supervised
 backbone: densenet121   # densenet121 | resnet50
 text: T1                # T1 | T2 | T3 → embeddings/class_emb_<text>.pt
 loss: bce               # bce | asl (γ+ 0, γ- 4, clip 0.05)
+center_emb: false     # true → kurangi rata-rata embedding seen (ablasi E01c)
 tau: 0.07
 dropout: 0.2
 lr: 1.0e-4

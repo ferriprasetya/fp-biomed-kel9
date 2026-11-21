@@ -13,6 +13,7 @@
 | E07 | ResNet50 | T1 | BCE | 42 | Pembanding | Seif |
 | E08 | DenseNet-121 | — (supervised 14 label) | BCE | 42 | Upper bound | Seif |
 | E09 | — | — (acak) | — | — | Lower bound | Seif |
+| E01c | DenseNet-121 | T1, embedding di-center (rata-rata seen) | BCE | 42 | Ablasi (dasar: Hayat dkk. Tabel 3, hlm. 11) | Ferri |
 | E10–E11 | Konfigurasi terbaik E01–E06 | | | 43, 44 | Keandalan | Pemilik konfigurasi terbaik |
 | E12 | ResNet50 | Teks terbaik | Loss terbaik | 42 | Pembanding | Seif |
 | E13 | DenseNet-121 | Teks terbaik, encoder CXR-BERT | Loss terbaik | 42 | Opsional | Fayyazi |

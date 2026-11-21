@@ -1,0 +1,5 @@
+run_id: E01c_T1_bce_densenet121_center_s42
+experiment: E01c
+text: T1
+loss: bce
+center_emb: true

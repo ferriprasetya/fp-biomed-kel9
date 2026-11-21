@@ -51,6 +51,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | todo | | §13.3 |
 | X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | todo | | §13.3 |
 | X09 | E09 baseline acak (lower bound) | Seif | F1 · 23 Nov | todo | | §13.3 |
+| X01c | E01c ablasi centering embedding (T1, `center_emb: true`) | Ferri | F1 · 24–25 Nov | todo | config `configs/ferri/E01c_T1_bce_densenet121_center_s42.yaml` | §13.3 |
 | X10 | E10–E11 seed 43, 44 config terbaik | Pemilik config terbaik | F2 · 27 Nov–4 Des | todo | | §14 |
 | X12 | E12 ResNet50 · teks & loss terbaik | Seif | F2 · 27 Nov–4 Des | todo | | §13.3 |
 | X13 | E13 encoder CXR-BERT (opsional) | Fayyazi | F2 · 27 Nov–4 Des | todo | | §13.3 |

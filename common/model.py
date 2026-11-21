@@ -2,14 +2,15 @@
 
 ZSLModel: backbone ImageNet → MLP in→512→768 → L2 → logit_c = cos(v, T_c) / τ + b.
 `class_emb` (14 × 768, L2-normalized, urutan labels.py) disimpan sebagai buffer beku; semua 14 logit
-selalu dihitung, pembatasan ke seen dilakukan di loss.
+selalu dihitung, pembatasan ke seen dilakukan di loss. `center=True` (ablasi E01c): embedding dikurangi
+rata-rata embedding seen lalu L2 ulang, karena cos antarkelas mentah ±0,95; hanya statistik teks seen → inductive.
 """
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torchvision import models
 
-from common.labels import NUM_LABELS
+from common.labels import NUM_LABELS, SEEN_IDX
 
 
 def build_backbone(name, pretrained=True):
@@ -26,12 +27,15 @@ def build_backbone(name, pretrained=True):
 
 
 class ZSLModel(nn.Module):
-    def __init__(self, class_emb, backbone="densenet121", tau=0.07, dropout=0.2, pretrained=True):
+    def __init__(self, class_emb, backbone="densenet121", tau=0.07, dropout=0.2, pretrained=True, center=False):
         super().__init__()
         assert class_emb.shape == (NUM_LABELS, 768), class_emb.shape
         self.backbone, dim = build_backbone(backbone, pretrained)
         self.proj = nn.Sequential(nn.Linear(dim, 512), nn.ReLU(), nn.Dropout(dropout), nn.Linear(512, 768))
-        self.register_buffer("class_emb", F.normalize(class_emb.float(), dim=-1))
+        emb = F.normalize(class_emb.float(), dim=-1)
+        if center:
+            emb = F.normalize(emb - emb[SEEN_IDX].mean(0), dim=-1)
+        self.register_buffer("class_emb", emb)
         self.tau = tau
         self.bias = nn.Parameter(torch.zeros(()))  # geser titik tengah sigmoid (§7.2)
 
@@ -55,7 +59,8 @@ class SupervisedModel(nn.Module):
 def build_model(cfg, class_emb=None, pretrained=True):
     if cfg["model"] == "supervised":
         return SupervisedModel(cfg["backbone"], pretrained)
-    return ZSLModel(class_emb, cfg["backbone"], cfg.get("tau", 0.07), cfg.get("dropout", 0.2), pretrained)
+    return ZSLModel(class_emb, cfg["backbone"], cfg.get("tau", 0.07), cfg.get("dropout", 0.2), pretrained,
+                    cfg.get("center_emb", False))
 
 
 if __name__ == "__main__":
@@ -70,5 +75,16 @@ if __name__ == "__main__":
             assert out.abs().max() <= 1 / 0.07 + 1e-4, "logit harus terbatas |cos|/τ saat b=0"
             assert not m.class_emb.requires_grad and "class_emb" not in dict(m.named_parameters())
         print(cfg, tuple(out.shape), f"{sum(p.numel() for p in m.parameters()) / 1e6:.1f}M params")
+    from pathlib import Path
+    off = ~torch.eye(NUM_LABELS, dtype=bool)
+    for t in ["T1", "T2"]:
+        e = torch.load(Path(__file__).resolve().parents[1] / "embeddings" / f"class_emb_{t}.pt")
+        raw = build_model({"model": "zsl", "backbone": "resnet50"}, e, pretrained=False).class_emb
+        cen = build_model({"model": "zsl", "backbone": "resnet50", "center_emb": True}, e, pretrained=False).class_emb
+        assert torch.allclose(raw, F.normalize(e.float(), dim=-1)), "center=False harus identik dengan lama"
+        assert torch.allclose(cen.norm(dim=1), torch.ones(NUM_LABELS), atol=1e-5)
+        before, after = (raw @ raw.T)[off].mean().item(), (cen @ cen.T)[off].mean().item()
+        assert after < before - 0.3, (t, before, after)
+        print(f"{t} cos antarkelas mean {before:.3f} → centered {after:.3f}")
     m = build_model({"model": "zsl", "backbone": "densenet121"}, emb)  # cek bobot ImageNet terunduh
     print("model OK")
