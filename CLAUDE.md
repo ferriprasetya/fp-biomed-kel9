@@ -18,6 +18,7 @@ T2 (definisi ontologi), T3 (deskripsi LLM tervalidasi).
 | Status/progres task, siapa mengerjakan apa sekarang | `../tasks-checklist.md` |
 | Mengubah keputusan desain, referensi | `08_decisions_refs.md` |
 | Latar, hipotesis, kriteria sukses, laporan | `00_overview.md` |
+| Review paper, angka pembanding literatur, definisi metrik di paper | `../papers/` (indeks `README.md`) |
 
 Jangan membaca `../rencana_final_project.md` (dokumen asli, sudah dipecah ke `docs/plan/`).
 
@@ -38,6 +39,7 @@ Jangan membaca `../rencana_final_project.md` (dokumen asli, sudah dipecah ke `do
 |---|---|
 | Membuat/menyiapkan/merancang eksperimen, membuat config run, menentukan hipotesis | `plan-experiment` |
 | Mencatat/menganalisis hasil run yang selesai (termasuk gagal/smoke), update `summary.md` | `analyze-result` |
+| Mereview/merangkum paper dari PDF di `docs/papers/pdf/`, mengambil angka pembanding literatur | `review-paper` |
 
 Setiap run wajib berakhir dengan `analyze-result`; hasil tercatat di `docs/experiments/<run_id>/result.md`
 dan satu baris di `docs/experiments/summary.md`, dengan nama pelaksana.

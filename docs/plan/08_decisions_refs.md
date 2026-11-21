@@ -24,14 +24,15 @@ Perubahan keputusan di atas harus disepakati tim dan dicatat di bagian ini beser
 
 ## 17. Referensi
 
-1. Soysal, O. A., Guzel, M. S., Dikmen, M., & Bostanci, G. E. (2023). Common Thorax Diseases Recognition Using Zero-Shot Learning With Ontology in the Multi-Labeled ChestX-ray14 Data Set. *IEEE Access*, 11, 27883–27892.
-2. Hayat, N., Lashen, H., & Shamout, F. E. (2021). Multi-Label Generalized Zero Shot Learning for the Classification of Disease in Chest Radiographs. *Proceedings of MLHC*, PMLR 149, 461–477. https://arxiv.org/abs/2107.06563
-3. Wang, X., dkk. (2017). ChestX-ray8: Hospital-scale chest X-ray database and benchmarks on weakly-supervised classification and localization of common thorax diseases. *CVPR*.
-4. Tiu, E., dkk. (2022). Expert-level detection of pathologies from unannotated chest X-ray images via self-supervised learning (CheXzero). *Nature Biomedical Engineering*.
-5. Zhang, X., dkk. (2023). Knowledge-enhanced visual-language pre-training on chest radiology images (KAD). *Nature Communications*.
-6. Pellegrini, C., dkk. (2023). Xplainer: From X-Ray Observations to Explainable Zero-Shot Diagnosis. *MICCAI*.
-7. Ridnik, T., dkk. (2021). Asymmetric Loss for Multi-Label Classification. *ICCV*.
-8. Huang, G., dkk. (2017). Densely Connected Convolutional Networks. *CVPR*.
+1. Soysal, O. A., Guzel, M. S., Dikmen, M., & Bostanci, G. E. (2023). Common Thorax Diseases Recognition Using Zero-Shot Learning With Ontology in the Multi-Labeled ChestX-ray14 Data Set. *IEEE Access*, 11, 27883–27892. https://doi.org/10.1109/ACCESS.2023.3259062
+2. Hayat, N., Lashen, H., & Shamout, F. E. (2021). Multi-Label Generalized Zero Shot Learning for the Classification of Disease in Chest Radiographs. *Proceedings of the 6th Machine Learning for Healthcare Conference (MLHC)*, PMLR 149, 461–477. https://proceedings.mlr.press/v149/hayat21a.html
+3. Wang, X., Peng, Y., Lu, L., Lu, Z., Bagheri, M., & Summers, R. M. (2017). ChestX-ray8: Hospital-Scale Chest X-ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases. *2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 3462–3471. https://doi.org/10.1109/CVPR.2017.369
+4. Tiu, E., Talius, E., Patel, P., Langlotz, C. P., Ng, A. Y., & Rajpurkar, P. (2022). Expert-level detection of pathologies from unannotated chest X-ray images via self-supervised learning. *Nature Biomedical Engineering*, 6(12), 1399–1406. https://doi.org/10.1038/s41551-022-00936-9
+5. Zhang, X., Wu, C., Zhang, Y., Xie, W., & Wang, Y. (2023). Knowledge-enhanced visual-language pre-training on chest radiology images. *Nature Communications*, 14, 4542. https://doi.org/10.1038/s41467-023-40260-7
+6. Pellegrini, C., Keicher, M., Özsoy, E., Jiraskova, P., Braren, R., & Navab, N. (2023). Xplainer: From X-Ray Observations to Explainable Zero-Shot Diagnosis. *Medical Image Computing and Computer Assisted Intervention – MICCAI 2023* (Part V), LNCS 14224, 420–429. Springer, Cham. https://doi.org/10.1007/978-3-031-43904-9_41
+7. Ridnik, T., Ben-Baruch, E., Zamir, N., Noy, A., Friedman, I., Protter, M., & Zelnik-Manor, L. (2021). Asymmetric Loss For Multi-Label Classification. *Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)*, 82–91. https://doi.org/10.1109/ICCV48922.2021.00015
+8. Huang, G., Liu, Z., van der Maaten, L., & Weinberger, K. Q. (2017). Densely Connected Convolutional Networks. *2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 2261–2269. https://doi.org/10.1109/CVPR.2017.243
 9. He, K., dkk. (2016). Deep Residual Learning for Image Recognition. *CVPR*.
-10. Gu, Y., dkk. (2021). Domain-Specific Language Model Pretraining for Biomedical NLP (PubMedBERT). *ACM Transactions on Computing for Healthcare*.
-11. Lampert, C. H., Nickisch, H., & Harmeling, S. (2009). Learning to detect unseen object classes by between-class attribute transfer (DAP). *CVPR*.
+10. Gu, Y., Tinn, R., Cheng, H., Lucas, M., Usuyama, N., Liu, X., Naumann, T., Gao, J., & Poon, H. (2021). Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing. *ACM Transactions on Computing for Healthcare (HEALTH)*, 3(1), Article 2, 1–23. https://doi.org/10.1145/3458754
+11. Lampert, C. H., Nickisch, H., & Harmeling, S. (2009). Learning to Detect Unseen Object Classes by Between-Class Attribute Transfer. *2009 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*, 951–958. https://doi.org/10.1109/CVPR.2009.5206594
+12. Mahapatra, D., Yepes, A. J., Bozorgtabar, B., Roy, S., Ge, Z., & Reyes, M. (2025). Multi-Label Generalized Zero Shot Chest X-Ray Classification by Combining Image-Text Information With Feature Disentanglement. *IEEE Transactions on Medical Imaging*, 44(1), 31–43. https://doi.org/10.1109/TMI.2024.3429471
