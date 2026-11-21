@@ -84,5 +84,49 @@
       "Pleural_Thickening": 1143,
       "Hernia": 86
     }
+  },
+  "train_full": {
+    "n_images": 78184,
+    "n_patients": 25207,
+    "n_removed_unseen": 0,
+    "n_no_finding": 45453,
+    "label_counts": {
+      "Atelectasis": 7489,
+      "Cardiomegaly": 1521,
+      "Effusion": 7896,
+      "Infiltration": 12524,
+      "Mass": 3730,
+      "Nodule": 4306,
+      "Pneumonia": 794,
+      "Pneumothorax": 2411,
+      "Consolidation": 2622,
+      "Edema": 1277,
+      "Emphysema": 1279,
+      "Fibrosis": 1125,
+      "Pleural_Thickening": 2039,
+      "Hernia": 126
+    }
+  },
+  "val_full": {
+    "n_images": 8340,
+    "n_patients": 2801,
+    "n_removed_unseen": 0,
+    "n_no_finding": 5047,
+    "label_counts": {
+      "Atelectasis": 791,
+      "Cardiomegaly": 186,
+      "Effusion": 763,
+      "Infiltration": 1258,
+      "Mass": 304,
+      "Nodule": 402,
+      "Pneumonia": 82,
+      "Pneumothorax": 226,
+      "Consolidation": 230,
+      "Edema": 101,
+      "Emphysema": 144,
+      "Fibrosis": 126,
+      "Pleural_Thickening": 203,
+      "Hernia": 15
+    }
   }
 }

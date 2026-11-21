@@ -2,6 +2,7 @@
 
 python scripts/make_splits.py --csv data/Data_Entry_2017.csv
 Output: splits/{train,val,test}.csv, results/data_stats.json
+        splits/{train,val}_full.csv: pasien sama tanpa filter unseen, hanya untuk upper bound supervised (E08)
 """
 import argparse
 import json
@@ -50,7 +51,8 @@ def main(csv_path):
 
     cols = ["Image Index", "Patient ID"] + LABELS
     stats = {"seed": SEED, "val_frac_patients": VAL_FRAC, "seen": SEEN, "unseen": UNSEEN}
-    for name, d, before in [("train", train, train_all), ("val", val, val_all), ("test", test, test)]:
+    for name, d, before in [("train", train, train_all), ("val", val, val_all), ("test", test, test),
+                            ("train_full", train_all, train_all), ("val_full", val_all, val_all)]:
         d[cols].to_csv(ROOT / f"splits/{name}.csv", index=False)
         stats[name] = {
             "n_images": len(d), "n_patients": d["Patient ID"].nunique(),
