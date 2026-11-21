@@ -10,6 +10,7 @@
 | Backbone utama | DenseNet-121 pretrained ImageNet | Standar rontgen dada (CheXNet) dan dipakai Hayat dkk. |
 | Baseline Hayat | Dikutip, tidak dijalankan ulang | Hemat waktu; angka sebagai acuan kisaran |
 | Resolusi | 224 × 224 | Komputasi |
+| Sumber citra | Mirror Kaggle `khanfashee/nih-chest-x-ray-14-224x224-resized`; split list dari `nih-chest-xrays/data` | Sudah 224 × 224, tidak perlu resize sendiri |
 | Seed inti | 42 | Reprodusibilitas |
 
 Perubahan keputusan di atas harus disepakati tim dan dicatat di bagian ini beserta tanggalnya.
@@ -17,6 +18,7 @@ Perubahan keputusan di atas harus disepakati tim dan dicatat di bagian ini beser
 **Catatan perubahan**
 - 21 Nov 2026 (v1.1): seluruh fondasi Hari 1 (repo, resize, split, dataset, model, loss, training, evaluasi inti, encoding teks, embedding T1) didelegasikan ke Ferri. Anggota lain mengerjakan persiapan jalur yang tidak bergantung pada `common/`, lalu menjalankan eksperimen masing-masing setelah smoke test.
 - 21 Nov 2026 (v1.2): seluruh persiapan (teks T2, metrik sekunder, `merge_results.py`, `gradcam.py`, notebook kemiripan, baseline acak, semua config) juga dikerjakan Ferri. Fathur, Fayyazi, dan Seif hanya menjalankan eksperimen masing-masing (bagian 13.3).
+- 22 Nov 2026 (v1.3): citra memakai mirror resize `khanfashee/nih-chest-x-ray-14-224x224-resized` (224 × 224, grayscale PNG, CC0), tidak resize sendiri. `train_val_list.txt` dan `test_list.txt` resmi disalin ke `splits/`.
 
 ---
 

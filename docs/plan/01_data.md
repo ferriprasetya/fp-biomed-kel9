@@ -48,7 +48,7 @@ Tidak ada informasi tentang penyakit unseen (citra, label, maupun teksnya) yang 
 
 ### 5.5 Preprocessing
 
-- Resize ke **224 × 224** sekali di awal, disimpan sebagai dataset terpisah (Kaggle dataset privat tim).
+- Pakai mirror Kaggle `khanfashee/nih-chest-x-ray-14-224x224-resized` (sudah 224 × 224, grayscale PNG, CC0). Split list resmi diambil dari `nih-chest-xrays/data` (disalin ke `splits/`).
 - Normalisasi ImageNet (mean/std).
 - Augmentasi train: rotasi acak ±10°, sedikit perubahan brightness/contrast. Tidak ada flip vertikal.
 - Statistik akhir (jumlah citra train/val/test, distribusi label) dicatat di `results/data_stats.json`.

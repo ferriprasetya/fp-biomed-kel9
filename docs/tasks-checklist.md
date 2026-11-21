@@ -13,7 +13,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
 | F01 | Repo + struktur folder | Ferri | F1 · 22 Nov | done | | §13.2 |
-| F02 | Resize citra 224 → Kaggle dataset tim | Ferri | F1 · 22 Nov | todo | | §13.2 |
+| F02 | Resize citra 224 → Kaggle dataset tim | Ferri | F1 · 22 Nov | done | pakai mirror resize, tidak resize sendiri | §13.2 |
 | F03 | `labels.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
 | F04 | Split per pasien + filter unseen + `data_stats.json` | Ferri | F1 · 22 Nov | todo | | §13.2 |
 | F05 | `dataset.py` | Ferri | F1 · 22 Nov | todo | | §13.2 |
