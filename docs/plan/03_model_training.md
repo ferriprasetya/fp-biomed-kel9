@@ -29,6 +29,7 @@ citra 224×224 ──► Backbone (DenseNet-121, pretrained ImageNet) ──► 
 | Temperatur τ | 0,07 (tetap) |
 | Bias b | Skalar yang dipelajari, inisialisasi 0. Menggeser titik tengah sigmoid agar skor tidak terkunci di 0,5 saat cos = 0 |
 | Probabilitas | `p_c = sigmoid(logit_c)` |
+| Centering `T` (opsional) | `center_emb: false` (default). Jika `true`: `T_c ← L2(T_c − mean_seen T)` sebelum disimpan sebagai buffer; ablasi E01c (lihat `02_text_semantics.md` §6.4) |
 
 ### 7.3 Mengapa desain ini memungkinkan zero-shot
 
@@ -54,6 +55,7 @@ DenseNet-121 dengan linear head 14 output + sigmoid, dilatih dengan ke-14 label 
 | Scheduler | ReduceLROnPlateau, faktor 0,1, patience 1 |
 | Mixed precision | Aktif (AMP) |
 | Seed | 42 untuk run inti; 43 dan 44 untuk pengulangan |
+| Urutan data | Loader training (`train=True`, termasuk `train_full` E08) di-shuffle; val/test berurutan sesuai CSV (urutan `scores_*.npy`) |
 
 ### 8.2 Loss
 

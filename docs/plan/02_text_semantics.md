@@ -43,6 +43,7 @@ Aturan larangan menyebut nama penyakit mencegah embedding hanya "menyalin" T1.
 - **Banyak kalimat per penyakit (T2/T3):** encode tiap kalimat, rata-ratakan, normalisasi ulang.
 - **Output:** `embeddings/class_emb_T{1,2,3}.pt` berukuran **14 × 768**, urutan mengikuti `labels.py`.
 - Embedding **dibekukan** (tidak ikut dilatih).
+- **Centering (ablasi, default off):** `center_emb: true` → embedding dikurangi rata-rata 10 embedding seen lalu L2 ulang (`common/model.py`). Alasan: cos antarkelas mentah sangat tinggi (rata-rata T1 0,946, T2 0,982) sehingga skor unseen cenderung meniru skor seen; setelah centering ±0,0. Hanya memakai teks seen → tetap inductive. Diuji di E01c; jadi default hanya atas kesepakatan tim (lihat `08_decisions_refs.md` §16, catatan 22 Nov 2026).
 - Opsional: CXR-BERT sebagai encoder pembanding.
 
 ---

@@ -22,6 +22,7 @@
 
 1. E01, E03, E05 (BCE untuk ketiga teks) — menjawab RQ1.
 2. E09 dan E08 — lower bound dan upper bound.
+   E01c (ablasi centering) setelah E01 selesai, agar dibandingkan langsung dengan E01.
 3. E02, E04, E06 (ASL) — menjawab RQ2.
 4. E07, E12 — RQ3.
 5. E10–E11 — keandalan.
