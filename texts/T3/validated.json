@@ -1,0 +1,93 @@
+{
+  "Atelectasis": [
+    "A wedge-shaped or triangular homogeneous opacity has its apex at the hilum and its base toward the pleural surface.",
+    "A minor fissure is displaced from its normal position, appearing as a sharp, bowed or angled border along the opacified lung.",
+    "The trachea and mediastinal silhouette are shifted toward the side of the opacity.",
+    "The hemidiaphragm on the same side as the opacity is elevated, sometimes with a small triangular peak along its dome.",
+    "Linear, band-like opacities with sharp margins lie horizontally or obliquely in the lower lung zones, often parallel to the diaphragm."
+  ],
+  "Cardiomegaly": [
+    "The transverse width of the cardiac silhouette exceeds half of the maximal internal thoracic width (cardiothoracic ratio >0.50 on PA view).",
+    "The left heart border extends laterally beyond the midclavicular line toward the left lateral chest wall.",
+    "The cardiac apex is displaced, pointing downward and laterally toward the left costophrenic angle or lifted above the left hemidiaphragm.",
+    "The right heart border bulges convexly into the right lung field, projecting farther than usual from the right margin of the spine."
+  ],
+  "Effusion": [
+    "The lateral costophrenic angle is blunted, with loss of its normal sharp, acute contour.",
+    "A homogeneous, dense opacity occupies the lower lung zone and obscures the underlying lung markings.",
+    "The upper border of the opacity forms a concave, meniscus-shaped curve that rises higher laterally along the chest wall.",
+    "The hemidiaphragm silhouette is obscured, with its normal dome-shaped border no longer visible.",
+    "The trachea and heart borders are displaced toward the side opposite a large hemithoracic opacity."
+  ],
+  "Infiltration": [
+    "Ill-defined, hazy areas of increased density partially obscure the underlying vascular markings.",
+    "Patchy, fluffy opacities with indistinct borders are scattered within one or both lung fields.",
+    "Branching, tubular lucencies are visible within an area of increased lung density."
+  ],
+  "Mass": [
+    "A rounded or oval opacity larger than 3 cm in diameter is projected over the lung field.",
+    "The opacity has spiculated, lobulated, or irregular margins that stand out against the surrounding aerated lung.",
+    "The lesion shows homogeneous soft-tissue density that obscures the underlying vascular markings.",
+    "A focal, asymmetric, convex bulge enlarges one hilum and increases its density compared with the opposite side.",
+    "A thick-walled lucency with an irregular, nodular inner margin lies within the focal opacity, with or without an air-fluid level."
+  ],
+  "Nodule": [
+    "A single rounded opacity measuring 3 cm or less in diameter is visible within the lung field.",
+    "The opacity has a discrete margin that may be smooth, lobulated, or spiculated.",
+    "The opacity is surrounded by lucent, aerated lung on all sides, separate from the hilum, mediastinum, and pleura.",
+    "A dense white focus of central, laminated, popcorn-like, or diffuse calcification is visible within the small round opacity."
+  ],
+  "Pneumonia": [
+    "A homogeneous white opacity with ill-defined borders fills part or all of a lobe and may end sharply at a fissure.",
+    "Dark, branching tubular lucencies run through an area of dense white lung.",
+    "Multiple fluffy, poorly marginated white patches are scattered in one or both lungs, often in the lower zones and around the bronchi.",
+    "Fine linear markings or hazy, faintly increased density spread through the perihilar or lower lungs, with vessel margins blurred but still partly visible."
+  ],
+  "Pneumothorax": [
+    "A thin, sharply defined white visceral pleural line runs roughly parallel to the inner chest wall, convex toward it.",
+    "No lung markings are visible in the space between the white line and the inner rib margins.",
+    "A uniformly hyperlucent (black) zone occupies the lung periphery, most often crescent-shaped at the apex on an upright view.",
+    "The costophrenic sulcus is abnormally deep and lucent, extending inferiorly along the lateral chest wall on a supine view.",
+    "The lung is reduced in size and displaced toward the hilum, with its outer edge separated from the chest wall by a lucent gap."
+  ],
+  "Consolidation": [
+    "A homogeneous or patchy white opacity obscures the underlying vascular markings within the affected lung zone.",
+    "Branching, dark, tubular air-filled bronchi stand out against the surrounding white lung (air bronchograms).",
+    "The opacity has ill-defined, fluffy margins where it fades into adjacent aerated lung.",
+    "The opacity has a sharp, straight border where it abuts a fissure, such as the minor fissure, in a segmental or lobar distribution.",
+    "The normal heart border or hemidiaphragm contour is lost where the opacity lies directly against it (silhouette sign)."
+  ],
+  "Edema": [
+    "Bilateral, symmetric perihilar airspace opacities form a \"bat-wing\" pattern with relative sparing of the lung periphery.",
+    "Thin, short (1–2 cm) horizontal linear opacities extend perpendicular to the pleural surface at the lateral lung bases (Kerley B lines).",
+    "The hila appear enlarged and hazy, with indistinct, blurred vascular margins.",
+    "Upper-zone vessels are distended, with a diameter equal to or greater than that of the lower-zone vessels (cephalization).",
+    "Bronchi seen end-on near the hila show thickened, ill-defined ring-shaped walls (peribronchial cuffing)."
+  ],
+  "Emphysema": [
+    "More than six anterior ribs are visible above the diaphragm.",
+    "The hemidiaphragms are flattened, with loss of their normal dome contour.",
+    "The lungs show abnormally increased lucency, with sparse, thinned, and rapidly tapering peripheral vascular markings.",
+    "Focal rounded lucent areas without internal lung markings are present, bordered by thin, smooth, hairline walls.",
+    "The cardiac silhouette is narrow, elongated, and vertically oriented in the midline, with lucent lung visible beneath its inferior border."
+  ],
+  "Fibrosis": [
+    "Fine-to-coarse reticular opacities form an irregular net-like pattern of intersecting lines, predominantly in the peripheral and basal zones of both lungs.",
+    "Both lungs appear reduced in volume, with elevated hemidiaphragms and crowded lower-zone markings.",
+    "The heart borders and hemidiaphragm contours appear shaggy and ill-defined where they abut adjacent linear opacities."
+  ],
+  "Pleural_Thickening": [
+    "A smooth or irregular band of soft-tissue density runs parallel to the inner margin of the lateral chest wall, separating the lung edge from the ribs.",
+    "The costophrenic angle is blunted, with a sharply angulated or straightened contour.",
+    "A cap-like soft-tissue opacity lies along the lung apex, with a smooth or undulating lower border.",
+    "A focal, plaque-like opacity along the chest wall or hemidiaphragm has a sharp inner margin when seen in profile and an ill-defined, veil-like appearance when seen en face.",
+    "A continuous sheet-like opacity extends along at least one quarter of the lateral chest wall, with tapering upper and lower margins."
+  ],
+  "Hernia": [
+    "A rounded soft-tissue opacity projects over the cardiac silhouette in the midline or just left of midline, immediately above the diaphragm.",
+    "An air-fluid level with a straight horizontal border lies within the retrocardiac opacity on the upright image.",
+    "A gas-filled lucency with a thin, smooth, curved wall is seen behind the heart, above the level of the hemidiaphragms.",
+    "A smooth, well-defined convex border forms a double contour through or beyond the lower right or left heart border.",
+    "The normal gastric air bubble is absent or reduced beneath the left hemidiaphragm."
+  ]
+}

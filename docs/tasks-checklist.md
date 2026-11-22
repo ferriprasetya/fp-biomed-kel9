@@ -25,7 +25,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | F11 | `encode_text.py` + embedding T1/T2 | Ferri | F1 · 22 Nov | done | 14×768 L2; cos antarkelas tinggi (T1 mean 0.95, T2 mean 0.98), sifat mean pooling BERT, pantau di A03 | §13.2 |
 | F12 | Config E01–E04, E07–E09 + `base.yaml` | Ferri | F1 · 22 Nov | done | `configs/<nama>/<run_id>.yaml`; E08 pakai `train_full`/`val_full`; E09 via `scripts/random_baseline.py`; smoke: `--set frac=0.02 epochs=1` | §13.2 |
 | F13 | `random_baseline.py` | Ferri | F1 · 22 Nov | done | `scripts/random_baseline.py` → `results/E09_random_s42/` (+ `evaluate.save_run`); uji lokal: test S 0.500 U 0.487 H 0.493, ±85 s | §13.2 |
-| F14 | Teks T3 (prompt, raw, validated, README) + embedding T3 | Ferri | F1 · 23 Nov | todo | | §13.2 |
+| F14 | Teks T3 (prompt, raw, validated, README) + embedding T3 | Ferri | F1 · 23 Nov | done | Claude Opus 5.5; raw 70 → validated 63 kalimat; embedding 14×768, cos antarkelas mean 0,993; T3 dibekukan; tanpa validasi radiolog, lihat `texts/T3/README.md` | §13.2 |
 | F15 | Config E05/E06 | Ferri | F1 · 23 Nov | todo | | §13.2 |
 | F16 | `merge_results.py` | Ferri | F1 · 23 Nov | todo | | §13.2 |
 | F17 | `gradcam.py` | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
