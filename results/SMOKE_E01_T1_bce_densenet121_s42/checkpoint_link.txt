@@ -1,1 +1,1 @@
-/kaggle/working/ckpt/SMOKE_E01_T1_bce_densenet121_s42/best.pt
+/tmp/ckpt/SMOKE_E01_T1_bce_densenet121_s42/best.pt

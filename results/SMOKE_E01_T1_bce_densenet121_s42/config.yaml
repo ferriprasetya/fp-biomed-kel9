@@ -2,6 +2,7 @@ model: zsl
 backbone: densenet121
 text: T1
 loss: bce
+center_emb: false
 tau: 0.07
 dropout: 0.2
 lr: 0.0001
