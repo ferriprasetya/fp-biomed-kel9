@@ -82,7 +82,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 ## Milestone
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| M01 | "Fondasi siap" diumumkan (F01–F13, F19 done) | Ferri | 22 Nov ±21.00 | todo | Umumkan perubahan `common/`: `dataset.py` shuffle saat `train=True` (`7910e04`); `evaluate.py` kunci `gzsl_at_k_findings` + ZSL dari logit (`50d5fc0`); `model.py` flag `center_emb` default off (`1cfca0c`); aturan `checkpoint_link.txt` = URL Kaggle Dataset (`469d382`); minta konfirmasi tim untuk catatan §16 v1.4 | §13.1, §14 |
+| M01 | "Fondasi siap" diumumkan (F01–F13, F19 done) | Ferri | 22 Nov ±21.00 | done | Perubahan `common/`: `dataset.py` shuffle saat `train=True` (`7910e04`); `evaluate.py` kunci `gzsl_at_k_findings` + ZSL dari logit (`50d5fc0`); `model.py` flag `center_emb` default off (`1cfca0c`); aturan `checkpoint_link.txt` = URL Kaggle Dataset (`469d382`); Tambahan catatan §16 v1.4 | §13.1, §14 |
 | M02 | Checkpoint 50% (fondasi, X01–X09, A01–A03 done) | Semua | 26 Nov | todo | | §14 |
 | M03 | Feature freeze: tidak ada eksperimen baru | Semua | 4 Des | todo | | §14 |
 | M04 | Pengumpulan | Semua | ±12 Des | todo | | §14 |
