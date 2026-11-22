@@ -6,12 +6,12 @@
 | Split | Resmi NIH per pasien + 10% pasien sebagai validation | Menghindari kebocoran pasien; konsisten dengan kritik terhadap paper acuan |
 | Pemilihan model | mAUROC seen di validation | Tidak memakai informasi unseen (inductive ZSL ketat) |
 | Encoder teks | PubMedBERT, mean pooling | Encoder biomedis; T1/T2/T3 dibandingkan dengan encoder yang sama |
-| LLM untuk T3 | Ditentukan tim; dicatat di `texts/T3/README.md` | — |
+| LLM untuk T3 | Ditentukan tim; dicatat di `texts/T3/README.md` | Kendala dan preseden, lihat `texts/T3/README.md`; tanpa perbandingan antar-LLM |
 | Backbone utama | DenseNet-121 pretrained ImageNet | Standar rontgen dada (CheXNet) dan dipakai Hayat dkk. |
 | Baseline Hayat | Dikutip, tidak dijalankan ulang | Hemat waktu; angka sebagai acuan kisaran |
-| Resolusi | 224 × 224 | Komputasi |
+| Resolusi | 224 × 224 | Komputasi; KAD 224 vs 512 hampir sama (§8.4) |
 | Sumber citra | Mirror Kaggle `khanfashee/nih-chest-x-ray-14-224x224-resized`; split list dari `nih-chest-xrays/data` | Sudah 224 × 224, tidak perlu resize sendiri |
-| Seed inti | 42 | Reprodusibilitas |
+| Seed inti | 42 | Reprodusibilitas; angka 42 hanya konvensi |
 
 Perubahan keputusan di atas harus disepakati tim dan dicatat di bagian ini beserta tanggalnya.
 
@@ -20,6 +20,7 @@ Perubahan keputusan di atas harus disepakati tim dan dicatat di bagian ini beser
 - 21 Nov 2026 (v1.2): seluruh persiapan (teks T2, metrik sekunder, `merge_results.py`, `gradcam.py`, notebook kemiripan, baseline acak, semua config) juga dikerjakan Ferri. Fathur, Fayyazi, dan Seif hanya menjalankan eksperimen masing-masing (bagian 13.3).
 - 22 Nov 2026 (v1.3): citra memakai mirror resize `khanfashee/nih-chest-x-ray-14-224x224-resized` (224 × 224, grayscale PNG, CC0), tidak resize sendiri. `train_val_list.txt` dan `test_list.txt` resmi disalin ke `splits/`.
 - 22 Nov 2026 (v1.4, diputuskan Ferri; perlu konfirmasi tim saat M01; tabel di atas tidak berubah): (a) centering embedding kelas (kurangi rata-rata embedding seen) hanya ablasi E01c, **bukan** default, karena cos antarkelas T1/T2 0,95/0,98 dan dasar literaturnya tidak langsung (Hayat dkk. Tabel 3: pembentukan ruang teks lewat L_con menaikkan U 0,601 → 0,663); default berubah hanya jika E01c jauh lebih baik dan tim setuju. (b) Test set tetap test resmi penuh (termasuk ±39% No Finding, seperti Xplainer); ditambah `gzsl_at_k_findings` sebagai pembanding kasar Hayat dkk. (c) `zsl_mAUROC_U` dihitung dengan softmax atas logit dan menjadi metrik sekunder (tidak dilaporkan Hayat dkk.). (d) `checkpoint_link.txt` wajib URL Kaggle Dataset private `<run_id>`.
+- 22 Nov 2026 (v1.5, diputuskan Ferri atas pertanyaan tim, berdasarkan review paper dan alasan teknis; nilai config tidak berubah): (a) istilah "config terbaik" diganti "config terpilih" dan aturannya ditulis di `05_experiments.md` §10.4 (sebelumnya hanya di skill `plan-experiment`). (b) Alasan setiap nilai config ditulis di `03_model_training.md` §8.4; kolom Alasan LLM T3, resolusi, dan seed di tabel dilengkapi. (c) Aturan seri dan arti "model terbaik" ditetapkan di §10.4. (d) E01c tetap ablasi; menggantikan klausa "default berubah hanya jika E01c jauh lebih baik" pada v1.4 (a).
 
 ---
 

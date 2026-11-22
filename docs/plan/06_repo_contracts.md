@@ -37,10 +37,10 @@ fp-biomed-kel9/
 | Dataloader | `(tensor citra 3×224×224, tensor label 14)` | Ferri → semua |
 | Teks kelas | `texts/T1`, `texts/T2`, `texts/T3` (lengkap dengan sumber dan prompt) | Ferri → semua |
 | Embedding kelas | `class_emb_T1.pt`, `class_emb_T2.pt`, `class_emb_T3.pt`: tensor `14 × 768`, urutan `labels.py`, L2-normalized | Ferri → semua |
-| Config run | Satu file YAML siap pakai per eksperimen: `configs/<nama>/<run_id>.yaml`, hanya berisi key yang menimpa `base.yaml`. Run yang dibandingkan hanya boleh berbeda pada variabel yang diuji: jangan mengubah hyperparameter per run atau `base.yaml` (OOM: lapor Ferri dulu, §13.4). Smoke: `--set frac=0.02 epochs=1 run_id=SMOKE_<run_id>` agar hasil run penuh tidak tertimpa | Ferri → pemilik eksperimen |
+| Config run | Satu file YAML siap pakai per eksperimen: `configs/<nama>/<run_id>.yaml`, hanya berisi key yang menimpa `base.yaml`. Run yang dibandingkan hanya boleh berbeda pada variabel yang diuji: jangan mengubah hyperparameter per run atau `base.yaml` (OOM: lapor Ferri dulu, §13.4). Setiap key/nilai baru wajib disertai alasan di `03_model_training.md` §8.4. Smoke: `--set frac=0.02 epochs=1 run_id=SMOKE_<run_id>` agar hasil run penuh tidak tertimpa | Ferri → pemilik eksperimen |
 | Prediksi | `scores_*.npy`: array `N × 14` probabilitas, urutan baris = urutan CSV split | `train.py` (Ferri) → semua |
 | Metrik | `metrics.json` (12.3): semua metrik utama dan sekunder | `evaluate.py` (Ferri) → semua |
-| Tabel gabungan | `scripts/merge_results.py` → `results/summary.csv` | Ferri (skrip) → Fathur (menjalankan) |
+| Tabel gabungan | `scripts/merge_results.py` → `results/summary.csv`: satu baris per run penuh (tanpa SMOKE), kolom config, metrik + CI, AUROC 14 penyakit; hanya dibuat oleh skrip, jangan diedit manual. Urut `run_id`, bukan ranking; jangan memilih run dari kolom test (§10.4) | Ferri (skrip) → Fathur (menjalankan) |
 
 Semua skrip **wajib** mengimpor urutan label dari `common/labels.py`.
 

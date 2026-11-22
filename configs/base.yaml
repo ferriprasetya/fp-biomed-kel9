@@ -1,4 +1,5 @@
 # Default hiperparameter (docs/plan/03_model_training.md §8.1). Config run hanya menimpa key yang berbeda.
+# Alasan setiap nilai: docs/plan/03_model_training.md §8.4.
 model: zsl              # zsl | supervised
 backbone: densenet121   # densenet121 | resnet50
 text: T1                # T1 | T2 | T3 → embeddings/class_emb_<text>.pt
@@ -8,7 +9,7 @@ tau: 0.07
 dropout: 0.2
 lr: 1.0e-4
 weight_decay: 1.0e-4
-batch_size: 64          # turunkan ke 32 jika OOM; catat di config run
+batch_size: 64          # OOM: lapor Ferri, jangan diubah per run (§12.2)
 epochs: 10
 patience: 2             # early stopping pada val mAUROC_S
 lr_factor: 0.1          # ReduceLROnPlateau

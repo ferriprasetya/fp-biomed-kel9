@@ -28,6 +28,13 @@ claude -p "<prompt>" --model claude-opus-5-5 --safe-mode --strict-mcp-config \
   "You are a Claude agent, built on Anthropic's Claude Agent SDK.", info environment, dan email user. Sampling tidak bisa diatur.
 - Semua 14 panggilan sekali jalan, tanpa generate ulang. `raw.json` = jawaban apa adanya, hanya nomor urut yang dibuang.
 
+## Alasan memilih LLM
+Ditulis 22 Nov 2026, setelah teks dibuat; bukan hasil perbandingan antar-LLM.
+- **Preseden:** Xplainer memakai LLM umum (ChatGPT) untuk membuat deskripsi, lalu memvalidasinya (Pellegrini dkk. hlm. 3).
+- **Kendala:** tersedia bagi pembuat teks lewat Claude Code CLI; ID model dan perintah bisa dicatat.
+- **Batas:** tidak diklaim lebih akurat dari LLM lain. Xplainer divalidasi radiolog, T3 tidak. Hasil T3 berlaku untuk satu LLM ini.
+- Teks dibekukan sebelum ada run T3, jadi tidak disesuaikan dengan hasil T3.
+
 ## Alasan desain prompt
 Pendekatan mengikuti Pellegrini dkk. 2023 (Xplainer; LLM mendeskripsikan observasi X-ray per patologi). Kata-kata prompt
 adalah desain proyek ini.

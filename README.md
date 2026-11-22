@@ -80,6 +80,14 @@ python -m common.train --config configs/<anggota>/<run_id>.yaml
 Sebelum run penuh, wajib menjalankan smoke test dulu (subset 2%, 1 epoch). Lihat
 [`docs/plan/05_experiments.md`](docs/plan/05_experiments.md).
 
+**Tabel gabungan** (tanpa GPU, setelah `git pull`; skrip memeriksa kelengkapan dan konsistensi tiap run):
+
+```bash
+python scripts/merge_results.py   # → results/summary.csv
+```
+
+Run "DITOLAK" tidak masuk tabel; "PERINGATAN" perlu dicek pemilik run. `summary.csv` dijalankan dan di-commit Fathur.
+
 ## Untuk anggota tim
 
 1. Baca bagian tugasmu di [`docs/plan/07_team_schedule.md`](docs/plan/07_team_schedule.md). Eksperimen

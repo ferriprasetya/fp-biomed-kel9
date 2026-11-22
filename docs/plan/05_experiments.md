@@ -14,9 +14,9 @@
 | E08 | DenseNet-121 | — (supervised 14 label) | BCE | 42 | Upper bound | Seif |
 | E09 | — | — (acak) | — | — | Lower bound | Seif |
 | E01c | DenseNet-121 | T1, embedding di-center (rata-rata seen) | BCE | 42 | Ablasi (dasar: Hayat dkk. Tabel 3, hlm. 11) | Ferri |
-| E10–E11 | Konfigurasi terbaik E01–E06 | | | 43, 44 | Keandalan | Pemilik konfigurasi terbaik |
-| E12 | ResNet50 | Teks terbaik | Loss terbaik | 42 | Pembanding | Seif |
-| E13 | DenseNet-121 | Teks terbaik, encoder CXR-BERT | Loss terbaik | 42 | Opsional | Fayyazi |
+| E10–E11 | Config terpilih (§10.4) | | | 43, 44 | Keandalan | Pemilik config terpilih |
+| E12 | ResNet50 | Teks terpilih | Loss terpilih | 42 | Pembanding | Seif |
+| E13 | DenseNet-121 | Teks terpilih, encoder CXR-BERT | Loss terpilih | 42 | Opsional | Fayyazi |
 
 ### 10.2 Urutan prioritas jika waktu atau GPU terbatas
 
@@ -33,5 +33,35 @@
 - Subset 2% data train/val/test, 1 epoch, teks T1.
 - Lolos jika: training berjalan, `metrics.json` keluar dengan semua kunci, AUROC terhitung untuk ke-14 penyakit, dan durasi per epoch tercatat untuk memperkirakan run penuh.
 
----
+### 10.4 Config terpilih (dulu ditulis "terbaik")
 
+**Config terpilih** = run E01–E06 dengan `val mAUROC_S` tertinggi. Teks dan loss-nya dipakai di E10–E13. Peringkat sementara
+boleh berganti selama E01–E06 berjalan; setelah keenamnya selesai, pilihan dikunci sekali. Nilai test tidak dipakai memilih.
+Istilah ini tidak berarti paling unggul pada unseen.
+
+| Pilihan | Alasan |
+|---|---|
+| Hanya `val mAUROC_S` | Satu-satunya metrik pemilihan tanpa label unseen (§8.3; prinsip Lampert dkk. hlm. 5–6). Hayat dkk. (hlm. 8) memakai H di val, yang melihat unseen |
+| Kandidat hanya E01–E06 | Config sama kecuali teks dan loss. E07 beda backbone, E01c ablasi, E08 melihat unseen dan memakai `val_full`, E09 tanpa model |
+| Dikunci setelah lengkap | Semua kombinasi mendapat kesempatan sama |
+| E10–E11 seed 43, 44 | Mengukur variasi seed tanpa mengubah hal lain |
+| E12 ResNet50 | Pembanding backbone (RQ3) |
+| E13 CXR-BERT | Pembanding encoder teks |
+
+Keterbatasan: val S tidak mengukur unseen dan selisihnya bisa sekecil variasi seed. RQ1 dan RQ2 tetap dijawab dengan semua
+run E01–E06.
+
+**Seri.** Jika val mAUROC-S sama sampai 3 desimal, pilih BCE sebelum ASL, lalu T1, T2, T3. Alasan: di bawah 0,001 selisih
+jauh lebih kecil dari ketidakpastian sampling val (bootstrap E03: simpangan baku 0,006, CI 0,760–0,781), jadi pilih yang
+lebih sederhana. Urutan ini konvensi yang ditetapkan sebelum E01–E06 lengkap, bukan klaim BCE/T1 lebih baik. Jika selisih
+dua teratas < 0,006, pilihan tetap berlaku, tetapi laporan wajib menyebut selisihnya kecil (0,006 = patokan kasar satu model, bukan uji berpasangan).
+
+**E01c tetap ablasi** apa pun hasilnya: default `center_emb: false` tidak diganti dan E01c tidak menjadi config terpilih.
+Alasan: (1) val S tidak bisa menilai tujuan centering; di Hayat dkk. Tabel 3 (hlm. 11) seen nyaris tetap (0,790 → 0,783) saat
+unseen naik (0,574 → 0,663); (2) memilih dari U test melanggar inductive ZSL; (3) mengganti default menuntut E01–E06 diulang,
+termasuk E03. E01c vs E01 dilaporkan dengan paired bootstrap. Centering pada teks lain, jika dilakukan, ditandai eksploratif.
+
+**"Model terbaik"** pada §4.2, H5, dan Grad-CAM (A06) dibaca sebagai config terpilih, agar tidak dipilih dari angka test.
+Kriteria dan hipotesisnya sendiri tidak berubah.
+
+---

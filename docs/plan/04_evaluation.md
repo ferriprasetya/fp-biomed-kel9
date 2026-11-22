@@ -26,7 +26,7 @@ Threshold tetap **tidak** dipakai untuk penyakit unseen, karena menentukannya bu
 
 - **Bootstrap 95% CI:** 1.000 resample citra test, untuk semua metrik utama.
 - **Paired bootstrap** untuk membandingkan dua konfigurasi (mis. T3 vs T1): resample citra yang sama untuk kedua model, hitung selisih mAUROC-U, laporkan 95% CI selisih.
-- **Seed:** konfigurasi terbaik diulang 3 seed; laporkan rata-rata ± simpangan baku.
+- **Seed:** config terpilih (`05_experiments.md` §10.4) diulang 3 seed; laporkan rata-rata ± simpangan baku.
 
 ### 9.4 Baseline wajib
 
@@ -43,7 +43,7 @@ Threshold tetap **tidak** dipakai untuk penyakit unseen, karena menentukannya bu
 
 | Analisis | Isi | Pemilik |
 |---|---|---|
-| Grad-CAM | Attention map pada 3–5 citra per penyakit unseen, untuk model T1 dan model terbaik | Seif |
+| Grad-CAM | Attention map pada 3–5 citra per penyakit unseen, untuk model T1 dan config terpilih | Seif |
 | Kemiripan teks | Matriks cosine 14×14 antar-embedding penyakit untuk T1, T2, T3; dibandingkan dengan co-occurrence label di dataset | Fayyazi |
 | Analisis kesalahan | Penyakit unseen dengan AUROC terendah; contoh false positive/negative; penyakit seen yang paling sering "tertukar" | Ferri + Fathur |
 | Kinerja per penyakit | Grafik AUROC per penyakit untuk semua konfigurasi | Fathur |

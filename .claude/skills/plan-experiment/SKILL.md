@@ -14,11 +14,12 @@ Agnostik: jangan berasumsi isi eksperimen; selalu baca dari dokumen.
    Pelaksana belum diberikan → tanya user (jangan menebak dari `git config`).
 2. **Tujuan.** Baca `docs/plan/00_overview.md`: petakan ke RQ dan hipotesis terkait, serta kriteria suksesnya.
 3. **Ketergantungan.** Baca `docs/experiments/summary.md` (hanya file ini, bukan `result.md` lain):
-   - isi nilai "teks terbaik"/"loss terbaik"/"konfigurasi terbaik" = run dengan **val mAUROC_S** tertinggi
-     di antara E01–E06 berstatus `selesai` (bukan nilai test). Belum ada datanya → hentikan dan laporkan.
+   - isi nilai "teks/loss/config terpilih" (dulu "terbaik"; aturan §10.4 di `05_experiments.md`) = run dengan **val mAUROC_S** tertinggi
+     di antara E01–E06 berstatus `selesai` (bukan nilai test). Keenamnya belum `selesai` → hentikan dan laporkan.
    - pilih run pembanding: run yang berbeda tepat satu variabel dari eksperimen ini (mis. E03 ↔ E01).
 4. **Config.** Turunkan dari `configs/base.yaml` ke `configs/<pelaksana_lowercase>/<run_id>.yaml` (run_id: langkah 6); ubah hanya
    field yang berbeda. Jika config sudah ada, jangan timpa — tampilkan selisihnya dan tanya user.
+   Key/nilai baru wajib punya alasan di `docs/plan/03_model_training.md` §8.4.
    `base.yaml` belum ada → hentikan dan laporkan.
 5. **Cek aturan keras** (lihat `CLAUDE.md`): label/citra unseen tidak masuk training atau pemilihan
    model, pemilihan model = val mAUROC_S, resolusi 224, seed 42 kecuali E10–E11. Laporkan pelanggaran, jangan diam-diam membetulkan.

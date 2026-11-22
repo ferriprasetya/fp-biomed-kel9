@@ -33,7 +33,7 @@ Angka **hanya** dari `results/<run_id>/metrics.json` dan `config.yaml`. Jangan m
      val dan test mAUROC_S berselisih > 0,03, error/NaN di log.txt (cukup grep `error|nan|warn` dari `log.txt`, jangan baca seluruhnya),
      `checkpoint_link.txt` masih berisi path `/kaggle/working` (harus URL Kaggle Dataset `<run_id>`; smoke dikecualikan).
 5. **Implikasi** dan **Catatan untuk laporan**: keputusan konkret untuk run berikutnya (mis. teks/loss
-   mana yang dipakai E10–E13) dan 1–2 kalimat siap kutip.
+   mana yang dipakai E10–E13, mengikuti config terpilih di `05_experiments.md` §10.4, bukan nilai test) dan 1–2 kalimat siap kutip.
 6. **summary.md**: tambahkan **satu baris** di akhir tabel (append; jangan membaca folder lain). Jika
    `run_id` sudah ada, ganti baris itu saja. Kolom temuan ≤ 1 kalimat, diambil dari Implikasi.
 7. **Checklist** `docs/tasks-checklist.md`:
