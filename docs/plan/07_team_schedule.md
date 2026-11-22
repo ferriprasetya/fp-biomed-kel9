@@ -23,15 +23,15 @@
 Semua menjalankan perintah yang sama, hanya file config yang berbeda:
 
 ```
-python -m common.train --config configs/<nama>/<ID>.yaml
+python -m common.train --config configs/<nama>/<run_id>.yaml
 ```
 
 | Anggota | Eksperimen | Config | Pertanyaan yang dijawab | Urutan menjalankan |
 |---|---|---|---|---|
-| **Muhammad Fathur Aziz** | **E01** DenseNet-121 · T1 · BCE<br>**E02** DenseNet-121 · T1 · ASL | `configs/fathur/E01.yaml`, `E02.yaml` | Seberapa baik nama label saja (baseline teks) | E01 → E02 |
-| **Mohammad Akmal Fayyazi** | **E03** DenseNet-121 · T2 · BCE<br>**E04** DenseNet-121 · T2 · ASL<br>*(opsional, Fase 2)* **E13** encoder CXR-BERT | `configs/fayyazi/E03.yaml`, `E04.yaml`, `E13.yaml` | Apakah definisi ontologi klinis membantu | E03 → E04 |
-| **Seifeldein Akbar** | **E09** baseline acak (tanpa training)<br>**E07** ResNet50 · T1 · BCE<br>**E08** DenseNet-121 supervised 14 label · BCE<br>*(Fase 2)* **E12** ResNet50 · teks & loss terbaik | `configs/seif/E07.yaml`, `E08.yaml`, `E12.yaml`; E09 lewat `scripts/random_baseline.py` | Pengaruh backbone, lower bound, dan upper bound | E09 → E07 → E08 |
-| **Ferri Adi Prasetya** | **E05** DenseNet-121 · T3 · BCE<br>**E06** DenseNet-121 · T3 · ASL | `configs/ferri/E05.yaml`, `E06.yaml` | Apakah deskripsi LLM membantu | E05 → E06 |
+| **Muhammad Fathur Aziz** | **E01** DenseNet-121 · T1 · BCE<br>**E02** DenseNet-121 · T1 · ASL | `configs/fathur/E01_T1_bce_densenet121_s42.yaml`, `E02_T1_asl_densenet121_s42.yaml` | Seberapa baik nama label saja (baseline teks) | E01 → E02 |
+| **Mohammad Akmal Fayyazi** | **E03** DenseNet-121 · T2 · BCE<br>**E04** DenseNet-121 · T2 · ASL<br>*(opsional, Fase 2)* **E13** encoder CXR-BERT | `configs/fayyazi/E03_T2_bce_densenet121_s42.yaml`, `E04_T2_asl_densenet121_s42.yaml`; E13 belum dibuat | Apakah definisi ontologi klinis membantu | E03 → E04 |
+| **Seifeldein Akbar** | **E09** baseline acak (tanpa training)<br>**E07** ResNet50 · T1 · BCE<br>**E08** DenseNet-121 supervised 14 label · BCE<br>*(Fase 2)* **E12** ResNet50 · teks & loss terbaik | `configs/seif/E07_T1_bce_resnet50_s42.yaml`, `E08_supervised_bce_densenet121_s42.yaml`; E12 belum dibuat; E09 lewat `scripts/random_baseline.py` | Pengaruh backbone, lower bound, dan upper bound | E09 → E07 → E08 |
+| **Ferri Adi Prasetya** | **E05** DenseNet-121 · T3 · BCE<br>**E06** DenseNet-121 · T3 · ASL | `configs/ferri/E05_T3_bce_densenet121_s42.yaml`, `E06_T3_asl_densenet121_s42.yaml` | Apakah deskripsi LLM membantu | E05 → E06 |
 
 **Tambahan setelah run selesai (tanpa training ulang):**
 - **Fathur:** menjalankan `merge_results.py` setiap malam mulai Rabu dan membagikan tabel gabungan.

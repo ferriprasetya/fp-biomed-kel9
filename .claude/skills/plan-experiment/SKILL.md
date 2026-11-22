@@ -17,7 +17,7 @@ Agnostik: jangan berasumsi isi eksperimen; selalu baca dari dokumen.
    - isi nilai "teks terbaik"/"loss terbaik"/"konfigurasi terbaik" = run dengan **val mAUROC_S** tertinggi
      di antara E01–E06 berstatus `selesai` (bukan nilai test). Belum ada datanya → hentikan dan laporkan.
    - pilih run pembanding: run yang berbeda tepat satu variabel dari eksperimen ini (mis. E03 ↔ E01).
-4. **Config.** Turunkan dari `configs/base.yaml` ke `configs/<pelaksana_lowercase>/<ID>.yaml`; ubah hanya
+4. **Config.** Turunkan dari `configs/base.yaml` ke `configs/<pelaksana_lowercase>/<run_id>.yaml` (run_id: langkah 6); ubah hanya
    field yang berbeda. Jika config sudah ada, jangan timpa — tampilkan selisihnya dan tanya user.
    `base.yaml` belum ada → hentikan dan laporkan.
 5. **Cek aturan keras** (lihat `CLAUDE.md`): label/citra unseen tidak masuk training atau pemilihan
@@ -32,5 +32,5 @@ Agnostik: jangan berasumsi isi eksperimen; selalu baca dari dokumen.
      di akhir kelompok Eksperimen (ID `X` berikutnya, Ref `—`).
    - cek prasyarat: E01–E09 butuh M01 `done`; E10–E12 butuh X01–X06 `done`. Belum → peringatkan user
      (jangan memblokir).
-9. **Laporkan** ke user: run_id, path config, perintah `python -m common.train --config configs/<nama>/<ID>.yaml`,
+9. **Laporkan** ke user: run_id, path config, perintah `python -m common.train --config configs/<nama>/<run_id>.yaml`,
    dan hipotesis yang dicatat. Jangan commit kecuali diminta (tanpa trailer Co-Authored-By).

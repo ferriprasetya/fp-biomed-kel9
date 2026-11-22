@@ -6,7 +6,7 @@
 | Pelaksana | <nama anggota> (mis. Ferri / Fathur / Fayyazi / Seif) |
 | Tanggal | YYYY-MM-DD |
 | Commit | `<git short hash>` (+ "dirty" jika ada perubahan belum di-commit) |
-| Config | `configs/<pemilik>/E0x.yaml` → `results/<run_id>/config.yaml` |
+| Config | `configs/<pemilik>/<run_id>.yaml` → `results/<run_id>/config.yaml` |
 | Lingkungan | GPU, platform (Kaggle/Colab/lokal), durasi training (menit), best_epoch |
 | Checkpoint | isi `results/<run_id>/checkpoint_link.txt` |
 

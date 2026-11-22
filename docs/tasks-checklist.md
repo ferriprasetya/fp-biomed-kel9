@@ -26,7 +26,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | F12 | Config E01–E04, E07–E09 + `base.yaml` | Ferri | F1 · 22 Nov | done | `configs/<nama>/<run_id>.yaml`; E08 pakai `train_full`/`val_full`; E09 via `scripts/random_baseline.py`; smoke: `--set frac=0.02 epochs=1` | §13.2 |
 | F13 | `random_baseline.py` | Ferri | F1 · 22 Nov | done | `scripts/random_baseline.py` → `results/E09_random_s42/` (+ `evaluate.save_run`); uji lokal: test S 0.500 U 0.487 H 0.493, ±85 s | §13.2 |
 | F14 | Teks T3 (prompt, raw, validated, README) + embedding T3 | Ferri | F1 · 23 Nov | done | Claude Opus 5.5; raw 70 → validated 63 kalimat; embedding 14×768, cos antarkelas mean 0,993; T3 dibekukan; tanpa validasi radiolog, lihat `texts/T3/README.md` | §13.2 |
-| F15 | Config E05/E06 | Ferri | F1 · 23 Nov | todo | | §13.2 |
+| F15 | Config E05/E06 | Ferri | F1 · 23 Nov | done | `configs/ferri/E05_T3_bce_densenet121_s42.yaml` dan `E06_T3_asl_densenet121_s42.yaml`; beda dari E01/E03 (E05) dan E02/E04 (E06) hanya `text`; `common/`, `base.yaml`, dan config lain tidak berubah; nama file config = `<run_id>.yaml` (docs + skill disamakan, aturan di §12.2); forward/backward CPU lolos, GPU belum | §13.2 |
 | F16 | `merge_results.py` | Ferri | F1 · 23 Nov | todo | | §13.2 |
 | F17 | `gradcam.py` | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
 | F18 | Notebook matriks kemiripan teks | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
@@ -46,8 +46,8 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | todo | | §13.3 |
-| X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | | §13.3 |
-| X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | | §13.3 |
+| X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; H1 perlu E01 | §13.3 |
+| X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
 | X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | todo | | §13.3 |
 | X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | todo | | §13.3 |
 | X09 | E09 baseline acak (lower bound) | Seif | F1 · 23 Nov | todo | | §13.3 |

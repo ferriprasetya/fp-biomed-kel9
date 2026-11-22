@@ -49,7 +49,7 @@ Rincian lengkapnya ada di [`docs/plan/00_overview.md`](docs/plan/00_overview.md)
 
 ```
 common/        kode inti: labels, dataset, model, losses, train, evaluate, encode_text
-configs/       base.yaml + configs/<anggota>/<ID>.yaml (satu file per eksperimen)
+configs/       base.yaml + configs/<anggota>/<run_id>.yaml (satu file per eksperimen)
 splits/        train.csv, val.csv, test.csv (per pasien)
 texts/         T1/, T2/, T3/: teks kelas beserta sumber dan prompt LLM
 embeddings/    class_emb_T{1,2,3}.pt (14 × 768)
@@ -74,7 +74,7 @@ sudah di-ignore oleh git.
 
 ```bash
 pip install -r requirements.txt
-python -m common.train --config configs/<anggota>/<ID>.yaml
+python -m common.train --config configs/<anggota>/<run_id>.yaml
 ```
 
 Sebelum run penuh, wajib menjalankan smoke test dulu (subset 2%, 1 epoch). Lihat
