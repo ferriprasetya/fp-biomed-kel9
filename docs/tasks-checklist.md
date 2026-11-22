@@ -36,7 +36,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
 | P01 | Akun Kaggle + akses dataset tim; smoke test config E01 | Fathur | F1 · 22 Nov | todo | | §14 |
-| P02 | Akun Kaggle; smoke test config E03 | Fayyazi | F1 · 22 Nov | todo | | §14 |
+| P02 | Akun Kaggle; smoke test config E03 | Fayyazi | F1 · 22 Nov | done | Smoke E03 lolos: `SMOKE_E03_T2_bce_densenet121_s42` | §14 |
 | P03 | Akun Kaggle; smoke test config E07 dan E08 | Seif | F1 · 22 Nov | todo | | §14 |
 
 ## Eksperimen
@@ -44,7 +44,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 |---|---|---|---|---|---|---|
 | X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | todo | | §13.3 |
 | X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | | §13.3 |
-| X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | todo | | §13.3 |
+| X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | todo | | §13.3 |
 | X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | | §13.3 |
 | X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | | §13.3 |
