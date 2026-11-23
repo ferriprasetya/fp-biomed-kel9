@@ -8,7 +8,7 @@
 | Commit | Kode run: `git archive` 23 Nov (`common/` frozen); analisis di `92b3647` (dirty) |
 | Config | `configs/fathur/E01_T1_bce_densenet121_s42.yaml` → `results/E01_T1_bce_densenet121_s42/config.yaml` |
 | Lingkungan | Kaggle sesi interaktif, Tesla T4, CUDA, AMP; train_time_min 68.2 (lihat Masalah); best_epoch 4 (early stop di epoch 6 dari maks. 10) |
-| Checkpoint | Belum diunggah. `checkpoint_link.txt` masih `/kaggle/working/ckpt/E01_T1_bce_densenet121_s42/best.pt`; salinan lokal di `checkpoints/E01_T1_bce_densenet121_s42/best.pt` |
+| Checkpoint | https://www.kaggle.com/datasets/mfathuraziz/e01-t1-bce-densenet121-s42-ckpt (public; slug `-ckpt` karena `e01-t1-bce-densenet121-s42` sudah dipakai notebook run) |
 
 ## Tujuan / hipotesis
 Baseline teks untuk RQ1 (H1, H2): embedding nama label saja (T1). Sebelum run, mAUROC_U diperkirakan di atas
@@ -38,13 +38,14 @@ E01c (centering).
 | 0.5164 | 0.6705 | 0.5562 | 0.5102 |
 
 ## Pengamatan
-- **H2 tidak didukung.** mAUROC_U T1 0.5633 justru lebih tinggi dari E03 (T2) 0.5364. CI 95% tidak overlap (E01 0.5535–0.5739 vs E03 0.5260–0.5474).
-- **mAUROC_S juga tidak setara E03**, berbeda dari dugaan ±0.01: 0.7264 vs 0.7001. CI tidak overlap (0.7191–0.7331 vs 0.6927–0.7068). H: 0.6345 vs 0.6074. CI tidak overlap (0.6272–0.6418 vs 0.5999–0.6150). Uji CI-overlap ini lemah; paired bootstrap (A04) menyusul.
+- **H2 tidak didukung.** mAUROC_U T1 0.5633 justru lebih tinggi dari E03 (T2) 0.5364. Paired bootstrap (1000 resample, E01 − E03): Δ +0.0270, CI 95% 0.0177–0.0358, p(Δ ≤ 0) = 0.000.
+- **mAUROC_S juga tidak setara E03**, berbeda dari dugaan ±0.01: 0.7264 vs 0.7001. Paired Δ S +0.0263 (CI 0.0218–0.0307). H: 0.6345 vs 0.6074, paired Δ +0.0272 (CI 0.0209–0.0330). Ketiganya p(Δ ≤ 0) = 0.000.
 - **Keunggulan U datang hampir seluruhnya dari Edema** (0.670 vs E03 0.541). Pneumonia (0.516 vs 0.540), Emphysema
   (0.556 vs 0.568), dan Fibrosis (0.510 vs 0.496) setara atau lebih rendah. ZSL mAUROC_U (hanya antar-4 unseen) malah
   lebih rendah dari E03 (0.518 vs 0.570). T1 tampak tidak membedakan antar-unseen; skor Edema terbawa kemiripan dengan
   kelas seen (pola sama dengan E07 T1, Edema 0.694).
-- **vs E07 (T1, ResNet50; beda backbone saja):** S 0.7264 vs 0.732, U 0.5633 vs 0.540, H 0.6345 vs 0.621. CI S overlap (setara); CI U tidak overlap (0.5535–0.5739 vs 0.5303–0.5496); CI H sedikit overlap (0.6272–0.6418 vs 0.6142–0.6287), jadi H tidak diklaim lebih baik.
+- **vs E07 (T1, ResNet50; beda backbone saja):** S 0.7264 vs 0.732, U 0.5633 vs 0.540, H 0.6345 vs 0.621. Paired bootstrap (E01 − E07): S Δ −0.0056 (CI −0.0102 s.d. −0.0008), U Δ +0.0234 (CI 0.0165–0.0302), H Δ +0.0131 (CI 0.0082–0.0179). DenseNet-121 sedikit lebih rendah di S tetapi lebih tinggi di U dan H. Unseen: Emphysema +0.070, Fibrosis +0.046, Edema −0.023.
+- **vs E04 (T2 + ASL; beda teks dan loss, bukan pembanding bersih):** paired Δ U +0.0015 (CI −0.0085 s.d. 0.0115, setara), S −0.0533 dan H −0.0185 (keduanya CI di bawah 0).
 - **Posisi H:** 0.6345, di antara E09 acak (0.493) dan E08 supervised (0.805), sekitar 45% dari jarak keduanya.
   Batas bawah CI mAUROC_U (0.5535) > 0.5, jadi menurut aturan E09 run ini menangkap sinyal unseen.
 - **Kurva training:** val mAUROC_S naik sampai epoch 4 (0.7849), lalu turun/datar; lr turun ke 1e-5 di epoch 6 dan
@@ -52,7 +53,6 @@ E01c (centering).
 - **Red flags:**
   - Selisih val–test mAUROC_S 0.0585 (> 0.03). Pola sama di E03 (0.070), E04 (0.051), E07 (0.057), jadi kemungkinan
     karakteristik split (val dan test beda distribusi), bukan masalah run ini.
-  - `checkpoint_link.txt` masih path `/kaggle/working` (lihat Implikasi).
   - Hernia 0.438 (< 0.5, kelas seen paling langka); tidak ada error/NaN di `log.txt`.
 
 ## Masalah & penyimpangan
@@ -66,7 +66,6 @@ E01c (centering).
     jumlah durasi epoch 58.7 menit).
 
 ## Implikasi untuk eksperimen berikutnya
-- Unggah `best.pt` sebagai Kaggle Dataset `e01-t1-bce-densenet121-s42`, lalu ganti isi `checkpoint_link.txt` dengan URL-nya.
 - Config terpilih (§10.4, val mAUROC_S): sementara E04 (0.831) > E01 (0.785) > E03 (0.770). Belum dikunci sampai E01–E06 lengkap.
 - Klaim RQ1 jangan bertumpu pada mAUROC_U saja: laporkan per label dan ZSL mAUROC_U, karena T1 > T2 di U tetapi T1 < T2 di ZSL U.
 - E02 (T1 ASL) jalan berikutnya; bandingkan dengan E01 (beda loss saja) dan dengan pasangan E03→E04 (efek ASL di T2).
