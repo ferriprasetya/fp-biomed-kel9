@@ -45,7 +45,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | todo | | §13.3 |
 | X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
-| X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | todo | | §13.3 |
+| X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | done | `E04_T2_asl_densenet121_s42`; [result.md](experiments/E04_T2_asl_densenet121_s42/result.md) | §13.3 |
 | X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; H1 perlu E01 | §13.3 |
 | X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
 | X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | done | `E07_T1_bce_resnet50_s42`; [result.md](experiments/E07_T1_bce_resnet50_s42/result.md) | §13.3 |
