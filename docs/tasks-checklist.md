@@ -35,15 +35,15 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 ## Persiapan anggota
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| P01 | Akun Kaggle + akses dataset tim; smoke test config E01 | Fathur | F1 · 22 Nov | todo | | §14 |
+| P01 | Akun Kaggle + akses dataset tim; smoke test config E01 | Fathur | F1 · 22 Nov | todo | smoke: `--set frac=0.02 epochs=1 run_id=SMOKE_E01_T1_bce_densenet121_s42_fathur` | §14 |
 | P02 | Akun Kaggle; smoke test config E03 | Fayyazi | F1 · 22 Nov | done | Smoke E03 lolos: `SMOKE_E03_T2_bce_densenet121_s42` | §14 |
 | P03 | Akun Kaggle; smoke test config E07 dan E08 | Seif | F1 · 22 Nov | todo | | §14 |
 
 ## Eksperimen
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | todo | | §13.3 |
-| X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | | §13.3 |
+| X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | doing | run_id: `E01_T1_bce_densenet121_s42`; kerangka [result.md](experiments/E01_T1_bce_densenet121_s42/result.md) siap, menunggu P01 | §13.3 |
+| X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | todo | | §13.3 |
 | X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; H1 perlu E01 | §13.3 |
