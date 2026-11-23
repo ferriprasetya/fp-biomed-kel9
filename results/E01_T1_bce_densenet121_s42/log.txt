@@ -1,0 +1,10 @@
+E01_T1_bce_densenet121_s42 | device cuda amp True | train 73901 val 7904 test 25596
+epoch 1 | loss 0.1809 | val mAUROC_S 0.7385 | lr 1.0e-04 | 24.86 min
+epoch 2 | loss 0.1676 | val mAUROC_S 0.7628 | lr 1.0e-04 | 6.73 min
+epoch 3 | loss 0.1627 | val mAUROC_S 0.7815 | lr 1.0e-04 | 6.76 min
+epoch 4 | loss 0.1593 | val mAUROC_S 0.7849 | lr 1.0e-04 | 6.77 min
+epoch 5 | loss 0.1563 | val mAUROC_S 0.7814 | lr 1.0e-04 | 6.76 min
+epoch 6 | loss 0.1529 | val mAUROC_S 0.7833 | lr 1.0e-05 | 6.78 min
+early stopping di epoch 6 (patience 2)
+best epoch 4 | val S 0.7849 | test S 0.7264 U 0.5633 H 0.6345 | total 68.2 min
+# results/ direkonstruksi dari best.pt (folder asli terhapus tak sengaja); eval ulang: val S 0.7849 | test S 0.7264 U 0.5633 H 0.6345

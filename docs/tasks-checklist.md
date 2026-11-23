@@ -35,14 +35,14 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 ## Persiapan anggota
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| P01 | Akun Kaggle + akses dataset tim; smoke test config E01 | Fathur | F1 · 22 Nov | todo | smoke: `--set frac=0.02 epochs=1 run_id=SMOKE_E01_T1_bce_densenet121_s42_fathur` | §14 |
+| P01 | Akun Kaggle + akses dataset tim; smoke test config E01 | Fathur | F1 · 22 Nov | done | Smoke E01 lolos 23 Nov di Kaggle T4: S 0,523 / U 0,545 / H 0,534 (identik dengan smoke Ferri), 1,7 menit; kode via Kaggle Dataset private `fp-biomed-kel9-code` (repo GitHub private) | §14 |
 | P02 | Akun Kaggle; smoke test config E03 | Fayyazi | F1 · 22 Nov | done | Smoke E03 lolos: `SMOKE_E03_T2_bce_densenet121_s42` | §14 |
 | P03 | Akun Kaggle; smoke test config E07 dan E08 | Seif | F1 · 22 Nov | done | Smoke lolos 23 Nov (2%, 1 epoch, T4): E07 val S 0.535, test H 0.510, 0,57 menit/epoch; E08 val S 0.573, test H 0.562, 0,55 menit/epoch. Angka dari output notebook Kaggle; folder `results/SMOKE_*` tidak diunduh | §14 |
 
 ## Eksperimen
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | doing | run_id: `E01_T1_bce_densenet121_s42`; kerangka [result.md](experiments/E01_T1_bce_densenet121_s42/result.md) siap, menunggu P01 | §13.3 |
+| X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | done | `E01_T1_bce_densenet121_s42` → [result.md](experiments/E01_T1_bce_densenet121_s42/result.md); S 0,726 / U 0,563 / H 0,635; checkpoint belum diunggah ke Kaggle Dataset | §13.3 |
 | X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | done | `E04_T2_asl_densenet121_s42`; [result.md](experiments/E04_T2_asl_densenet121_s42/result.md) | §13.3 |
