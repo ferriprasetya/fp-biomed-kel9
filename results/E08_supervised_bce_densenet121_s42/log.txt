@@ -1,0 +1,9 @@
+E08_supervised_bce_densenet121_s42 | device cuda amp True | train 78184 val 8340 test 25596
+epoch 1 | loss 0.1537 | val mAUROC_S 0.8036 | lr 1.0e-04 | 28.89 min
+epoch 2 | loss 0.1330 | val mAUROC_S 0.8216 | lr 1.0e-04 | 7.04 min
+epoch 3 | loss 0.1289 | val mAUROC_S 0.8289 | lr 1.0e-04 | 7.08 min
+epoch 4 | loss 0.1250 | val mAUROC_S 0.8400 | lr 1.0e-04 | 7.05 min
+epoch 5 | loss 0.1212 | val mAUROC_S 0.8335 | lr 1.0e-04 | 7.06 min
+epoch 6 | loss 0.1168 | val mAUROC_S 0.8352 | lr 1.0e-05 | 7.04 min
+early stopping di epoch 6 (patience 2)
+best epoch 4 | val S 0.8400 | test S 0.7957 U 0.8137 H 0.8046 | total 74.0 min

@@ -1,0 +1,10 @@
+E07_T1_bce_resnet50_s42 | device cuda amp True | train 73901 val 7904 test 25596
+epoch 1 | loss 0.1828 | val mAUROC_S 0.7456 | lr 1.0e-04 | 25.30 min
+epoch 2 | loss 0.1686 | val mAUROC_S 0.7774 | lr 1.0e-04 | 5.59 min
+epoch 3 | loss 0.1626 | val mAUROC_S 0.7860 | lr 1.0e-04 | 5.56 min
+epoch 4 | loss 0.1582 | val mAUROC_S 0.7801 | lr 1.0e-04 | 5.58 min
+epoch 5 | loss 0.1542 | val mAUROC_S 0.7890 | lr 1.0e-04 | 5.60 min
+epoch 6 | loss 0.1498 | val mAUROC_S 0.7755 | lr 1.0e-04 | 5.60 min
+epoch 7 | loss 0.1445 | val mAUROC_S 0.7860 | lr 1.0e-05 | 5.58 min
+early stopping di epoch 7 (patience 2)
+best epoch 5 | val S 0.7890 | test S 0.7320 U 0.5399 H 0.6214 | total 68.5 min

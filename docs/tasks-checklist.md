@@ -37,7 +37,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 |---|---|---|---|---|---|---|
 | P01 | Akun Kaggle + akses dataset tim; smoke test config E01 | Fathur | F1 · 22 Nov | todo | smoke: `--set frac=0.02 epochs=1 run_id=SMOKE_E01_T1_bce_densenet121_s42_fathur` | §14 |
 | P02 | Akun Kaggle; smoke test config E03 | Fayyazi | F1 · 22 Nov | done | Smoke E03 lolos: `SMOKE_E03_T2_bce_densenet121_s42` | §14 |
-| P03 | Akun Kaggle; smoke test config E07 dan E08 | Seif | F1 · 22 Nov | todo | | §14 |
+| P03 | Akun Kaggle; smoke test config E07 dan E08 | Seif | F1 · 22 Nov | done | Smoke lolos 23 Nov (2%, 1 epoch, T4): E07 val S 0.535, test H 0.510, 0,57 menit/epoch; E08 val S 0.573, test H 0.562, 0,55 menit/epoch. Angka dari output notebook Kaggle; folder `results/SMOKE_*` tidak diunduh | §14 |
 
 ## Eksperimen
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
@@ -45,12 +45,12 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | doing | run_id: `E01_T1_bce_densenet121_s42`; kerangka [result.md](experiments/E01_T1_bce_densenet121_s42/result.md) siap, menunggu P01 | §13.3 |
 | X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
-| X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | todo | | §13.3 |
+| X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | done | `E04_T2_asl_densenet121_s42`; [result.md](experiments/E04_T2_asl_densenet121_s42/result.md) | §13.3 |
 | X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; H1 perlu E01 | §13.3 |
 | X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
-| X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | todo | | §13.3 |
-| X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | todo | | §13.3 |
-| X09 | E09 baseline acak (lower bound) | Seif | F1 · 23 Nov | todo | | §13.3 |
+| X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | done | `E07_T1_bce_resnet50_s42`; [result.md](experiments/E07_T1_bce_resnet50_s42/result.md) | §13.3 |
+| X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | done | `E08_supervised_bce_densenet121_s42`; [result.md](experiments/E08_supervised_bce_densenet121_s42/result.md) | §13.3 |
+| X09 | E09 baseline acak (lower bound) | Seif | F1 · 23 Nov | done | `E09_random_s42`; [result.md](experiments/E09_random_s42/result.md) | §13.3 |
 | X01c | E01c ablasi centering embedding (T1, `center_emb: true`) | Ferri | F1 · 24–25 Nov | todo | config `configs/ferri/E01c_T1_bce_densenet121_center_s42.yaml` | §13.3 |
 | X10 | E10–E11 seed 43, 44 config terbaik | Pemilik config terbaik | F2 · 27 Nov–4 Des | todo | | §14 |
 | X12 | E12 ResNet50 · teks & loss terbaik | Seif | F2 · 27 Nov–4 Des | todo | | §13.3 |
