@@ -46,7 +46,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | done | `E04_T2_asl_densenet121_s42`; [result.md](experiments/E04_T2_asl_densenet121_s42/result.md) | §13.3 |
-| X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; H1 perlu E01 | §13.3 |
+| X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | doing | run_id: `E05_T3_bce_densenet121_s42`; kerangka [result.md](experiments/E05_T3_bce_densenet121_s42/result.md) siap; belum smoke GPU | §13.3 |
 | X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
 | X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | done | `E07_T1_bce_resnet50_s42`; [result.md](experiments/E07_T1_bce_resnet50_s42/result.md) | §13.3 |
 | X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | done | `E08_supervised_bce_densenet121_s42`; [result.md](experiments/E08_supervised_bce_densenet121_s42/result.md) | §13.3 |
