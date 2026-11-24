@@ -88,6 +88,17 @@ python scripts/merge_results.py   # → results/summary.csv
 
 Run "DITOLAK" tidak masuk tabel; "PERINGATAN" perlu dicek pemilik run. `summary.csv` dijalankan dan di-commit Fathur.
 
+**Grad-CAM** (CPU cukup; 4 label unseen × `--n` citra positif dari split test):
+
+```bash
+python scripts/gradcam.py --config configs/fathur/E01_T1_bce_densenet121_s42.yaml \
+    --ckpt checkpoints/E01_T1_bce_densenet121_s42/best.pt [--n 5] [--image_dir data/images-224]
+# → results/<run_id>/gradcam/<Label>.png + scores.csv
+```
+
+Di Kaggle `--image_dir` boleh dikosongkan (dicari otomatis). Di lokal, checkpoint dan citra bisa diunduh lewat
+Kaggle CLI ke `data/` dan `checkpoints/` (keduanya di-ignore git).
+
 ## Untuk anggota tim
 
 1. Baca bagian tugasmu di [`docs/plan/07_team_schedule.md`](docs/plan/07_team_schedule.md). Eksperimen
