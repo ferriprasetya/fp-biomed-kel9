@@ -1,0 +1,13 @@
+text,unseen,top1,cos1,top2,cos2,top_cooc,max_cos_seen,gap_vs_mean_seen
+T1,Pneumonia,Pneumothorax,0.9760,Mass,0.9308,Infiltration,0.9760,0.0565
+T1,Edema,Infiltration,0.9773,Effusion,0.9696,Infiltration,0.9773,0.0230
+T1,Emphysema,Infiltration,0.9685,Consolidation,0.9647,Pneumothorax,0.9685,0.0172
+T1,Fibrosis,Mass,0.9580,Pleural_Thickening,0.9563,Pleural_Thickening,0.9580,0.0143
+T2,Pneumonia,Atelectasis,0.9927,Effusion,0.9885,Infiltration,0.9927,0.0092
+T2,Edema,Atelectasis,0.9891,Pneumothorax,0.9883,Infiltration,0.9891,0.0072
+T2,Emphysema,Atelectasis,0.9876,Pneumothorax,0.9858,Pneumothorax,0.9876,0.0069
+T2,Fibrosis,Atelectasis,0.9880,Pneumothorax,0.9860,Pleural_Thickening,0.9880,0.0069
+T3,Pneumonia,Consolidation,0.9959,Infiltration,0.9956,Infiltration,0.9959,0.0036
+T3,Edema,Consolidation,0.9965,Mass,0.9956,Infiltration,0.9965,0.0024
+T3,Emphysema,Effusion,0.9964,Pneumothorax,0.9959,Pneumothorax,0.9964,0.0027
+T3,Fibrosis,Consolidation,0.9938,Infiltration,0.9929,Pleural_Thickening,0.9938,0.0030

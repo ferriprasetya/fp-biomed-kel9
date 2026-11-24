@@ -1,0 +1,9 @@
+text,run,unseen,auroc,max_cos_seen,gap_vs_mean_seen
+T1,E01_T1_bce_densenet121_s42,Pneumonia,0.5164,0.9760,0.0565
+T1,E01_T1_bce_densenet121_s42,Edema,0.6705,0.9773,0.0230
+T1,E01_T1_bce_densenet121_s42,Emphysema,0.5562,0.9685,0.0172
+T1,E01_T1_bce_densenet121_s42,Fibrosis,0.5102,0.9580,0.0143
+T2,E03_T2_bce_densenet121_s42,Pneumonia,0.5399,0.9927,0.0092
+T2,E03_T2_bce_densenet121_s42,Edema,0.5412,0.9891,0.0072
+T2,E03_T2_bce_densenet121_s42,Emphysema,0.5680,0.9876,0.0069
+T2,E03_T2_bce_densenet121_s42,Fibrosis,0.4964,0.9880,0.0069

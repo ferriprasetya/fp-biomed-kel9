@@ -29,7 +29,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | F15 | Config E05/E06 | Ferri | F1 · 23 Nov | done | `configs/ferri/E05_T3_bce_densenet121_s42.yaml` dan `E06_T3_asl_densenet121_s42.yaml`; beda dari E01/E03 (E05) dan E02/E04 (E06) hanya `text`; `common/`, `base.yaml`, dan config lain tidak berubah; nama file config = `<run_id>.yaml` (docs + skill disamakan, aturan di §12.2); forward/backward CPU lolos, GPU belum | §13.2 |
 | F16 | `merge_results.py` | Ferri | F1 · 23 Nov | done | `scripts/merge_results.py` → `results/summary.csv`; self-check lolos, diuji pada E03 + E09 (cara pakai di README); tabel lengkap = A01; alasan config di §8.4, config terpilih di §10.4 | §13.2 |
 | F17 | `gradcam.py` | Ferri | F1 · 23–25 Nov | done | `scripts/gradcam.py`; target = logit ZSL kelas unseen, layer fitur terakhir (DenseNet `features`, ResNet `layer4`); diuji lokal CPU pada checkpoint E01 (20 citra test, `results/E01_T1_bce_densenet121_s42/gradcam/`); temuan awal (bias ke Edema) di `gradcam/NOTES.md`; A06 (Seif) tinggal menjalankan | §13.2 |
-| F18 | Notebook matriks kemiripan teks | Ferri | F1 · 23–25 Nov | todo | | §13.2 |
+| F18 | Notebook matriks kemiripan teks | Ferri | F1 · 23–25 Nov | done | `notebooks/ferri/F18_text_similarity.ipynb` → `results/text_similarity/`; co-occurrence dari Data_Entry penuh; bagian AUROC melewati run yang belum ada (E05) | §13.2 |
 | F19 | Smoke test lolos (Ferri) | Ferri | F1 · 22 Nov | done | `SMOKE_E01_T1_bce_densenet121_s42`, [result.md](experiments/SMOKE_E01_T1_bce_densenet121_s42/result.md); T4 0,61 menit/epoch (2%); re-smoke E01/E01c/E08 lolos setelah P1–P3 (`7910e04`, `50d5fc0`, `1cfca0c`) | §10.3, §13.2 |
 
 ## Persiapan anggota
