@@ -1,0 +1,9 @@
+E05_T3_bce_densenet121_s42 | device cuda amp True | train 73901 val 7904 test 25596
+epoch 1 | loss 0.1896 | val mAUROC_S 0.7108 | lr 1.0e-04 | 51.24 min
+epoch 2 | loss 0.1816 | val mAUROC_S 0.7304 | lr 1.0e-04 | 6.36 min
+epoch 3 | loss 0.1785 | val mAUROC_S 0.7473 | lr 1.0e-04 | 6.42 min
+epoch 4 | loss 0.1762 | val mAUROC_S 0.7479 | lr 1.0e-04 | 6.44 min
+epoch 5 | loss 0.1745 | val mAUROC_S 0.7403 | lr 1.0e-04 | 6.44 min
+epoch 6 | loss 0.1726 | val mAUROC_S 0.7472 | lr 1.0e-05 | 6.40 min
+early stopping di epoch 6 (patience 2)
+best epoch 4 | val S 0.7479 | test S 0.6701 U 0.5719 H 0.6171 | total 101.4 min

@@ -46,8 +46,8 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | done | `E04_T2_asl_densenet121_s42`; [result.md](experiments/E04_T2_asl_densenet121_s42/result.md) | §13.3 |
-| X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | doing | run_id: `E05_T3_bce_densenet121_s42`; kerangka [result.md](experiments/E05_T3_bce_densenet121_s42/result.md) siap; belum smoke GPU | §13.3 |
-| X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
+| X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | done | `E05_T3_bce_densenet121_s42` → [result.md](experiments/E05_T3_bce_densenet121_s42/result.md); S 0,670 / U 0,572 / H 0,617; checkpoint: Kaggle Dataset `prasetyaferri/e05-t3-bce-densenet121-s42` | §13.3 |
+| X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | digeser ke Fase 2 sesuai mitigasi risiko §15 (25 Nov); config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
 | X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | done | `E07_T1_bce_resnet50_s42`; [result.md](experiments/E07_T1_bce_resnet50_s42/result.md) | §13.3 |
 | X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | done | `E08_supervised_bce_densenet121_s42`; [result.md](experiments/E08_supervised_bce_densenet121_s42/result.md) | §13.3 |
 | X09 | E09 baseline acak (lower bound) | Seif | F1 · 23 Nov | done | `E09_random_s42`; [result.md](experiments/E09_random_s42/result.md) | §13.3 |
@@ -59,9 +59,9 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| A01 | `merge_results.py` → tabel gabungan E01–E09 (lalu tiap malam) | Fathur | F1 · 25 Nov | todo | | §13.3 |
-| A02 | Grad-CAM checkpoint E01 | Seif | F1 · 25 Nov | todo | | §13.3 |
-| A03 | Matriks kemiripan teks T1/T2/T3 | Fayyazi | F1 · 25 Nov | todo | | §13.3 |
+| A01 | `merge_results.py` → tabel gabungan E01–E09 (lalu tiap malam) | Fathur | F1 · 25 Nov | done | `results/summary.csv` 7 run (E01, E03, E04, E05, E07, E08, E09) per 25 Nov; E02/E06/E01c belum ada, jalankan ulang setelah selesai | §13.3 |
+| A02 | Grad-CAM checkpoint E01 | Seif | F1 · 25 Nov | done | dipenuhi lewat F17: `results/E01_T1_bce_densenet121_s42/gradcam/` (20 citra test) + `NOTES.md` (bias ke Edema); interpretasi final = A06 | §13.3 |
+| A03 | Matriks kemiripan teks T1/T2/T3 | Fayyazi | F1 · 25 Nov | done | dipenuhi lewat F18: `notebooks/ferri/F18_text_similarity.ipynb` → `results/text_similarity/`; interpretasi = A07 | §13.3 |
 | A04 | Bootstrap CI + paired bootstrap perbandingan utama | Fathur | F2 · 4 Des | todo | | §13.5, §14 |
 | A05 | Analisis kesalahan | Ferri | F2 · 4 Des | todo | | §13.5 |
 | A06 | Grad-CAM final (model terbaik) + interpretasi | Seif | F2 · 4 Des | todo | | §13.5 |
