@@ -17,6 +17,7 @@ T2 (definisi ontologi), T3 (deskripsi LLM tervalidasi).
 | Peran, jadwal, risiko | `07_team_schedule.md` |
 | Status/progres task, siapa mengerjakan apa sekarang | `../tasks-checklist.md` |
 | Mengubah keputusan desain, referensi | `08_decisions_refs.md` |
+| N01 / metode selain ZSL (few-shot), hasil studi literatur X16 | `09_n01_metode_selain_zsl.md` |
 | Latar, hipotesis, kriteria sukses, laporan | `00_overview.md` |
 | Review paper, angka pembanding literatur, definisi metrik di paper | `../papers/` (indeks `README.md`) |
 
@@ -24,7 +25,7 @@ Jangan membaca `../rencana_final_project.md` (dokumen asli, sudah dipecah ke `do
 
 ## Aturan keras
 - Urutan 14 label hanya diimpor dari `common/labels.py`.
-- Inductive ZSL: label/citra unseen tidak pernah dipakai di training maupun pemilihan model.
+- Inductive ZSL: label/citra unseen tidak pernah dipakai di training maupun pemilihan model. Satu-satunya pengecualian: N01 (setting few-shot, §16 v1.7, `09_n01_metode_selain_zsl.md`).
 - Split resmi NIH per pasien + 10% pasien val; tidak boleh ada pasien bocor antarsplit.
 - Pemilihan model: mAUROC seen di validation. Seed inti 42. Resolusi 224 × 224.
 - `common/` dibekukan setelah Hari 1; setiap perubahan diumumkan, satu commit per perbaikan.

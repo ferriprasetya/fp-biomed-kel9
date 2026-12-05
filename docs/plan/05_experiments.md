@@ -19,7 +19,7 @@
 | ~~E13~~ | DenseNet-121 | Teks terpilih, encoder CXR-BERT | Loss terpilih | 42 | Dibatalkan 6 Des | Fayyazi |
 | B1 | Kode resmi Hayat dkk. (DenseNet-121 + BioBERT, rank + align + con) | Nama label | Loss paper | paper | Reproduksi baseline, protokol paper (split acak, pilih dengan val H) | Seif |
 | B2 | Sama dengan B1 | Nama label | Loss paper | 42 | Reproduksi baseline, protokol kita (split per pasien, pilih dengan val mAUROC_S); pembanding adil E01–E06 | Fayyazi |
-| N01 | TBD (metode selain ZSL berbasis embedding) | TBD | TBD | 42 | Menunggu studi literatur (feedback dosen 3 Des) | TBD |
+| N01 | Generalized few-shot (MetaChest, ref 13); backbone config terpilih beku; N01a prototipe, N01b head linear, N01c fusi teks + prototipe (λ 0,5) | Teks config terpilih (N01c) | — (N01a/c) · BCE/ASL head (N01b) | 42 | Disepakati 6 Des (§16 v1.7); setting few-shot (k 1–50 citra unseen dari pasien train), bukan ZSL. Detail `09_n01_metode_selain_zsl.md` | Ferri |
 
 ### 10.2 Urutan prioritas jika waktu atau GPU terbatas
 
@@ -31,7 +31,7 @@
 5. E10–E11 — keandalan.
 6. E13 — opsional, dibatalkan pertama jika waktu habis.
 
-**Revisi 6 Des (§16 v1.6):** E01c, E10–E13 dibatalkan. Sisa urutan: E02, E06 → B2 → B1 → N01 (TBD).
+**Revisi 6 Des (§16 v1.6):** E01c, E10–E13 dibatalkan. Sisa urutan: E02, E06 → B2 → B1 → N01 (generalized few-shot, §16 v1.7, `09_n01_metode_selain_zsl.md`).
 Interpretasi B1 vs B2: B1 ≈ paper berarti reproduksi berhasil; B1 ≫ B2 berarti angka paper terangkat protokol;
 B2 vs config terpilih = perbandingan metode yang adil. Jika kode Hayat tidak jalan dalam ±setengah hari, B1/B2
 ditandai gagal dan alasannya dilaporkan (fallback: loss Hayat di `common/losses.py`, wajib diumumkan).

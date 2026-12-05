@@ -57,8 +57,8 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X13 | E13 encoder CXR-BERT (opsional) | Fayyazi | F2 · 27 Nov–4 Des | dropped | dibatalkan 6 Des (§16 v1.6) | §13.3 |
 | X14 | B1 reproduksi Hayat dkk., kode & protokol paper | Seif | 6 Des | todo | target ≈ 0,79 / 0,66 / 0,72; maks. ±setengah hari, jika macet tandai gagal | §10.1, §10.2 |
 | X15 | B2 reproduksi Hayat dkk., split & pemilihan model kita | Fayyazi | 6 Des | todo | pembanding adil config terpilih; interpretasi di §10.2 | §10.1, §10.2 |
-| X16 | Studi literatur metode selain ZSL | Ferri | 6 Des | todo | feedback dosen 3 Des; output: usulan metode N01 | §14 revisi |
-| X17 | N01 eksperimen selain ZSL | TBD | 7 Des | todo | metode TBD (menunggu X16) | §10.1 |
+| X16 | Studi literatur metode selain ZSL | Ferri | 6 Des | done | [09_n01_metode_selain_zsl.md](plan/09_n01_metode_selain_zsl.md): 4 paper direview (ref §17 no. 13–16); N01 = generalized few-shot (MetaChest) + fusi teks–prototipe, disepakati tim 6 Des (§16 v1.7) | §14 revisi |
+| X17 | N01 eksperimen selain ZSL | Ferri | 7 Des | todo | GFSL N01a/N01b/N01c, backbone config terpilih beku, < 1 jam T4; langkah di §9 `09_n01_metode_selain_zsl.md`. Assign 6 Des via bobot sisa task (run 2, reproduksi 3, analisis 2, bab 3, README 1): Ferri 6 (X06, R02, R07), Fayyazi 6 (X15, R04), Seif 8, Fathur 9; seri Ferri–Fayyazi diputus ke Ferri (beban 7 Des nol, pemegang kunci config terpilih + teks; B2 bisa molor ke 7 Des). Cadangan: Fayyazi | §10.1 |
 
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |

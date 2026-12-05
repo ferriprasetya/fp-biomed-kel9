@@ -97,7 +97,7 @@ disarankan eksperimen metode selain ZSL. E01c, E10–E13 dibatalkan; A05/A07 dil
 | Hari | Ferri | Fathur | Fayyazi | Seif |
 |---|---|---|---|---|
 | **Sab 6** — eksperimen ZSL + reproduksi baseline | **E06**; studi literatur metode selain ZSL (N01); kunci config terpilih setelah E02/E06 | **E02**, lalu `merge_results.py` | **B2**; bantu B1 jika macet | **B1** (siapkan kode resmi Hayat) |
-| **Min 7** — eksperimen selain ZSL (metode **TBD**) | N01 (TBD) | N01 (TBD); A04 bootstrap + A08 per penyakit | N01 (TBD) | N01 (TBD); A06 Grad-CAM config terpilih |
+| **Min 7** — eksperimen selain ZSL (N01 generalized few-shot, §16 v1.7) | **N01** (X17) | A04 bootstrap + A08 per penyakit | cadangan N01 jika B2 selesai; bahan R04 | A06 Grad-CAM config terpilih |
 | **Sen 8** | Review hasil, penyusunan paper/laporan | | | |
 | **Sel 9** | Finalisasi paper; penyusunan PPT + demo; **kumpul sebelum 23:59 WIB** (target ±20.00) | | | |
 
