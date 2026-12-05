@@ -13,10 +13,13 @@
 | E07 | ResNet50 | T1 | BCE | 42 | Pembanding | Seif |
 | E08 | DenseNet-121 | — (supervised 14 label) | BCE | 42 | Upper bound | Seif |
 | E09 | — | — (acak) | — | — | Lower bound | Seif |
-| E01c | DenseNet-121 | T1, embedding di-center (rata-rata seen) | BCE | 42 | Ablasi (dasar: Hayat dkk. Tabel 3, hlm. 11) | Ferri |
-| E10–E11 | Config terpilih (§10.4) | | | 43, 44 | Keandalan | Pemilik config terpilih |
-| E12 | ResNet50 | Teks terpilih | Loss terpilih | 42 | Pembanding | Seif |
-| E13 | DenseNet-121 | Teks terpilih, encoder CXR-BERT | Loss terpilih | 42 | Opsional | Fayyazi |
+| ~~E01c~~ | DenseNet-121 | T1, embedding di-center (rata-rata seen) | BCE | 42 | Dibatalkan 6 Des (§16 v1.6) | Ferri |
+| ~~E10–E11~~ | Config terpilih (§10.4) | | | 43, 44 | Dibatalkan 6 Des | Pemilik config terpilih |
+| ~~E12~~ | ResNet50 | Teks terpilih | Loss terpilih | 42 | Dibatalkan 6 Des | Seif |
+| ~~E13~~ | DenseNet-121 | Teks terpilih, encoder CXR-BERT | Loss terpilih | 42 | Dibatalkan 6 Des | Fayyazi |
+| B1 | Kode resmi Hayat dkk. (DenseNet-121 + BioBERT, rank + align + con) | Nama label | Loss paper | paper | Reproduksi baseline, protokol paper (split acak, pilih dengan val H) | Seif |
+| B2 | Sama dengan B1 | Nama label | Loss paper | 42 | Reproduksi baseline, protokol kita (split per pasien, pilih dengan val mAUROC_S); pembanding adil E01–E06 | Fayyazi |
+| N01 | TBD (metode selain ZSL berbasis embedding) | TBD | TBD | 42 | Menunggu studi literatur (feedback dosen 3 Des) | TBD |
 
 ### 10.2 Urutan prioritas jika waktu atau GPU terbatas
 
@@ -27,6 +30,11 @@
 4. E07, E12 — RQ3.
 5. E10–E11 — keandalan.
 6. E13 — opsional, dibatalkan pertama jika waktu habis.
+
+**Revisi 6 Des (§16 v1.6):** E01c, E10–E13 dibatalkan. Sisa urutan: E02, E06 → B2 → B1 → N01 (TBD).
+Interpretasi B1 vs B2: B1 ≈ paper berarti reproduksi berhasil; B1 ≫ B2 berarti angka paper terangkat protokol;
+B2 vs config terpilih = perbandingan metode yang adil. Jika kode Hayat tidak jalan dalam ±setengah hari, B1/B2
+ditandai gagal dan alasannya dilaporkan (fallback: loss Hayat di `common/losses.py`, wajib diumumkan).
 
 ### 10.3 Smoke test (wajib sebelum run penuh)
 

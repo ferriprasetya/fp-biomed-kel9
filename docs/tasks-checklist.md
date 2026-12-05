@@ -43,18 +43,22 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
 | X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | done | `E01_T1_bce_densenet121_s42` → [result.md](experiments/E01_T1_bce_densenet121_s42/result.md); S 0,726 / U 0,563 / H 0,635; checkpoint: Kaggle Dataset `mfathuraziz/e01-t1-bce-densenet121-s42-ckpt` | §13.3 |
-| X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
+| X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | dijadwalkan 6 Des; run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | done | `E04_T2_asl_densenet121_s42`; [result.md](experiments/E04_T2_asl_densenet121_s42/result.md) | §13.3 |
 | X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | done | `E05_T3_bce_densenet121_s42` → [result.md](experiments/E05_T3_bce_densenet121_s42/result.md); S 0,670 / U 0,572 / H 0,617; checkpoint: Kaggle Dataset `prasetyaferri/e05-t3-bce-densenet121-s42` | §13.3 |
-| X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | digeser ke Fase 2 sesuai mitigasi risiko §15 (25 Nov); config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
+| X06 | E06 DenseNet-121 · T3 · ASL | Ferri | F1 · 24–25 Nov | todo | dijadwalkan 6 Des (§16 v1.6); sebelumnya digeser ke Fase 2 sesuai mitigasi risiko §15 (25 Nov); config siap (F15); sebelum run: kerangka `result.md` via `plan-experiment` (config sudah ada, jangan dibuat ulang) + smoke; pembanding loss: E05 | §13.3 |
 | X07 | E07 ResNet50 · T1 · BCE | Seif | F1 · 23–24 Nov | done | `E07_T1_bce_resnet50_s42`; [result.md](experiments/E07_T1_bce_resnet50_s42/result.md) | §13.3 |
 | X08 | E08 supervised 14 label (upper bound) | Seif | F1 · 24–25 Nov | done | `E08_supervised_bce_densenet121_s42`; [result.md](experiments/E08_supervised_bce_densenet121_s42/result.md) | §13.3 |
 | X09 | E09 baseline acak (lower bound) | Seif | F1 · 23 Nov | done | `E09_random_s42`; [result.md](experiments/E09_random_s42/result.md) | §13.3 |
-| X01c | E01c ablasi centering embedding (T1, `center_emb: true`) | Ferri | F1 · 24–25 Nov | todo | config `configs/ferri/E01c_T1_bce_densenet121_center_s42.yaml` | §13.3 |
-| X10 | E10–E11 seed 43, 44 config terbaik | Pemilik config terbaik | F2 · 27 Nov–4 Des | todo | | §14 |
-| X12 | E12 ResNet50 · teks & loss terbaik | Seif | F2 · 27 Nov–4 Des | todo | | §13.3 |
-| X13 | E13 encoder CXR-BERT (opsional) | Fayyazi | F2 · 27 Nov–4 Des | todo | | §13.3 |
+| X01c | E01c ablasi centering embedding (T1, `center_emb: true`) | Ferri | F1 · 24–25 Nov | dropped | dibatalkan 6 Des (§16 v1.6); config `configs/ferri/E01c_T1_bce_densenet121_center_s42.yaml` | §13.3 |
+| X10 | E10–E11 seed 43, 44 config terbaik | Pemilik config terbaik | F2 · 27 Nov–4 Des | dropped | dibatalkan 6 Des (§16 v1.6); variasi seed masuk Keterbatasan | §14 |
+| X12 | E12 ResNet50 · teks & loss terbaik | Seif | F2 · 27 Nov–4 Des | dropped | dibatalkan 6 Des (§16 v1.6); H4 dijawab E07 vs E01 | §13.3 |
+| X13 | E13 encoder CXR-BERT (opsional) | Fayyazi | F2 · 27 Nov–4 Des | dropped | dibatalkan 6 Des (§16 v1.6) | §13.3 |
+| X14 | B1 reproduksi Hayat dkk., kode & protokol paper | Seif | 6 Des | todo | target ≈ 0,79 / 0,66 / 0,72; maks. ±setengah hari, jika macet tandai gagal | §10.1, §10.2 |
+| X15 | B2 reproduksi Hayat dkk., split & pemilihan model kita | Fayyazi | 6 Des | todo | pembanding adil config terpilih; interpretasi di §10.2 | §10.1, §10.2 |
+| X16 | Studi literatur metode selain ZSL | Ferri | 6 Des | todo | feedback dosen 3 Des; output: usulan metode N01 | §14 revisi |
+| X17 | N01 eksperimen selain ZSL | TBD | 7 Des | todo | metode TBD (menunggu X16) | §10.1 |
 
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
@@ -62,27 +66,29 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | A01 | `merge_results.py` → tabel gabungan E01–E09 (lalu tiap malam) | Fathur | F1 · 25 Nov | done | `results/summary.csv` 7 run (E01, E03, E04, E05, E07, E08, E09) per 25 Nov; E02/E06/E01c belum ada, jalankan ulang setelah selesai | §13.3 |
 | A02 | Grad-CAM checkpoint E01 | Seif | F1 · 25 Nov | done | dipenuhi lewat F17: `results/E01_T1_bce_densenet121_s42/gradcam/` (20 citra test) + `NOTES.md` (bias ke Edema); interpretasi final = A06 | §13.3 |
 | A03 | Matriks kemiripan teks T1/T2/T3 | Fayyazi | F1 · 25 Nov | done | dipenuhi lewat F18: `notebooks/ferri/F18_text_similarity.ipynb` → `results/text_similarity/`; interpretasi = A07 | §13.3 |
-| A04 | Bootstrap CI + paired bootstrap perbandingan utama | Fathur | F2 · 4 Des | todo | | §13.5, §14 |
-| A05 | Analisis kesalahan | Ferri | F2 · 4 Des | todo | | §13.5 |
-| A06 | Grad-CAM final (model terbaik) + interpretasi | Seif | F2 · 4 Des | todo | | §13.5 |
-| A07 | Interpretasi kemiripan teks | Fayyazi | F2 · 4 Des | todo | | §13.5 |
-| A08 | Kinerja per penyakit | Fathur | F2 · 4 Des | todo | | §13.5 |
+| A04 | Bootstrap CI + paired bootstrap perbandingan utama | Fathur | F2 · 4 Des | todo | digeser ke 7 Des | §13.5, §14 |
+| A05 | Analisis kesalahan | Ferri | F2 · 4 Des | dropped | dilebur ke R04 Diskusi (§16 v1.6) | §13.5 |
+| A06 | Grad-CAM final (model terbaik) + interpretasi | Seif | F2 · 4 Des | todo | digeser ke 7 Des; pakai config terpilih | §13.5 |
+| A07 | Interpretasi kemiripan teks | Fayyazi | F2 · 4 Des | dropped | dilebur ke R04 Diskusi (§16 v1.6) | §13.5 |
+| A08 | Kinerja per penyakit | Fathur | F2 · 4 Des | todo | digeser ke 7 Des | §13.5 |
 
 ## Laporan dan presentasi
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | todo | | §13.5 |
-| R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | | §13.5 |
-| R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | todo | | §13.5 |
-| R04 | Diskusi | Fayyazi | F3 · 11 Des | todo | | §13.5 |
-| R05 | Review silang tiap bab | Semua | F3 · 11 Des | todo | | §14 |
-| R06 | Slide + demo | Semua | F3 · 11 Des | todo | | §14 |
-| R07 | README repo final | Ferri | F3 · 11 Des | todo | | §14 |
+| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | todo | 8–9 Des | §13.5 |
+| R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | 8–9 Des | §13.5 |
+| R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | todo | 8–9 Des | §13.5 |
+| R04 | Diskusi | Fayyazi | F3 · 11 Des | todo | 8–9 Des | §13.5 |
+| R05 | Review silang tiap bab | Semua | F3 · 11 Des | todo | 8–9 Des | §14 |
+| R06 | Slide + demo | Semua | F3 · 11 Des | todo | 9 Des | §14 |
+| R07 | README repo final | Ferri | F3 · 11 Des | todo | 8–9 Des | §14 |
 
 ## Milestone
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
 | M01 | "Fondasi siap" diumumkan (F01–F13, F19 done) | Ferri | 22 Nov ±21.00 | done | Perubahan `common/`: `dataset.py` shuffle saat `train=True` (`7910e04`); `evaluate.py` kunci `gzsl_at_k_findings` + ZSL dari logit (`50d5fc0`); `model.py` flag `center_emb` default off (`1cfca0c`); aturan `checkpoint_link.txt` = URL Kaggle Dataset (`469d382`); Tambahan catatan §16 v1.4 | §13.1, §14 |
-| M02 | Checkpoint 50% (fondasi, X01–X09, A01–A03 done) | Semua | 26 Nov | todo | | §14 |
-| M03 | Feature freeze: tidak ada eksperimen baru | Semua | 4 Des | todo | | §14 |
-| M04 | Pengumpulan | Semua | ±12 Des | todo | | §14 |
+| M02 | Demo progress 50% (apa yang sudah dikerjakan sampai 3 Des) | Semua | 3 Des | done | dipresentasikan 3 Des: fondasi F01–F19, E01, E03, E04, E05, E07, E08, E09, A01–A03; E02/E06 belum (dijadwalkan 6 Des). Feedback dosen di §16 v1.6. Definisi lama (26 Nov, X01–X09 done) diganti | §14 |
+| M03 | Baseline pipeline lengkap + rencana metode selain ZSL | Semua | 6 Des | todo | selesai jika X02, X06, X14, X15 selesai (atau dicatat gagal), config terpilih dikunci, metode N01 ditetapkan (X16) | §14 revisi |
+| M04 | Eksperimen selain ZSL selesai | Semua | 7 Des | todo | selesai jika X17 (N01) selesai dan tercatat via `analyze-result` | §14 revisi |
+| M05 | Feature freeze + analisis akhir | Semua | akhir 7 Des | todo | tidak ada eksperimen baru setelahnya; A04, A06, A08 selesai; `results/summary.csv` final | §14 revisi |
+| M06 | Pengumpulan paper + PPT | Semua | 9 Des 23:59 WIB | todo | target ±20.00; paper 8–9 Des, PPT + demo 9 Des | §14 revisi |

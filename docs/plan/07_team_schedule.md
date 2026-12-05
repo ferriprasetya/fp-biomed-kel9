@@ -81,13 +81,27 @@ Satu-satunya titik tunggu adalah pengumuman **"fondasi siap" Minggu malam**. Jik
 - E10–E11 (seed tambahan) dan E12; opsional E13.
 - Bootstrap CI dan paired bootstrap untuk semua perbandingan utama.
 - Grad-CAM final, analisis kesalahan, analisis kemiripan teks.
-- **Feature freeze 4 Des:** tidak ada eksperimen baru setelah tanggal ini.
+- **Feature freeze 4 Des:** tidak ada eksperimen baru setelah tanggal ini. (diganti: M05, akhir 7 Des)
 
 ### Fase 3 — Penulisan dan presentasi (5–11 Des)
 
 - Laporan (pembagian bab di bagian 13), slide, demo, README repo.
 - Review silang: setiap bab dibaca minimal satu anggota lain.
-- **Pengumpulan: ±12 Des.**
+- **Pengumpulan: ±12 Des.** (diganti, lihat revisi di bawah)
+
+### Revisi 6 Des — tenggat 9 Des 2026 23:59 WIB (§16 v1.6)
+
+Feedback dosen 3 Des: (1) belum ada reproduksi baseline paper sehingga komparasi ambigu; (2) proyek terlalu sederhana,
+disarankan eksperimen metode selain ZSL. E01c, E10–E13 dibatalkan; A05/A07 dilebur ke Diskusi.
+
+| Hari | Ferri | Fathur | Fayyazi | Seif |
+|---|---|---|---|---|
+| **Sab 6** — eksperimen ZSL + reproduksi baseline | **E06**; studi literatur metode selain ZSL (N01); kunci config terpilih setelah E02/E06 | **E02**, lalu `merge_results.py` | **B2**; bantu B1 jika macet | **B1** (siapkan kode resmi Hayat) |
+| **Min 7** — eksperimen selain ZSL (metode **TBD**) | N01 (TBD) | N01 (TBD); A04 bootstrap + A08 per penyakit | N01 (TBD) | N01 (TBD); A06 Grad-CAM config terpilih |
+| **Sen 8** | Review hasil, penyusunan paper/laporan | | | |
+| **Sel 9** | Finalisasi paper; penyusunan PPT + demo; **kumpul sebelum 23:59 WIB** (target ±20.00) | | | |
+
+Milestone revisi (status di `docs/tasks-checklist.md`): **M02** demo progress 50% (3 Des, done) · **M03** baseline pipeline lengkap + rencana metode selain ZSL (6 Des) · **M04** eksperimen selain ZSL selesai (7 Des) · **M05** feature freeze + analisis akhir (akhir 7 Des) · **M06** pengumpulan paper + PPT (9 Des 23:59 WIB). Pembagian bab tetap R01–R04 (§13.5).
 
 ### Ritme koordinasi
 
