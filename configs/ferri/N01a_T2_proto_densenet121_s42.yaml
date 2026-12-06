@@ -1,0 +1,11 @@
+run_id: N01a_T2_proto_densenet121_s42
+experiment: N01a
+fewshot: proto
+source_run: E04_T2_asl_densenet121_s42
+checkpoint: checkpoints/E04_T2_asl_densenet121_s42/best.pt
+text: T2
+shots: [1, 5, 10, 20, 50]
+episodes: 20
+k_main: 10
+n_neg_pool: 2000
+only_existing: false

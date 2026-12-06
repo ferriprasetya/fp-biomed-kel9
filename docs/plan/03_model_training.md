@@ -107,5 +107,6 @@ langsung. Kesamaan nilai dengan paper bukan bukti nilai itu optimal di sini. Key
 | Augmentasi | rotasi ±10°, brightness/contrast 0,1 | P | Variasi posisi dan exposure yang wajar; tanpa flip karena posisi jantung asimetris |
 | Encoder teks | PubMedBERT beku | L, K | Pretraining pada teks biomedis (Gu dkk. 2021). Beku agar T1/T2/T3 memakai encoder yang sama dan 14 teks tidak overfit |
 | Pooling teks | mean, L2 | P | Memakai semua token; `[CLS]` mentah tanpa fine-tuning belum tentu mewakili kalimat. Gu dkk. memakai `[CLS]` yang di-fine-tune, jadi bukan bukti langsung. Keterbatasan: cos antarkelas sangat tinggi |
+| Key N01 (`source_run`, `checkpoint`, `fewshot`, `shots`, `episodes`, `k_main`, `lam`, `lam_sweep`, `head_*`, `n_neg_*`, `only_existing`) | lihat config `configs/ferri/N01*` | L, P | Hanya untuk `scripts/fewshot.py` (N01, few-shot); nilai dan alasan per key di `09_n01_metode_selain_zsl.md` §10 |
 
 ---

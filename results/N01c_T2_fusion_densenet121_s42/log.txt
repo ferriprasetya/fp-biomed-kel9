@@ -1,0 +1,7 @@
+N01c_T2_fusion_densenet121_s42 | fusion | source E04_T2_asl_densenet121_s42 | device cuda | val 7904 test 25596 pool 4283 neg 2000
+k=1 (dipakai 1) | S 0.7796 U 0.5814 [0.4529, 0.6684] H 0.6647
+k=5 (dipakai 5) | S 0.7796 U 0.6291 [0.5730, 0.6944] H 0.6957
+k=10 (dipakai 10) | S 0.7796 U 0.6267 [0.5663, 0.6682] H 0.6944
+k=20 (dipakai 20) | S 0.7796 U 0.6358 [0.5924, 0.6694] H 0.7002
+k=50 (dipakai 50) | S 0.7796 U 0.6458 [0.6278, 0.6592] H 0.7064
+k_main 10 episode 12 | val S 0.8310 | test S 0.7796 U 0.6311 H 0.6975 | total 25.2 min

@@ -1,0 +1,7 @@
+N01a_T2_proto_densenet121_s42 | proto | source E04_T2_asl_densenet121_s42 | device cuda | val 7904 test 25596 pool 4283 neg 2000
+k=1 (dipakai 1) | S 0.7796 U 0.5748 [0.4493, 0.6617] H 0.6603
+k=5 (dipakai 5) | S 0.7796 U 0.6178 [0.5594, 0.6827] H 0.6887
+k=10 (dipakai 10) | S 0.7796 U 0.6136 [0.5534, 0.6556] H 0.6863
+k=20 (dipakai 20) | S 0.7796 U 0.6213 [0.5809, 0.6549] H 0.6913
+k=50 (dipakai 50) | S 0.7796 U 0.6303 [0.6112, 0.6437] H 0.6970
+k_main 10 episode 5 | val S 0.8310 | test S 0.7796 U 0.6198 H 0.6906 | total 20.7 min

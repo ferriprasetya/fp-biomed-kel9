@@ -5,7 +5,7 @@ Ferri, 6 Des 2026. Menjawab feedback dosen 3 Des (§16 v1.6 butir c). Status: **
 
 Isi: (1) analisis hasil sejauh ini, (2) studi literatur, (3) pilihan satu metode, (4) rencana N01,
 (5) eksperimen gabungan ZSL + few-shot, (6) risiko, (7) saran untuk laporan dan future work, (8) keputusan yang perlu
-disepakati, (9) langkah berikutnya.
+disepakati, (9) langkah berikutnya, (10) keputusan implementasi X17.
 
 ## 1. Ringkasan hasil eksperimen sejauh ini (test, seed 42)
 
@@ -161,5 +161,37 @@ dipakai memilih (test tidak boleh dipakai memilih). Teks fusi mengikuti config t
 |---|---|---|
 | ~~Sepakati §8, salin ke §16, tentukan pemilik X17~~ (selesai: §16 v1.7, X17 = Ferri) | Tim | 6 Des |
 | Kunci config terpilih setelah E02/E06 (atau pakai E04 dan catat) | Ferri, Fathur | 6 Des |
-| `plan-experiment` untuk N01a/b/c + `scripts/fewshot.py` | Ferri | 6–7 Des |
+| ~~`plan-experiment` untuk N01a/b/c + `scripts/fewshot.py`~~ (selesai 6 Des, keputusan implementasi di §10) | Ferri | 6–7 Des |
 | Run N01 (< 1 jam T4), lalu `analyze-result`; kurva E09 → ZSL → GFSL → E08 untuk A04/A08 dan R03 | Ferri (cadangan Fayyazi) | 7 Des |
+
+## 10. Keputusan implementasi X17 (Ferri, 6 Des 2026)
+
+Detail yang belum ditentukan di §4–5 dan dipilih sebelum run (tidak ada yang dipilih dari test). Semuanya keputusan
+implementasi di dalam §16 v1.7, bukan perubahan desain. Kode: `scripts/fewshot.py`; config:
+`configs/ferri/N01{a,b,c}_*.yaml`.
+
+| # | Keputusan | Nilai | Alasan |
+|---|---|---|---|
+| D1 | Checkpoint sumber (`source_run`) | E04 (`E04_T2_asl_densenet121_s42`, val S 0,831), teks fusi T2 | Config terpilih per 6 Des = val mAUROC_S tertinggi di antara run selesai (E06 0,793 < E04). E02 belum selesai; jika E02 melampaui E04, N01 cukup diulang dengan `source_run` baru (±30 menit) dan dicatat |
+| D2 | k utama (`k_main`) | 10 | Angka tunggal untuk `metrics.json`/`summary.md`. k = 1 terlalu bervariasi untuk satu angka, k = 50 sudah mendekati "data cukup" dan menjauh dari pertanyaan *sedikit label*; 10 ada di tengah rentang MetaChest (1–30). Semua k tetap dilaporkan sebagai kurva |
+| D3 | Episode representatif | episode dengan mAUROC_U median dari 20 episode pada `k_main` | S tidak berubah oleh support (skor seen = run asal), jadi U yang menentukan; median (bukan terbaik) agar tidak optimistis. Episode ini yang di-bootstrap dan disimpan di `scores_*.npy` |
+| D4 | Format `metrics.json` | format standar `build_metrics` (episode median, `k_main`) + key `fewshot`: per k mean dan p2,5–p97,5 untuk S/U/H/AUROC 4 unseen, serta `U_episodes`; N01c juga `lam_sweep` | Kontrak §12.3 tetap utuh sehingga `merge_results.py` dan `analyze-result` bisa dipakai tanpa perubahan; kurva per k tetap tersedia tanpa file tambahan |
+| D5 | Input head N01b | `v` (768, output proyeksi beku, L2) | Ruang yang sama dengan N01a/N01c sehingga beda antar varian hanya cara membentuk bobot kelas; head 768 → 4 sangat ringan. Beda dari MetaChest (fitur backbone) dicatat sebagai penyimpangan kecil |
+| D6 | Training head N01b | Adam, lr 0,005, 100 langkah; tiap langkah 50% support + 64 negatif acak dari pool 2.000 citra `train` (seed 42); loss ASL (γ+ 0, γ− 4, m 0,05) pada 4 kolom unseen; label support = label unseen aslinya | lr/langkah/50% mengikuti §4.2 (MetaChest). Adam = optimizer setara AdamW di `train.py` tanpa weight decay (head kecil, langkah sedikit). Negatif wajib karena tanpa negatif head hanya belajar "semua positif"; 64 = kira-kira ukuran batch training kita. ASL = I3 (§4.3), langsung dipakai di N01b, bukan varian terpisah, untuk menghemat waktu |
+| D7 | Skala skor unseen N01a/N01c | `sigmoid(cos(v, w_c)/τ + b)` dengan τ dan b dari E04 | Sama dengan skor seen sehingga GZSL top-k (14 label) sebanding; AUROC per label tidak terpengaruh |
+| D8 | Pengambilan support | per kelas unseen k citra positif tanpa pengembalian dari pool (`train_full` minus `train`, 4.283 citra: Pneumonia 794, Edema 1.277, Emphysema 1.279, Fibrosis 1.125), episode i seed 42 + i; support **sama** untuk N01a/b/c | Perbandingan antar varian berpasangan per episode. Citra multi-label tidak difilter (§6); pool cukup untuk k = 50 |
+| D9 | Ablasi I1 (fitur ImageNet) | tidak dijalankan | Opsional di §4.3 dan dibatalkan pertama jika waktu habis; deadline 7 Des |
+
+Uji lokal 6 Des (CPU, E04, subset 126 citra, 3 episode): selfcheck lolos; skor seen dari cache vs
+`results/E04_.../scores_test.npy` max |Δ| 0,0015; `lam_sweep` λ = 0 identik dengan N01a per episode; λ = 1 U 0,553 vs E04
+0,552 di subset yang sama. Angka subset tidak bermakna (pool lokal hanya 19 citra), hanya membuktikan alur.
+
+Perintah Kaggle (repo di-clone, dataset citra dan `akmalfayyazi/e04-t2-asl-densenet121-s42` di-attach):
+
+```bash
+python scripts/fewshot.py --config configs/ferri/N01a_T2_proto_densenet121_s42.yaml \
+    configs/ferri/N01b_T2_linear_densenet121_s42.yaml configs/ferri/N01c_T2_fusion_densenet121_s42.yaml \
+    --set checkpoint=<path best.pt E04 di /kaggle/input>
+```
+
+Embedding diekstrak sekali untuk ketiga config; output `results/<run_id>/` (6 file standar).

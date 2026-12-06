@@ -1,0 +1,7 @@
+N01b_T2_linear_densenet121_s42 | linear | source E04_T2_asl_densenet121_s42 | device cuda | val 7904 test 25596 pool 4283 neg 2000
+k=1 (dipakai 1) | S 0.7796 U 0.6154 [0.5052, 0.6966] H 0.6865
+k=5 (dipakai 5) | S 0.7796 U 0.6927 [0.6510, 0.7374] H 0.7333
+k=10 (dipakai 10) | S 0.7796 U 0.7176 [0.6810, 0.7443] H 0.7472
+k=20 (dipakai 20) | S 0.7796 U 0.7356 [0.7122, 0.7537] H 0.7569
+k=50 (dipakai 50) | S 0.7796 U 0.7497 [0.7394, 0.7592] H 0.7643
+k_main 10 episode 14 | val S 0.8310 | test S 0.7796 U 0.7205 H 0.7489 | total 22.6 min
