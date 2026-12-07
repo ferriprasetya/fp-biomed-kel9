@@ -75,7 +75,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 ## Laporan dan presentasi
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | todo | 8–9 Des | §13.5 |
+| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | doing | 8–9 Des; draft 7 Des: [R01_pendahuluan_related_work.md](report/R01_pendahuluan_related_work.md) (kerangka bab + Bab 1–2); sisa: paragraf ringkasan temuan setelah B1/B2/A04 | §13.5 |
 | R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | 8–9 Des | §13.5 |
 | R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | todo | 8–9 Des | §13.5 |
 | R04 | Diskusi | Fayyazi | F3 · 11 Des | todo | 8–9 Des | §13.5 |
