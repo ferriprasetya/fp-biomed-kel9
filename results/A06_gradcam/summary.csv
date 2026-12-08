@@ -1,0 +1,11 @@
+model,label,n,top1_unseen_acc,softmax_U_true,cam_pair_corr
+E01,Edema,25,0.96,0.47,0.787
+E01,Emphysema,25,0.04,0.236,0.721
+E01,Fibrosis,25,0.08,0.225,0.735
+E01,Pneumonia,25,0.0,0.094,0.781
+E04,Edema,25,0.0,0.245,0.797
+E04,Emphysema,25,0.0,0.231,0.882
+E04,Fibrosis,25,0.6,0.271,0.839
+E04,Pneumonia,25,0.8,0.292,0.862
+E01,ALL,100,0.27,0.256,0.756
+E04,ALL,100,0.35,0.26,0.845

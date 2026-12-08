@@ -1,0 +1,5 @@
+label,Pneumonia,Edema,Emphysema,Fibrosis
+Pneumonia,20,0,0,5
+Edema,22,0,0,3
+Emphysema,6,7,0,12
+Fibrosis,8,2,0,15
