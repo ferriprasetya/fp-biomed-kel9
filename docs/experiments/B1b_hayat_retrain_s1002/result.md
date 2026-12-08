@@ -8,7 +8,7 @@
 | Commit | `c6e6d9b` dirty (`scripts/hayat_b1.py` baru); kode Hayat `nyuad-cai/CXR-ML-GZSL@01ed953` + patch [`../B1a_hayat_released/hayat_patch.diff`](../B1a_hayat_released/hayat_patch.diff) |
 | Config | tidak ada di `configs/` (bukan pipeline `common/`); `--pretrained --epochs 40 --lr 1e-4 --beta-rank 1 --beta-map 0.01 --beta-con 0.01 --neg-penalty 0.20`, batch 16 → `results/B1b_hayat_retrain_s1002/config.yaml` |
 | Lingkungan | lokal, RTX 4060 Laptop 8 GB, Windows; ±283 menit (39 epoch × ±7 menit, termasuk val TenCrop); best_epoch 23 |
-| Checkpoint | lokal `checkpoints/B1b_hayat_retrain_s1002/best_auroc_checkpoint.pth.tar` (di-ignore git); **belum diunggah** ke Kaggle Dataset |
+| Checkpoint | Kaggle Dataset private https://www.kaggle.com/datasets/seifeldeinakbar/b1b-hayat-retrain-s1002 (`best_auroc_checkpoint.pth.tar`, epoch 23) |
 
 ## Tujuan / hipotesis
 (dicatat setelah hasil — bukan pre-registration.) §10.1/§10.2: B1 ≈ paper (S 0,79 / U 0,66 / H 0,72) berarti
@@ -65,7 +65,6 @@ S +0.0059 (CI 0.0021–0.0098), U −0.0235 (CI −0.0347 sampai −0.0118), H �
 - Evaluasi test bawaan di akhir `train.py` OOM (batch 48 × 10 crop); metrik diambil dari `scripts/hayat_b1.py`
   (batch 4, hasil identik secara definisi).
 - Log training di `log.txt` sudah difilter (ringkasan per epoch, tanpa baris progres per iterasi).
-- Checkpoint belum di Kaggle Dataset (`checkpoint_link.txt` berisi path lokal).
 
 ## Implikasi untuk eksperimen berikutnya
 - Untuk B2 (Fayyazi), pakai skrip dan patch yang sama dengan split per pasien kita; pembanding internal yang tepat
