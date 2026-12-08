@@ -1,0 +1,479 @@
+Number of images: 30763
+Number of max labels per image: 7
+Number of classes: 10
+Number of images: 4477
+Number of max labels per image: 6
+Number of classes: 10
+Number of images: 10505
+Number of max labels per image: 7
+Number of classes: 14
+val AUROC mean 0.6726
+Atelectasis 0.6859
+Cardiomegaly 0.8054
+Effusion 0.7625
+Infiltration 0.5945
+Mass 0.6400
+Nodule 0.6799
+Pneumothorax 0.7177
+Consolidation 0.6485
+Hernia 0.6251
+best epoch 1 best auroc 0.6726394615060747 loss 1.060453 auroc at min loss 0.6726
+val AUROC mean 0.7019
+Atelectasis 0.7474
+Cardiomegaly 0.7933
+Effusion 0.7695
+Infiltration 0.6151
+Mass 0.7537
+Nodule 0.6905
+Pneumothorax 0.7749
+Consolidation 0.6685
+Hernia 0.5792
+best epoch 2 best auroc 0.7018594485135433 loss 0.989476 auroc at min loss 0.7019
+val AUROC mean 0.7252
+Atelectasis 0.7559
+Cardiomegaly 0.8658
+Effusion 0.7996
+Infiltration 0.6446
+Mass 0.7587
+Nodule 0.6933
+Pneumothorax 0.8073
+Consolidation 0.6469
+Hernia 0.6631
+best epoch 3 best auroc 0.7252181174903539 loss 0.949911 auroc at min loss 0.7252
+val AUROC mean 0.7331
+Atelectasis 0.7564
+Cardiomegaly 0.8851
+Effusion 0.8010
+Infiltration 0.6746
+Mass 0.7778
+Nodule 0.7211
+Pneumothorax 0.7790
+Consolidation 0.6790
+Hernia 0.6082
+best epoch 4 best auroc 0.7330889468465847 loss 0.923783 auroc at min loss 0.7331
+val AUROC mean 0.7456
+Atelectasis 0.7699
+Cardiomegaly 0.8904
+Effusion 0.8178
+Infiltration 0.6645
+Mass 0.7993
+Nodule 0.7265
+Pneumothorax 0.8035
+Consolidation 0.6813
+Hernia 0.6717
+best epoch 5 best auroc 0.7456178304608156 loss 0.926125 auroc at min loss 0.7331
+val AUROC mean 0.7509
+Atelectasis 0.7752
+Cardiomegaly 0.8866
+Effusion 0.8045
+Infiltration 0.6747
+Mass 0.8102
+Nodule 0.7041
+Pneumothorax 0.7893
+Consolidation 0.6944
+Hernia 0.7242
+best epoch 6 best auroc 0.7509295700635162 loss 0.912525 auroc at min loss 0.7509
+val AUROC mean 0.7362
+Atelectasis 0.7552
+Cardiomegaly 0.8550
+Effusion 0.8164
+Infiltration 0.6879
+Mass 0.8168
+Nodule 0.7350
+Pneumothorax 0.7755
+Consolidation 0.7013
+Hernia 0.5526
+best epoch 6 best auroc 0.7509295700635162 loss 0.913597 auroc at min loss 0.7509
+val AUROC mean 0.7565
+Atelectasis 0.7544
+Cardiomegaly 0.8759
+Effusion 0.8134
+Infiltration 0.7003
+Mass 0.8088
+Nodule 0.7373
+Pneumothorax 0.8145
+Consolidation 0.6929
+Hernia 0.7117
+best epoch 8 best auroc 0.7565265824327615 loss 0.910159 auroc at min loss 0.7565
+val AUROC mean 0.7567
+Atelectasis 0.7720
+Cardiomegaly 0.8882
+Effusion 0.8274
+Infiltration 0.6841
+Mass 0.8011
+Nodule 0.7333
+Pneumothorax 0.8186
+Consolidation 0.6954
+Hernia 0.6504
+best epoch 9 best auroc 0.7566893385160267 loss 0.874895 auroc at min loss 0.7567
+val AUROC mean 0.7560
+Atelectasis 0.7596
+Cardiomegaly 0.8835
+Effusion 0.8143
+Infiltration 0.6992
+Mass 0.8096
+Nodule 0.7281
+Pneumothorax 0.8193
+Consolidation 0.6834
+Hernia 0.6748
+best epoch 9 best auroc 0.7566893385160267 loss 0.878006 auroc at min loss 0.7567
+val AUROC mean 0.7666
+Atelectasis 0.7748
+Cardiomegaly 0.8960
+Effusion 0.8222
+Infiltration 0.7040
+Mass 0.7975
+Nodule 0.7311
+Pneumothorax 0.8326
+Consolidation 0.6944
+Hernia 0.7138
+best epoch 11 best auroc 0.7665733074205301 loss 0.863066 auroc at min loss 0.7666
+val AUROC mean 0.7513
+Atelectasis 0.7606
+Cardiomegaly 0.8964
+Effusion 0.8179
+Infiltration 0.6972
+Mass 0.8212
+Nodule 0.7428
+Pneumothorax 0.8103
+Consolidation 0.6703
+Hernia 0.6074
+best epoch 11 best auroc 0.7665733074205301 loss 0.866991 auroc at min loss 0.7666
+val AUROC mean 0.7676
+Atelectasis 0.7621
+Cardiomegaly 0.8972
+Effusion 0.8128
+Infiltration 0.6999
+Mass 0.8147
+Nodule 0.7484
+Pneumothorax 0.8125
+Consolidation 0.6942
+Hernia 0.7112
+best epoch 13 best auroc 0.7675604531282483 loss 0.861645 auroc at min loss 0.7676
+val AUROC mean 0.7634
+Atelectasis 0.7651
+Cardiomegaly 0.8896
+Effusion 0.8268
+Infiltration 0.7036
+Mass 0.8051
+Nodule 0.7400
+Pneumothorax 0.8162
+Consolidation 0.6916
+Hernia 0.6941
+best epoch 13 best auroc 0.7675604531282483 loss 0.871800 auroc at min loss 0.7676
+val AUROC mean 0.7660
+Atelectasis 0.7775
+Cardiomegaly 0.8825
+Effusion 0.8209
+Infiltration 0.6980
+Mass 0.8218
+Nodule 0.7206
+Pneumothorax 0.7972
+Consolidation 0.6851
+Hernia 0.7721
+best epoch 13 best auroc 0.7675604531282483 loss 0.887244 auroc at min loss 0.7676
+val AUROC mean 0.7709
+Atelectasis 0.7779
+Cardiomegaly 0.8906
+Effusion 0.8183
+Infiltration 0.7022
+Mass 0.8119
+Nodule 0.7342
+Pneumothorax 0.8096
+Consolidation 0.6961
+Hernia 0.8024
+best epoch 16 best auroc 0.7709383282126332 loss 0.866438 auroc at min loss 0.7676
+val AUROC mean 0.7735
+Atelectasis 0.7661
+Cardiomegaly 0.8913
+Effusion 0.8126
+Infiltration 0.7031
+Mass 0.8041
+Nodule 0.7316
+Pneumothorax 0.7859
+Consolidation 0.6974
+Hernia 0.8214
+best epoch 17 best auroc 0.7734655096021473 loss 0.886204 auroc at min loss 0.7676
+val AUROC mean 0.7644
+Atelectasis 0.7548
+Cardiomegaly 0.8859
+Effusion 0.8220
+Infiltration 0.7010
+Mass 0.8092
+Nodule 0.7354
+Pneumothorax 0.8088
+Consolidation 0.6786
+Hernia 0.7330
+best epoch 17 best auroc 0.7734655096021473 loss 0.876635 auroc at min loss 0.7676
+val AUROC mean 0.7717
+Atelectasis 0.7732
+Cardiomegaly 0.8881
+Effusion 0.8260
+Infiltration 0.6917
+Mass 0.8004
+Nodule 0.7260
+Pneumothorax 0.8159
+Consolidation 0.6835
+Hernia 0.8020
+best epoch 17 best auroc 0.7734655096021473 loss 0.861752 auroc at min loss 0.7676
+val AUROC mean 0.7842
+Atelectasis 0.7738
+Cardiomegaly 0.9006
+Effusion 0.8308
+Infiltration 0.7050
+Mass 0.8164
+Nodule 0.7397
+Pneumothorax 0.8154
+Consolidation 0.7018
+Hernia 0.8395
+best epoch 20 best auroc 0.7841520115108971 loss 0.833254 auroc at min loss 0.7842
+val AUROC mean 0.7843
+Atelectasis 0.7772
+Cardiomegaly 0.8982
+Effusion 0.8309
+Infiltration 0.7071
+Mass 0.8220
+Nodule 0.7445
+Pneumothorax 0.8104
+Consolidation 0.6969
+Hernia 0.8302
+best epoch 21 best auroc 0.7842996758169416 loss 0.834944 auroc at min loss 0.7842
+val AUROC mean 0.7843
+Atelectasis 0.7687
+Cardiomegaly 0.9004
+Effusion 0.8302
+Infiltration 0.7085
+Mass 0.8172
+Nodule 0.7372
+Pneumothorax 0.8288
+Consolidation 0.6973
+Hernia 0.8480
+best epoch 22 best auroc 0.7843396779981747 loss 0.832077 auroc at min loss 0.7843
+val AUROC mean 0.7859
+Atelectasis 0.7759
+Cardiomegaly 0.8997
+Effusion 0.8318
+Infiltration 0.7111
+Mass 0.8194
+Nodule 0.7453
+Pneumothorax 0.8247
+Consolidation 0.7010
+Hernia 0.8332
+best epoch 23 best auroc 0.7859275284955796 loss 0.828934 auroc at min loss 0.7859
+val AUROC mean 0.7830
+Atelectasis 0.7763
+Cardiomegaly 0.8998
+Effusion 0.8317
+Infiltration 0.7124
+Mass 0.8209
+Nodule 0.7432
+Pneumothorax 0.8171
+Consolidation 0.6950
+Hernia 0.8203
+best epoch 23 best auroc 0.7859275284955796 loss 0.841027 auroc at min loss 0.7859
+val AUROC mean 0.7813
+Atelectasis 0.7698
+Cardiomegaly 0.8992
+Effusion 0.8297
+Infiltration 0.7132
+Mass 0.8232
+Nodule 0.7462
+Pneumothorax 0.8175
+Consolidation 0.6957
+Hernia 0.7954
+best epoch 23 best auroc 0.7859275284955796 loss 0.838947 auroc at min loss 0.7859
+val AUROC mean 0.7855
+Atelectasis 0.7742
+Cardiomegaly 0.9007
+Effusion 0.8321
+Infiltration 0.7110
+Mass 0.8248
+Nodule 0.7458
+Pneumothorax 0.8220
+Consolidation 0.7021
+Hernia 0.8194
+best epoch 23 best auroc 0.7859275284955796 loss 0.833086 auroc at min loss 0.7859
+val AUROC mean 0.7810
+Atelectasis 0.7717
+Cardiomegaly 0.8994
+Effusion 0.8318
+Infiltration 0.7113
+Mass 0.8192
+Nodule 0.7398
+Pneumothorax 0.8200
+Consolidation 0.6955
+Hernia 0.7962
+best epoch 23 best auroc 0.7859275284955796 loss 0.842794 auroc at min loss 0.7859
+val AUROC mean 0.7813
+Atelectasis 0.7710
+Cardiomegaly 0.8960
+Effusion 0.8312
+Infiltration 0.7112
+Mass 0.8235
+Nodule 0.7449
+Pneumothorax 0.8160
+Consolidation 0.6956
+Hernia 0.8017
+best epoch 23 best auroc 0.7859275284955796 loss 0.841221 auroc at min loss 0.7859
+val AUROC mean 0.7821
+Atelectasis 0.7744
+Cardiomegaly 0.8968
+Effusion 0.8335
+Infiltration 0.7144
+Mass 0.8240
+Nodule 0.7406
+Pneumothorax 0.8154
+Consolidation 0.7062
+Hernia 0.7891
+best epoch 23 best auroc 0.7859275284955796 loss 0.843551 auroc at min loss 0.7859
+val AUROC mean 0.7823
+Atelectasis 0.7760
+Cardiomegaly 0.8968
+Effusion 0.8331
+Infiltration 0.7125
+Mass 0.8275
+Nodule 0.7390
+Pneumothorax 0.8132
+Consolidation 0.7078
+Hernia 0.7916
+best epoch 23 best auroc 0.7859275284955796 loss 0.842348 auroc at min loss 0.7859
+val AUROC mean 0.7821
+Atelectasis 0.7743
+Cardiomegaly 0.8976
+Effusion 0.8331
+Infiltration 0.7119
+Mass 0.8256
+Nodule 0.7397
+Pneumothorax 0.8122
+Consolidation 0.7070
+Hernia 0.7973
+best epoch 23 best auroc 0.7859275284955796 loss 0.849105 auroc at min loss 0.7859
+val AUROC mean 0.7823
+Atelectasis 0.7732
+Cardiomegaly 0.8981
+Effusion 0.8321
+Infiltration 0.7135
+Mass 0.8255
+Nodule 0.7391
+Pneumothorax 0.8123
+Consolidation 0.7039
+Hernia 0.7991
+best epoch 23 best auroc 0.7859275284955796 loss 0.848365 auroc at min loss 0.7859
+val AUROC mean 0.7818
+Atelectasis 0.7719
+Cardiomegaly 0.8981
+Effusion 0.8330
+Infiltration 0.7139
+Mass 0.8276
+Nodule 0.7423
+Pneumothorax 0.8101
+Consolidation 0.7052
+Hernia 0.7902
+best epoch 23 best auroc 0.7859275284955796 loss 0.850559 auroc at min loss 0.7859
+val AUROC mean 0.7823
+Atelectasis 0.7729
+Cardiomegaly 0.8974
+Effusion 0.8322
+Infiltration 0.7138
+Mass 0.8253
+Nodule 0.7402
+Pneumothorax 0.8151
+Consolidation 0.7014
+Hernia 0.8046
+best epoch 23 best auroc 0.7859275284955796 loss 0.847931 auroc at min loss 0.7859
+val AUROC mean 0.7811
+Atelectasis 0.7730
+Cardiomegaly 0.8989
+Effusion 0.8310
+Infiltration 0.7133
+Mass 0.8247
+Nodule 0.7403
+Pneumothorax 0.8168
+Consolidation 0.7017
+Hernia 0.7954
+best epoch 23 best auroc 0.7859275284955796 loss 0.848209 auroc at min loss 0.7859
+Traceback (most recent call last):
+OverflowError: date value out of range
+[WinError 183] Cannot create a file when that file already exists: 'checkpoints_b1b'
+resuming training from epoch 36
+Number of images: 30763
+Number of max labels per image: 7
+Number of classes: 10
+Number of images: 4477
+Number of max labels per image: 6
+Number of classes: 10
+Number of images: 10505
+Number of max labels per image: 7
+Number of classes: 14
+val AUROC mean 0.7815
+Atelectasis 0.7741
+Cardiomegaly 0.8977
+Effusion 0.8321
+Infiltration 0.7145
+Mass 0.8234
+Nodule 0.7379
+Pneumothorax 0.8122
+Consolidation 0.6997
+Hernia 0.8038
+best epoch 1 best auroc 0.7859275284955796 loss 0.850082 auroc at min loss 0.0000
+val AUROC mean 0.7808
+Atelectasis 0.7729
+Cardiomegaly 0.8986
+Effusion 0.8320
+Infiltration 0.7144
+Mass 0.8234
+Nodule 0.7387
+Pneumothorax 0.8182
+Consolidation 0.7010
+Hernia 0.7928
+best epoch 1 best auroc 0.7859275284955796 loss 0.848364 auroc at min loss 0.0000
+val AUROC mean 0.7803
+Atelectasis 0.7732
+Cardiomegaly 0.8968
+Effusion 0.8324
+Infiltration 0.7128
+Mass 0.8241
+Nodule 0.7405
+Pneumothorax 0.8112
+Consolidation 0.6973
+Hernia 0.7922
+best epoch 1 best auroc 0.7859275284955796 loss 0.850156 auroc at min loss 0.0000
+val AUROC mean 0.7803
+Atelectasis 0.7732
+Cardiomegaly 0.8976
+Effusion 0.8320
+Infiltration 0.7124
+Mass 0.8227
+Nodule 0.7395
+Pneumothorax 0.8143
+Consolidation 0.6991
+Hernia 0.7924
+best epoch 1 best auroc 0.7859275284955796 loss 0.849838 auroc at min loss 0.0000
+Traceback (most recent call last):
+torch.AcceleratorError: Caught AcceleratorError in pin memory thread for device 0.
+Original Traceback (most recent call last):
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Traceback (most recent call last):
+
+===== evaluasi =====
+B1b_hayat_retrain_s1002: kode resmi Hayat dkk. (CXR-ML-GZSL), checkpoint best_auroc_checkpoint.pth.tar
+split Hayat: val 4477 citra (hanya seen), test 10505 citra (tanpa No Finding)
+eval 452s
+val mAUROC_S 0.7859
+test S 0.7888 [0.7810072612441661, 0.7964320132727729] | U 0.6190 [0.6041465790283226, 0.6357528037447632] | H 0.6937
+paper (Tabel 1): S 0.79 | U 0.66 | H 0.72
+  Atelectasis          0.7615
+  Cardiomegaly         0.9062
+  Effusion             0.8263
+  Infiltration         0.6901
+  Mass                 0.7989
+  Nodule               0.7667
+  Pneumonia            0.6005
+  Pneumothorax         0.8316
+  Consolidation        0.6865
+  Edema                0.5879
+  Emphysema            0.7136
+  Fibrosis             0.5741
+  Pleural_Thickening   0.7179
+  Hernia               0.9016

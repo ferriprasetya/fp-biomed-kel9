@@ -1,0 +1,1 @@
+checkpoints/B1b_hayat_retrain_s1002/best_auroc_checkpoint.pth.tar (lokal, di-ignore git; belum diunggah ke Kaggle Dataset B1b_hayat_retrain_s1002)

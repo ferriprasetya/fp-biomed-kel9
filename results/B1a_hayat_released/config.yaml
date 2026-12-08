@@ -1,0 +1,24 @@
+run_id: B1a_hayat_released
+experiment: B1
+model: hayat_cxr_ml_gzsl
+backbone: densenet121
+text: BioBERT nama label (embeddings/nih_chest_xray_biobert.npy, repo Hayat)
+loss: beta_rank*rank + beta_con*con; L_align dihitung tetapi dikali 0.0 di zsl_models.py
+beta_rank: 1
+beta_map: 0.01
+beta_con: 0.01
+neg_penalty: 0.2
+lr: 0.0001
+batch_size: 16
+epochs: 40
+optimizer: Adam wd 1e-5, ReduceLROnPlateau(val loss, factor 0.1, patience 5)
+seed: 1002 (hardcoded di train.py Hayat)
+split: dataset_splits/{train,val,test}.txt repo Hayat (acak, bukan per pasien)
+selection: best_auroc = mean AUROC val; val hanya citra yang semua labelnya seen
+resize: 256
+crop: 224
+eval_crops: TenCrop
+image_source: khanfashee/nih-chest-x-ray-14-224x224-resized (224 di-resize ke 256)
+ckpt: best_auroc_checkpoint.pth.tar
+note: bobot rilis penulis (dilatih penulis pada citra 1024 asli); hanya dievaluasi,
+  hyperparameter = scripts/train_densenet121.sh

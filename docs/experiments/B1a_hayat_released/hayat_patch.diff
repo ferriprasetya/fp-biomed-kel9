@@ -1,0 +1,117 @@
+diff -ru -x .git -x __pycache__ -x checkpoints_b1b hayat/ChexnetTrainer.py hayat_run/ChexnetTrainer.py
+--- hayat/ChexnetTrainer.py	2026-12-08 11:07:23.590174000 +0700
++++ hayat_run/ChexnetTrainer.py	2026-12-08 15:44:50.079727900 +0700
+@@ -1,3 +1,4 @@
++import os
+ import numpy as np
+ import time
+ from datetime import datetime, timedelta
+@@ -10,7 +11,7 @@
+ from torch.utils.data import DataLoader
+ from torch.optim.lr_scheduler import ReduceLROnPlateau
+ 
+-from sklearn.metrics.ranking import roc_auc_score
++from sklearn.metrics import roc_auc_score
+ from sklearn.metrics import accuracy_score
+ from zsl_models import ZSLNet
+ from dataset import NIHChestXray
+@@ -18,6 +19,11 @@
+ from numpy import dot
+ from numpy.linalg import norm
+ from plots import plot_array
++_NORMALIZE = transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
++def _stack_tensor(crops):
++    return torch.stack([transforms.ToTensor()(crop) for crop in crops])
++def _stack_norm(crops):
++    return torch.stack([_NORMALIZE(crop) for crop in crops])
+ # #-------------------------------------------------------------------------------- 
+ 
+     
+@@ -76,13 +82,13 @@
+ 
+     def load_from(self):
+         if self.args.load_from is not None:
+-            checkpoint = torch.load(self.args.load_from)
++            checkpoint = torch.load(self.args.load_from, weights_only=False)
+             self.model.load_state_dict(checkpoint['state_dict'])
+             print(f'loaded checkpoint from {self.args.load_from}')
+ 
+     def resume_from(self):
+         if self.args.resume_from is not None:
+-            checkpoint = torch.load(self.args.resume_from)
++            checkpoint = torch.load(self.args.resume_from, weights_only=False)
+             self.model.load_state_dict(checkpoint['state_dict'])
+             self.optimizer.load_state_dict(checkpoint['optimizer'])
+             self.start_epoch = checkpoint['epoch'] + 1
+@@ -118,12 +124,12 @@
+         test_transforms = []
+         test_transforms.append(transforms.Resize(self.args.resize))
+         test_transforms.append(transforms.TenCrop(self.args.crop))
+-        test_transforms.append(transforms.Lambda(lambda crops: torch.stack([transforms.ToTensor()(crop) for crop in crops])))
+-        test_transforms.append(transforms.Lambda(lambda crops: torch.stack([normalize(crop) for crop in crops])))
++        test_transforms.append(transforms.Lambda(_stack_tensor))
++        test_transforms.append(transforms.Lambda(_stack_norm))
+         
+ 
+         datasetVal =   NIHChestXray(self.args, self.args.val_file, transform=transforms.Compose(test_transforms))
+-        self.val_dl = DataLoader(dataset=datasetVal, batch_size=self.args.batch_size*10, shuffle=False, num_workers=4, pin_memory=True)
++        self.val_dl = DataLoader(dataset=datasetVal, batch_size=self.args.batch_size*int(os.environ.get('B1_VAL_MULT', '10')), shuffle=False, num_workers=4, pin_memory=True)
+ 
+         datasetTest = NIHChestXray(self.args, self.args.test_file, transform=transforms.Compose(test_transforms), classes_to_load='all')
+         self.test_dl = DataLoader(dataset=datasetTest, batch_size=self.args.batch_size*3, num_workers=8, shuffle=False, pin_memory=True)
+@@ -155,7 +161,7 @@
+                 self.should_test = True
+ 
+             self.print_auroc(val_ind_auroc, self.val_dl.dataset.class_ids_loaded, prefix='val')
+-            if self.should_test is True:
++            if self.should_test is True and not os.environ.get('B1_SKIP_INLOOP_TEST'):
+                 test_ind_auroc = self.test()
+                 test_ind_auroc = np.array(test_ind_auroc)
+                
+@@ -179,8 +185,11 @@
+         delta = self.time_end - self.time_start
+         delta = delta * (len(self.train_dl) * (self.args.epochs - epoch) - iter)
+         sec = timedelta(seconds=int(delta))
+-        d = (datetime(1,1,1) + sec)
+-        eta = f"{d.day-1} Days {d.hour}:{d.minute}:{d.second}"
++        try:
++            d = (datetime(1,1,1) + sec)
++            eta = f"{d.day-1} Days {d.hour}:{d.minute}:{d.second}"
++        except OverflowError:  # patch B1: jeda panjang (mis. sleep) membuat delta melewati batas datetime
++            eta = "n/a"
+         self.time_start = time.time()
+ 
+         return eta
+diff -ru -x .git -x __pycache__ -x checkpoints_b1b hayat/dataset.py hayat_run/dataset.py
+--- hayat/dataset.py	2026-12-08 11:07:23.590174000 +0700
++++ hayat_run/dataset.py	2026-12-08 11:08:47.166004000 +0700
+@@ -48,7 +48,7 @@
+         # Compile the split data path
+         max_labels = 0
+         paths = glob.glob(f'{self._data_path}/**/images/*.png')
+-        self.names_to_path = {path.split('/')[-1]: path for path in paths}
++        self.names_to_path = {os.path.basename(path): path for path in paths}
+         data_entry_file = 'Data_Entry_2017.csv'
+         # split_path = os.path.join(self._data_path, self._split)
+         print(f'data partition path: {self.split_path}')
+diff -ru -x .git -x __pycache__ -x checkpoints_b1b hayat/train.py hayat_run/train.py
+--- hayat/train.py	2026-12-08 11:07:23.619109400 +0700
++++ hayat_run/train.py	2026-12-08 11:08:47.166004000 +0700
+@@ -23,7 +23,7 @@
+     trainer = ChexnetTrainer(args)
+     trainer()
+ 
+-    checkpoint = torch.load(f'{args.save_dir}/min_loss_checkpoint.pth.tar')
++    checkpoint = torch.load(f'{args.save_dir}/min_loss_checkpoint.pth.tar', weights_only=False)
+     trainer.model.load_state_dict(checkpoint['state_dict'])
+     print ('Testing the min loss model')
+     test_ind_auroc = trainer.test()
+@@ -34,7 +34,7 @@
+     trainer.print_auroc(test_ind_auroc[trainer.test_dl.dataset.seen_class_ids], trainer.test_dl.dataset.seen_class_ids, prefix='\ntest_seen')
+     trainer.print_auroc(test_ind_auroc[trainer.test_dl.dataset.unseen_class_ids], trainer.test_dl.dataset.unseen_class_ids, prefix='\ntest_unseen')
+ 
+-    checkpoint = torch.load(f'{args.save_dir}/best_auroc_checkpoint.pth.tar')
++    checkpoint = torch.load(f'{args.save_dir}/best_auroc_checkpoint.pth.tar', weights_only=False)
+     trainer.model.load_state_dict(checkpoint['state_dict'])
+     print ('Testing the best AUROC model')
+     test_ind_auroc = trainer.test()

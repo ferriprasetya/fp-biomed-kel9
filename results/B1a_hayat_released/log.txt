@@ -1,0 +1,20 @@
+B1a_hayat_released: kode resmi Hayat dkk. (CXR-ML-GZSL), checkpoint best_auroc_checkpoint.pth.tar
+split Hayat: val 4477 citra (hanya seen), test 10505 citra (tanpa No Finding)
+eval 475s
+val mAUROC_S 0.7773
+test S 0.7829 [0.7745030023657881, 0.7909432532519672] | U 0.6425 [0.628173125293167, 0.6576740084451331] | H 0.7058
+paper (Tabel 1): S 0.79 | U 0.66 | H 0.72
+  Atelectasis          0.7567
+  Cardiomegaly         0.8955
+  Effusion             0.8168
+  Infiltration         0.6953
+  Mass                 0.8006
+  Nodule               0.7627
+  Pneumonia            0.6081
+  Pneumothorax         0.8208
+  Consolidation        0.6760
+  Edema                0.6461
+  Emphysema            0.7123
+  Fibrosis             0.6035
+  Pleural_Thickening   0.7099
+  Hernia               0.8944
