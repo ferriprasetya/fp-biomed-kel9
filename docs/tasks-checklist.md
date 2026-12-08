@@ -55,7 +55,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X10 | E10–E11 seed 43, 44 config terbaik | Pemilik config terbaik | F2 · 27 Nov–4 Des | dropped | dibatalkan 6 Des (§16 v1.6); variasi seed masuk Keterbatasan | §14 |
 | X12 | E12 ResNet50 · teks & loss terbaik | Seif | F2 · 27 Nov–4 Des | dropped | dibatalkan 6 Des (§16 v1.6); H4 dijawab E07 vs E01 | §13.3 |
 | X13 | E13 encoder CXR-BERT (opsional) | Fayyazi | F2 · 27 Nov–4 Des | dropped | dibatalkan 6 Des (§16 v1.6) | §13.3 |
-| X14 | B1 reproduksi Hayat dkk., kode & protokol paper | Seif | 6 Des | todo | target ≈ 0,79 / 0,66 / 0,72; maks. ±setengah hari, jika macet tandai gagal | §10.1, §10.2 |
+| X14 | B1 reproduksi Hayat dkk., kode & protokol paper | Seif | 6 Des | done | 8 Des, GPU lokal: B1a bobot rilis → [result.md](experiments/B1a_hayat_released/result.md) S 0,783 / U 0,643 / H 0,706; B1b training ulang → [result.md](experiments/B1b_hayat_retrain_s1002/result.md) S 0,789 / U 0,619 / H 0,694 (paper 0,79 / 0,66 / 0,72: seen tereproduksi, unseen tidak penuh); kode resmi menonaktifkan L_align dan memilih checkpoint dari AUROC seen; `scripts/hayat_b1.py` + patch siap untuk B2; checkpoint B1b belum diunggah ke Kaggle | §10.1, §10.2 |
 | X15 | B2 reproduksi Hayat dkk., split & pemilihan model kita | Fayyazi | 6 Des | todo | pembanding adil config terpilih; interpretasi di §10.2 | §10.1, §10.2 |
 | X16 | Studi literatur metode selain ZSL | Ferri | 6 Des | done | [09_n01_metode_selain_zsl.md](plan/09_n01_metode_selain_zsl.md): 4 paper direview (ref §17 no. 13–16); N01 = generalized few-shot (MetaChest) + fusi teks–prototipe, disepakati tim 6 Des (§16 v1.7) | §14 revisi |
 | X17 | N01 eksperimen selain ZSL | Ferri | 7 Des | done | `N01a_T2_proto_densenet121_s42` → [result.md](experiments/N01a_T2_proto_densenet121_s42/result.md), `N01b_T2_linear_densenet121_s42` → [result.md](experiments/N01b_T2_linear_densenet121_s42/result.md), `N01c_T2_fusion_densenet121_s42` → [result.md](experiments/N01c_T2_fusion_densenet121_s42/result.md); k = 10: U 0,620 / 0,720 / 0,631 (E04 ZSL 0,562), N01b terbaik di semua k; `scripts/fewshot.py`, keputusan implementasi §10 `09_n01`; Kaggle T4 25 menit (kernel `prasetyaferri/n01-fewshot-e04`) | §10.1 |
@@ -68,14 +68,14 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | A03 | Matriks kemiripan teks T1/T2/T3 | Fayyazi | F1 · 25 Nov | done | dipenuhi lewat F18: `notebooks/ferri/F18_text_similarity.ipynb` → `results/text_similarity/`; interpretasi = A07 | §13.3 |
 | A04 | Bootstrap CI + paired bootstrap perbandingan utama | Fathur | F2 · 4 Des | todo | digeser ke 7 Des | §13.5, §14 |
 | A05 | Analisis kesalahan | Ferri | F2 · 4 Des | dropped | dilebur ke R04 Diskusi (§16 v1.6) | §13.5 |
-| A06 | Grad-CAM final (model terbaik) + interpretasi | Seif | F2 · 4 Des | todo | digeser ke 7 Des; pakai config terpilih | §13.5 |
+| A06 | Grad-CAM final (model terbaik) + interpretasi | Seif | F2 · 4 Des | done | 8 Des: E04 (config terpilih) `results/E04_T2_asl_densenet121_s42/gradcam/` + pembanding E01 vs E04 (25 citra/label, CAM 4 kelas unseen per citra) `scripts/gradcam_a06.py` → `results/A06_gradcam/` + [NOTES.md](../results/A06_gradcam/NOTES.md); top-1 unseen 0,27 (E01, runtuh ke Edema) / 0,35 (E04, Pneumonia/Fibrosis), korelasi antar-CAM 0,76 / 0,85 → heatmap tidak spesifik kelas | §13.5 |
 | A07 | Interpretasi kemiripan teks | Fayyazi | F2 · 4 Des | dropped | dilebur ke R04 Diskusi (§16 v1.6) | §13.5 |
 | A08 | Kinerja per penyakit | Fathur | F2 · 4 Des | todo | digeser ke 7 Des | §13.5 |
 
 ## Laporan dan presentasi
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | doing | 8–9 Des; draft 7 Des: [R01_pendahuluan_related_work.md](report/R01_pendahuluan_related_work.md) (kerangka bab + Bab 1–2); sisa: paragraf ringkasan temuan setelah B1/B2/A04 | §13.5 |
+| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | doing | 8–9 Des; draft 7 Des: [R01_pendahuluan_related_work.md](report/R01_pendahuluan_related_work.md) (kerangka bab + Bab 1–2); 8 Des: paragraf ringkasan temuan §1.4 diisi (E04, T1/T3, A06, B1a/B1b, N01b); sisa: kalimat B2 + CI A04 (`[TBD]`), lalu Abstrak setelah bab lain selesai | §13.5 |
 | R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | 8–9 Des | §13.5 |
 | R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | todo | 8–9 Des | §13.5 |
 | R04 | Diskusi | Fayyazi | F3 · 11 Des | todo | 8–9 Des | §13.5 |

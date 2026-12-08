@@ -1,10 +1,10 @@
 # R01 — Kerangka laporan, Pendahuluan, Related Work (draft)
 
-Penulis: Seifeldein Akbar · draft 7 Des 2026 · status: **draft, belum direview (R05)**
+Penulis: Seifeldein Akbar · draft 7 Des 2026, diperbarui 8 Des (ringkasan temuan §1.4 dengan B1 + A06) · status: **draft, belum direview (R05)**
 
 Sumber: `docs/plan/00_overview.md`, `08_decisions_refs.md` §16–§17, `09_n01_metode_selain_zsl.md` §7, review di
 `docs/papers/`. Nomor sitasi `[n]` = nomor di `08_decisions_refs.md` §17. Bagian bertanda `[TBD …]` menunggu hasil
-B1/B2/A04 dan diisi 8–9 Des; selain itu draft tidak bergantung pada run yang belum selesai.
+B2/A04 dan diisi 8–9 Des; selain itu draft tidak bergantung pada run yang belum selesai.
 
 ---
 
@@ -93,8 +93,17 @@ format akhir).
 
 Kami tidak mengklaim model baru atau state-of-the-art.
 
-`[TBD 8–9 Des: satu paragraf ringkasan temuan utama — config terpilih E04 vs T1, hasil B1/B2 vs paper, N01b k = 10,
-dengan CI dari A04. Angka sementara: E04 S 0,780 / U 0,562 / H 0,653; N01b k = 10 U 0,720; E08 U 0,814.]`
+Secara ringkas, config terpilih (T2 definisi ontologi + ASL, dipilih dari mAUROC seen validation) mencapai mAUROC
+seen 0,780, unseen 0,562, dan harmonic mean 0,653 pada test resmi per pasien. Angka unseen ini di atas baseline acak
+(0,487) tetapi jauh di bawah upper bound supervised (0,814), dan sumber teks yang lebih kaya tidak memberi keunggulan
+unseen yang jelas: nama label saja (T1) memberi 0,563 dan deskripsi LLM (T3) 0,572–0,580. Grad-CAM menunjukkan
+penyebabnya: peta aktivasi keempat penyakit unseen pada citra yang sama hampir identik (korelasi 0,76–0,85), sejalan
+dengan embedding teks antarkelas yang sangat mirip (cosine 0,95–0,99). Reproduksi Hayat dkk. [2] pada split acak
+mereka memberi S 0,783 / U 0,643 / H 0,706 dengan bobot rilis penulis dan S 0,789 / U 0,619 / H 0,694 bila dilatih
+ulang, sehingga performa seen paper (0,79) tereproduksi tetapi unseen (0,66) tidak sepenuhnya.
+`[TBD: hasil B2 (kode Hayat dengan split per pasien dan pemilihan model kami) sebagai pembanding adil config terpilih,
+serta CI/paired bootstrap dari A04.]` Dengan hanya 10 citra berlabel per penyakit unseen, generalized few-shot (head
+linear di atas backbone yang sama) menaikkan mAUROC unseen menjadi 0,720, menutup sebagian besar celah ke upper bound.
 
 ### 1.5 Struktur laporan
 
