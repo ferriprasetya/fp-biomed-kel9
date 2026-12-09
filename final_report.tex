@@ -5,9 +5,14 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{pifont}
 \usepackage{booktabs}
 \usepackage{multirow}
+\newcommand{\cmark}{\cellcolor{green!14}\textcolor{green!50!black}{\ding{51}}}
+\newcommand{\pmark}{\cellcolor{yellow!22}\textcolor{orange!75!black}{(\ding{51})}}
+\newcommand{\xmark}{\cellcolor{red!12}\textcolor{red!70!black}{\ding{55}}}
+\newcommand{\namark}{\cellcolor{gray!10}\textcolor{gray!70!black}{---}}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage{pgfplots}
@@ -80,7 +85,37 @@ We do not claim a new model or state-of-the-art performance. Section~II reviews 
 
 \textbf{Vision-language CXR models.} CheXzero~\cite{tiu2022} trains a contrastive model on 377k MIMIC-CXR image--report pairs (mean AUC 0.889 on CheXpert). KAD~\cite{zhang2023} injects UMLS knowledge into a PubMedBERT-based text encoder (zero-shot ChestX-ray14 mean AUC 0.789). Xplainer~\cite{pellegrini2023} classifies through ChatGPT-generated, radiologist-filtered descriptions of radiological observations (zero-shot ChestX-ray14 mean AUROC 0.717); this ``classification by description'' idea is the closest to our T3. All of these models require pretraining on radiology reports, whereas we work in a \emph{label-only} setting.
 
-\textbf{Few-shot and supervised CXR.} MetaChest~\cite{montalvo2026} defines multi-label generalized few-shot learning on 479k CXRs and compares a linear head trained on a frozen backbone (BatchBased) with a prototypical network (ProtoNet-ML); BatchBased wins in almost all settings except 1-shot. It lists multimodal input as future work, which we test with text--prototype fusion. Its numbers are not directly comparable with ours, because MetaChest selects models using meta-validation unseen classes and pools AUROC per episode. Supervised 14-label models reach a mean AUC of about 0.82--0.83~\cite{xiao2023,ma2023,marikkar2023}; we do not use their pretrained weights because they have already seen our unseen labels or images.
+\textbf{Few-shot and supervised CXR.} MetaChest~\cite{montalvo2026} defines multi-label generalized few-shot learning on 479k CXRs and compares a linear head trained on a frozen backbone (BatchBased) with a prototypical network (ProtoNet-ML); BatchBased wins in almost all settings except 1-shot. It lists multimodal input as future work, which we test with text--prototype fusion. Its numbers are not directly comparable with ours, because MetaChest selects models using meta-validation unseen classes and pools AUROC per episode. Supervised 14-label models reach a mean AUC of about 0.82--0.83~\cite{xiao2023,ma2023,marikkar2023}; we do not use their pretrained weights because they have already seen our unseen labels or images. Table~\ref{tab:method_comp} summarizes how our protocol and experimental scope compare with these four CXR paradigms.
+
+\begin{table*}[t]
+\caption{Method comparison across thoracic CXR classification paradigms and reference papers.}
+\label{tab:method_comp}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lclccccc l@{}}
+\toprule
+Method & Par. & Backbone / Semantic Source & No Rep. & Unseen & Pat. & Ind. & Text & Reported Metric (Scope) \\
+\midrule
+Wang et al.~\cite{wang2017} & \multirow{4}{*}{\rotatebox[origin=c]{90}{Sup.}} & ResNet-50 (visual only) & \cmark & \xmark & \cmark & \namark & \xmark & CXR8 AUC 0.56--0.81 (8 cls) \\
+Xiao et al.~\cite{xiao2023} (Med.\ MAE) & & ViT-B/16 (MAE 0.5M CXR) & \cmark & \xmark & \cmark & \namark & \xmark & CXR14 mAUC 0.830 (14 cls) \\
+Ma et al.~\cite{ma2023} (Ark-6) & & Swin-B (multi-ds 704k CXR) & \cmark & \xmark & \cmark & \namark & \xmark & CXR14 mAUC 0.831 (14 cls) \\
+Marikkar et al.~\cite{marikkar2023} (LT-ViT) & & ViT-S + label tokens & \cmark & \xmark & \pmark & \namark & \xmark & CXR14 mAUC 0.820 (14 cls) \\
+\midrule
+Tiu et al.~\cite{tiu2022} (CheXzero) & \multirow{3}{*}{\rotatebox[origin=c]{90}{VLM}} & ViT-B/32 + CLIP (MIMIC) & \xmark & \cmark & \pmark & \xmark & \xmark & CheXpert mAUC 0.889 (no CXR14) \\
+Zhang et al.~\cite{zhang2023} (KAD) & & ResNet-50 + UMLS-PubMedBERT & \xmark & \cmark & \cmark & \pmark & \xmark & CXR14 ZS mAUC 0.789 (13S/1U) \\
+Pellegrini et al.~\cite{pellegrini2023} (Xplainer) & & BioViL + ChatGPT obs. & \xmark & \cmark & \cmark & \pmark & \pmark & CXR14 ZS mAUC 0.717 (14 cls) \\
+\midrule
+Montalvo-Lezama~\cite{montalvo2026} (MetaChest) & \rotatebox[origin=c]{90}{FS} & MobileNetV3 / DN-121 ($k$-shot) & \cmark & \pmark & \xmark & \xmark & \xmark & 4-ds HM 0.853 (30-shot, 5-way) \\
+\midrule
+Soysal et al.~\cite{soysal2023} & \multirow{4}{*}{\rotatebox[origin=c]{90}{ZSL}} & ResNet-50 + DBpedia (1,258 atr.) & \cmark & \xmark & \xmark & \xmark & \xmark & CXR14 Prec.\ 23.3\% (label comb.) \\
+Hayat et al.~\cite{hayat2021} (CXR-ML-GZSL) & & DenseNet-121 + BioBERT & \cmark & \cmark & \xmark & \pmark & \xmark & CXR14 AUROC 0.66 U / 0.72 H \\
+Mahapatra et al.~\cite{mahapatra2025} (ML-GZSL) & & ResNet-101 + WGAN-GP + MedCLIP & \cmark & \pmark & \cmark & \xmark & \xmark & CXR14 Acc.\ 87.2\% U (7S/7U) \\
+\textbf{Ours (E02 / N01b)} & & \textbf{DenseNet-121 + PubMedBERT (T1--T3)} & \cmark & \cmark & \cmark & \cmark & \cmark & \textbf{CXR14 U 0.621 / H 0.694} ($k{=}10$: 0.718) \\
+\bottomrule
+\multicolumn{9}{p{0.96\textwidth}}{\textit{Note: Each criterion is fully met (\textcolor{green!50!black}{\ding{51}}), partially met / with caveats (\textcolor{orange!75!black}{(\ding{51})}), not met (\textcolor{red!70!black}{\ding{55}}), or not applicable (---). Par., No Rep., Unseen, Pat., Ind., and Text denote paradigm (Sup.\ = supervised, VLM = report-pretrained vision--language, FS = few-shot, ZSL = label-only ZSL/GZSL), no radiology reports required, disease-level unseen recognition, verified ChestX-ray14 patient-level split, strictly inductive model selection without unseen labels/images, and controlled comparison of clinical text sources, respectively. Reported metrics are not directly comparable across rows due to differing splits, supervision, and evaluation metrics.}}
+\end{tabular}
+\end{table*}
 
 %=====================================================================
 \section{Method}
