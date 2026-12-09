@@ -76,7 +76,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
 | R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | done | [R01_pendahuluan_related_work.md](report/R01_pendahuluan_related_work.md): kerangka bab, Bab 1–2; 9 Des: §1.4 diperbarui ke config terpilih E02 + B2 + CI/paired bootstrap A04, Abstrak dan draft Bab 7 Kesimpulan ditulis (Bab 7 untuk disepakati dengan Fayyazi); menunggu review silang R05 | §13.5 |
-| R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | 8–9 Des | §13.5 |
+| R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | done | 9 Des: [R02_metode.md](report/R02_metode.md) Bab 3 (formulasi, T1/T2/T3 + validasi + encoding, arsitektur, BCE/ASL, training + dinamika dari log, pembanding, N01a/b/c, matriks eksperimen); + Lampiran A (teks T1/T2/T3) dan B (config); sitasi hanya dari `docs/papers/` (2, 3, 6, 7, 8, 10, 13); temuan: lr scheduler hanya turun di epoch early stopping (tidak berpengaruh); menunggu review silang R05 | §13.5 |
 | R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | doing | 9 Des: [R03_data_protokol_hasil.md](report/R03_data_protokol_hasil.md) Bab 4 + Bab 5 lengkap termasuk E02; sisa `[TBD]` B2 (Fayyazi), tempel Grad-CAM A06, keputusan tim config terpilih E02 vs basis N01/A06 E04 | §13.5 |
 | R04 | Diskusi | Fayyazi | F3 · 11 Des | done | [Bab 6 Diskusi](report/R04_diskusi.md); mencakup A05/A07, hasil inti, B1/B2, N01, Grad-CAM, dan keterbatasan; menunggu review silang R05 | §13.5 |
 | R05 | Review silang tiap bab | Semua | F3 · 11 Des | todo | 8–9 Des | §14 |
