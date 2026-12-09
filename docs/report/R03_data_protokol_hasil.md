@@ -155,7 +155,8 @@ Pengamatan utama:
 - **Config terpilih adalah E02 (T1 + ASL).** Menurut aturan §10.4 (val mAUROC_S tertinggi di antara E01–E06), E02
   (0,8333) sedikit di atas E04 (0,8310). Selisih val hanya 0,002, tetapi di test E02 unggul dari E04 di ketiga
   metrik (§5.2). Catatan: N01 (§5.5) dan Grad-CAM (§5.6) dibangun di atas E04, yang menjadi config terpilih
-  sementara sebelum E02 selesai (9 Des). `[KEPUTUSAN TIM: pertahankan N01/A06 di E04 dengan catatan ini.]`
+  sementara sebelum E02 selesai (9 Des). Karena waktu tidak cukup, tim memutuskan N01 dan Grad-CAM
+  tidak diulang di E02 (9 Des 2026); hasil keduanya dibaca sebagai hasil pada E04.
 - **E02 terbaik di S, U, dan H sekaligus** di antara run ZSL (0,787 / 0,621 / 0,694).
 - **Semua run ZSL menangkap sinyal unseen.** Batas bawah CI mAUROC_U setiap run (0,526–0,612) di atas 0,5. Config
   terpilih unggul dari acak dengan ΔU +0,135 [0,120 s.d. 0,149] dan ΔH +0,201 [0,192 s.d. 0,210].

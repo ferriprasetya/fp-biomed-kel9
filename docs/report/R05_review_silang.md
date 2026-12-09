@@ -43,7 +43,7 @@ Prioritas: **P1** = harus diperbaiki sebelum dikumpulkan, **P2** = sebaiknya dip
 | A17 | Lampert: DAP/IAP, Animals with Attributes | R01 §2.1 | `lampert2009` | Valid |
 | A18 | ChestX-ray14: 112.120 citra, 30.805 pasien **[3]** | R03 §4.1 | Paper [3] (CVPR 2017) melaporkan **ChestX-ray8** (108.948 citra, 32.717 pasien, 8 kelas); angka 14 label berasal dari rilis NIH yang diperbarui | **P3**: tambahkan "rilis NIH yang diperbarui" atau tautan dataset NIH di samping [3] |
 | A19 | Jumlah referensi §17 | R01 §0 | §17 berisi **17** entri (Grad-CAM = [17], dipakai A06) | Diperbaiki di R01 |
-| A20 | Ref [9] ResNet belum lengkap; CLIP (τ = 0,07) dan Fleischner tanpa sitasi | R01 §0, R02 catatan | — | **P2**: lengkapi ref [9] di §17 sebelum final (judul, halaman, DOI) |
+| A20 | Ref [9] ResNet belum lengkap; CLIP (τ = 0,07) dan Fleischner tanpa sitasi | R01 §0, R02 catatan | — | **P2**: lengkapi ref [9] di §17 sebelum final (judul, halaman, DOI) — Selesai: ref [9] lengkap, dikutip di R02 §3.2 |
 
 ## B. Konsistensi antarbab
 
@@ -52,7 +52,7 @@ Prioritas: **P1** = harus diperbaiki sebelum dikumpulkan, **P2** = sebaiknya dip
 | B1 | §5.4 masih `[TBD: B2 …]`; Tabel 5.4 tidak memuat B2. R01 dan R04 sudah memakai B2 (S/U/H 0,760 / 0,621 / 0,683) | R03 §5.4 | Fathur | Tambah baris B2 ke Tabel 5.4 dan ganti `[TBD]` dengan 1–2 kalimat (U setara E02, S/H lebih rendah, deskriptif, training tanpa No Finding) | **P1** |
 | B2 | R03 menulis E02 "sangat dekat dengan B1b … padahal protokol kita lebih ketat", seolah sebanding. R04 §6.5 menegaskan kedekatan ini hanya deskriptif (test, encoder teks BioBERT vs PubMedBERT berbeda) | R03 §5.4 vs R04 §6.5 | Fathur | Samakan dengan R04: tambahkan "deskriptif, test dan encoder berbeda; pembanding yang adil adalah B2" | **P1** |
 | B3 | §5.6 Grad-CAM masih placeholder | R03 §5.6 | Fathur (isi dari Seif) | Tempel `A06_gradcam_bab5.md` §5.x (sudah diperbarui: E04 = config terpilih sementara) | **P1** |
-| B4 | `[KEPUTUSAN TIM: pertahankan N01/A06 di E04 dengan catatan ini.]` masih placeholder. R02, R03, R04, dan R01 sudah konsisten memakai "E02 terpilih, N01/A06 di E04 karena kronologi" | R03 §5.1 | Tim | Sepakati (usul: pertahankan, waktu tidak cukup untuk ulang N01/A06), catat tanggal di `08_decisions_refs.md` §16, hapus placeholder | **P1** |
+| B4 | `[KEPUTUSAN TIM: pertahankan N01/A06 di E04 dengan catatan ini.]` masih placeholder. R02, R03, R04, dan R01 sudah konsisten memakai "E02 terpilih, N01/A06 di E04 karena kronologi" | R03 §5.1 | Tim | Sepakati (usul: pertahankan, waktu tidak cukup untuk ulang N01/A06), catat tanggal di `08_decisions_refs.md` §16, hapus placeholder | **P1** — Selesai 9 Des: pertahankan E04, dicatat v1.8 §16, placeholder R03 §5.1 dihapus |
 | B5 | R02 §3.6 merujuk "B1/B2 … dijelaskan bersama protokolnya di §4.7", tetapi §4.7 tidak memuat B2 dan tidak menjelaskan protokol B2 | R03 §4.7 | Fathur | Tambah baris B2 di tabel baseline §4.7: "kode Hayat pada split per pasien kita, pemilihan val S, training tanpa No Finding" | **P2** |
 | B6 | Angka N01b k = 10: R01 pakai 0,720 (episode median), R03 Tabel 5.5 pakai 0,718 (rata-rata 20 episode). R04 sudah membedakan | R01, R03 | Seif | Sudah diperbaiki di R01 (dua angka disebut). R03 aman karena sudah memberi label "rata-rata" | — |
 | B7 | Augmentasi: R03 §4.1 "tanpa flip vertikal", R02 Tabel 3.4 "tanpa flip". Kode (`common/dataset.py:29`) tidak memakai flip sama sekali | R03 §4.1 | Fathur | Ganti jadi "tanpa flip" | P3 |
@@ -61,7 +61,7 @@ Prioritas: **P1** = harus diperbaiki sebelum dikumpulkan, **P2** = sebaiknya dip
 | B10 | Rentang Hernia "0,80–0,85 pada E02 dan E04"; nilai sebenarnya 0,801 / 0,855 | R03 §5.3 | Fathur | "0,80–0,86" | P3 |
 | B11 | Istilah "ko-occurence" (salah eja dan campuran bahasa) | R04 §6.2 | Fayyazi | "co-occurrence" (istilah teknis tetap bahasa Inggris) | P3 |
 | B12 | "Studi supervised yang dirangkum dalam brief" | R04 §6.5 | Fayyazi | Ganti "brief" dengan "Bab 2.5" | P3 |
-| B13 | Catatan internal ("Catatan untuk tim", "Catatan integrasi", "Sumber internal") masih ada | R02 akhir, R04 akhir | Ferri, Fayyazi | Hapus saat penggabungan laporan | P2 (saat merge) |
+| B13 | Catatan internal ("Catatan untuk tim", "Catatan integrasi", "Sumber internal") masih ada | R02 akhir, R04 akhir | Ferri, Fayyazi | Hapus saat penggabungan laporan | P2 (saat merge) — R02 selesai; R04 masih |
 | B14 | Bab 7 Kesimpulan ada di R01 sebagai draft; kerangka menulis penulis Fayyazi / Seif | R01 | Fayyazi + Seif | Fayyazi cek kesesuaian dengan nada Bab 6 | P2 |
 
 ## C. Yang sudah konsisten (tidak perlu diubah)

@@ -1,6 +1,6 @@
 # R02 — Bab 3 Metode (draft)
 
-Penulis: Ferri · draft 9 Des 2026 · status: **draft, belum direview (R05)**
+Penulis: Ferri · draft 9 Des 2026 · status: **draft, sudah direview (R05: A20, B13 diperbaiki)**
 
 Sumber: `docs/plan/02_text_semantics.md`, `03_model_training.md` (§7–§8, alasan nilai §8.4), `09_n01_metode_selain_zsl.md`
 (§4–§5, keputusan implementasi §10), `texts/T3/README.md`, `texts/T2/sources.csv`, kode `common/` dan
@@ -123,7 +123,7 @@ citra 224×224 ──► DenseNet-121 (ImageNet) ──► f ∈ R^{1024}       
 
 **Backbone.** DenseNet-121 [8] pretrained ImageNet dengan lapisan klasifikasi dibuang menghasilkan fitur global
 $f \in \mathbb{R}^{1024}$ (setelah global average pooling). DenseNet-121 dipilih karena menjadi standar pada
-ChestX-ray14 dan dipakai Hayat dkk. [2]; backbone di-fine-tune end-to-end. ResNet50 ($f \in \mathbb{R}^{2048}$)
+ChestX-ray14 dan dipakai Hayat dkk. [2]; backbone di-fine-tune end-to-end. ResNet50 [9] ($f \in \mathbb{R}^{2048}$)
 hanya dipakai sebagai pembanding (E07, RQ3).
 
 **Proyeksi.** MLP dua lapis $g$: Linear(1024 → 512) → ReLU → Dropout(0,2) → Linear(512 → 768), lalu normalisasi L2,
@@ -439,17 +439,3 @@ Semua run mewarisi `configs/base.yaml` (Tabel 3.4); file config run hanya berisi
 
 Perintah: `python -m common.train --config <file>` (E01–E08); `python scripts/fewshot.py --config <N01a> <N01b> <N01c>
 --set checkpoint=<best.pt E04>` (N01). Repo: `github.com/ferriprasetya/fp-biomed-kel9` (private).
-
----
-
-## Catatan untuk tim (hapus sebelum final)
-
-1. **E02 vs E04.** Bab ini menulis config terpilih = E02 dan N01/A06 di E04 dengan alasan kronologis (§3.5, §3.7),
-   konsisten dengan R03 §4.3–§4.4. Jika tim memutuskan N01 diulang dengan E02, §3.7 (teks fusi menjadi T1) dan
-   Tabel 3.6 perlu diperbarui.
-2. **Temuan scheduler** (§3.5) baru dari pembacaan log: lr hanya turun pada epoch saat early stopping di semua run.
-   Usul dimasukkan juga ke keterbatasan Bab 6 (R04).
-3. **Referensi** hanya memakai paper yang ada di `docs/papers/` (ref 2, 3, 6, 7, 8, 10, 13; semua klaim dicek ke
-   review/PDF). ResNet50, CLIP (asal $\tau = 0{,}07$), dan Fleischner glossary (validasi T3) disebut tanpa sitasi
-   karena PDF-nya belum ada. Ref [9] di §17 juga belum punya PDF/review; tambahkan PDF jika ingin dikutip.
-4. Lampiran A (teks T1/T2/T3) dan B (config) sudah ada di file ini; pindahkan ke bagian Lampiran laporan saat digabung.
