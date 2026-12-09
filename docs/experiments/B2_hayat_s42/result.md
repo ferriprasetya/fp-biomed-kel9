@@ -59,6 +59,9 @@ CI persentil dari 1.000 bootstrap citra. Kolom B1b dan paper hanya acuan deskrip
 
 ## Implikasi untuk eksperimen berikutnya
 
+Run ini dipilih sebagai hasil B2 yang dilaporkan karena keterbatasan waktu dan GPU. Penyimpangan protokol tetap berlaku. Durasi training saja tidak tersedia, angka 370,54 menit merupakan total eksekusi notebook.
+
+
 - Skor tersimpan tidak sejajar dengan CSV lengkap. Keluarkan run ini dari summary.csv dan paired bootstrap pada test penuh.
 - Perbandingan langsung dengan E01–E06 memerlukan evaluasi pada citra yang sama dan urutan CSV yang sama.
 
