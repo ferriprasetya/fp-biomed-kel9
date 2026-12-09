@@ -89,3 +89,27 @@ B2 ditambahkan ke protokol dan hasil; perbandingan dibatasi sebagai deskriptif. 
 diintegrasikan dengan batasan kausal dan multi-label. Kesimpulan Bab 7 diselaraskan dengan Bab 6.
 Catatan internal R04 dihapus. B4 dan A20 sudah selesai sebelumnya sesuai tabel di atas.
 Ringkasan dan daftar tindak lanjut sebelumnya merekam kondisi saat review awal, bukan status terbaru.
+
+## F. Review bab tulisan Seif oleh Ferri — 9 Desember 2026
+
+Reviewer: Ferri Adi Prasetya · cakupan: `R01` (Abstrak, Bab 1–2, Bab 7) dan `A06_gradcam_bab5.md`, versi `main`
+commit `4047857`. Cara cek sama dengan bagian A–B.
+
+**Angka: semua cocok.** Abstrak dan §1.4 (E02 S/U/H + CI, ΔU vs E09/E08, ΔU T2/T3 vs T1, ΔU T3 − T1 BCE) cocok
+dengan `results/A04_bootstrap/`; B1a/B1b/B2 cocok dengan `docs/experiments/summary.md`; Tabel A06 (top-1 0,27/0,35,
+per label, korelasi 0,76/0,85) dan hitungan 80/100 (E01 → Edema), 56 + 35 (E04 → Pneumonia/Fibrosis), Emphysema 0
+cocok dengan `results/A06_gradcam/summary.csv` dan `confusion_E0*.csv`; AUROC Emphysema E04 0,689 dan cosine
+antarkelas 0,95/0,98/0,99 cocok. Rumus target Grad-CAM (cos/τ + b) sesuai `common/model.py:44`.
+
+| # | Masalah | Lokasi | Pemilik | Usulan | Prioritas |
+|---|---|---|---|---|---|
+| F1 | Abstrak menulis Grad-CAM "**menunjukkan** bahwa model menangkap sinyal kelainan umum, bukan identitas penyakit", dan §1.4 "Grad-CAM **memberi petunjuk penyebabnya**". Ini lebih kuat dari R03 §5.6 dan Bab 7 ("konsisten dengan dugaan … belum membuktikan penyebabnya"), dan tidak menyebut bahwa Grad-CAM dijalankan pada E01/E04, bukan E02 | R01 Abstrak, §1.4 | Seif | Abstrak: "… **konsisten dengan dugaan** bahwa model lebih menangkap sinyal kelainan umum daripada identitas penyakit (Grad-CAM pada E01/E04)". §1.4: "Grad-CAM **sejalan dengan** temuan ini: …" | **P1** |
+| F2 | Abstrak: "Reproduksi kode Hayat dkk. pada protokol kami memberi unseen yang setara (0,621)" tanpa catatan bahwa perbandingan ini deskriptif (B2 tidak masuk paired bootstrap A04, training tanpa No Finding). §1.4 dan Bab 7 sudah memberi catatan ini | R01 Abstrak | Seif | Tambah "(perbandingan deskriptif)" | P2 |
+| F3 | H1–H5 tidak dinyatakan di laporan sebelum Bab 5. §1.3 hanya merujuk ke `00_overview.md` §3.3 (dokumen internal), padahal R03 §5.7 dan Bab 6 memakai status H1–H5 | R01 §1.3 | Seif | Salin 5 hipotesis (1 baris per hipotesis) dari `00_overview.md` §3.3 ke §1.3, lalu hapus kalimat rujukan internal | P2 |
+| F4 | §2.4 menjanjikan "perbedaan protokol MetaChest … dibahas di Bab 6", tetapi R04 tidak menyebut MetaChest sama sekali | R01 §2.4 / R04 §6.6 | Seif / Fayyazi | Pilih salah satu: tambah 1 kalimat di R04 §6.6 (MetaChest memilih model dengan kelas unseen meta-validation dan AUROC digabung per episode, sehingga angkanya tidak sebanding), **atau** hapus "dibahas di Bab 6" dari R01 | P2 |
+| F5 | Konten internal masih ada: baris status/"Sumber:" di header, §0 Kerangka laporan beserta catatannya (catatan ref 9 sudah usang karena A20 selesai), kalimat "tidak disalin di sini …" di §1.3 | R01 | Seif | Hapus saat penggabungan laporan (sama dengan B13) | P2 (saat merge) |
+| F6 | `A06_gradcam_bab5.md` sudah usang: R03 §5.6 memakai versi yang sudah diperhalus ("konsisten dengan kemungkinan pengaruh geometri embedding teks", "belum membuktikan penyebab"), sedangkan A06 masih menulis "lebih ditentukan oleh geometri embedding teks daripada oleh isi citra" dan "model menyorot satu area kelainan paru yang sama" | `A06_gradcam_bab5.md` | Seif | Tandai di header "digantikan oleh R03 §5.6" (atau hapus file) supaya versi lama tidak ikut ditempel | P3 |
+| F7 | Skala angka literatur campur: §1.1 "0,82–0,83", §2.5 "82–83", "83,0", "81,98" (persen). Bab 7 juga menulis "Grad-CAM dilakukan pada E04", padahal E01 dan E04 | R01 §1.1, §2.5, Bab 7 | Seif | Seragamkan ke satu skala (mis. 0,82–0,83 dan 0,830/0,8305/0,8198), dan ubah jadi "pada E01 dan E04" | P3 |
+
+Yang sudah baik: posisi proyek (§2.7) konsisten dengan §1.2 dan R03 Tabel 4.3; pemisahan ZSL (k = 0) vs few-shot
+(k ≥ 1) jelas; Bab 7 sudah selaras dengan nada Bab 6 (B14).
