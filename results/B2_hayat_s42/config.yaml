@@ -1,0 +1,13 @@
+{
+  "run_id": "B2_hayat_s42",
+  "experiment": "B2",
+  "model": "hayat_cxr_ml_gzsl",
+  "backbone": "densenet121",
+  "text": "BioBERT label embeddings",
+  "loss": "Hayat rank + alignment + semantic consistency (official implementation)",
+  "seed": 42,
+  "split": "dataset-kecil splits/train.csv, val.csv, test.csv (patient-wise)",
+  "selection": "best checkpoint by validation mean AUROC over seen labels only",
+  "checkpoint": "/kaggle/working/B2_hayat_s42/checkpoints/best_auroc_checkpoint.pth.tar",
+  "best_epoch": "read from training checkpoint/log"
+}
