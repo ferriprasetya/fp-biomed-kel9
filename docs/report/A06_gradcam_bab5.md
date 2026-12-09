@@ -1,5 +1,8 @@
 # Bab 5 Hasil — subbagian Grad-CAM (A06, Seif)
 
+> **Usang, digantikan oleh R03 §5.6** (versi terintegrasi dengan batasan kausal dan multi-label). Jangan
+> tempel file ini ke laporan; file disimpan hanya sebagai jejak draft A06.
+
 Draft siap tempel ke Bab 5 (pemilik bab: Fathur, R03). Sumber angka: `results/A06_gradcam/summary.csv`,
 `confusion_E01.csv`, `confusion_E04.csv`; interpretasi lengkap di `results/A06_gradcam/NOTES.md`.
 Nomor gambar/tabel menyesuaikan bab. Sitasi `[n]` = nomor di `08_decisions_refs.md` §17.

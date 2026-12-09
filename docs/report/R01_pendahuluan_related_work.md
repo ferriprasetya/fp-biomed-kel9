@@ -21,8 +21,9 @@ hanya dari mAUROC seen di validation, baseline acak, upper bound supervised, dan
 ASL) mencapai mAUROC seen 0,787, unseen 0,621 [0,612–0,632], dan harmonic mean 0,694 pada test resmi, di atas acak
 (unseen 0,487) tetapi jauh di bawah supervised (0,814). Teks klinis yang lebih kaya tidak meningkatkan kinerja unseen
 secara konsisten, sedangkan ASL lebih baik dari BCE untuk ketiga sumber teks. Embedding teks antarkelas yang sangat
-mirip dan peta Grad-CAM yang hampir identik antarpenyakit unseen menunjukkan bahwa model menangkap sinyal kelainan
-umum, bukan identitas penyakit. Reproduksi kode Hayat dkk. pada protokol kami memberi unseen yang setara (0,621).
+mirip dan peta Grad-CAM yang hampir identik antarpenyakit unseen (pada E01 dan E04) konsisten dengan dugaan bahwa
+model lebih menangkap sinyal kelainan umum daripada identitas penyakit. Reproduksi kode Hayat dkk. pada split dan
+pemilihan model kami memberi unseen yang setara (0,621; perbandingan deskriptif).
 Dengan 10 citra berlabel per penyakit unseen, head linear few-shot di atas backbone beku menaikkan mAUROC unseen
 menjadi sekitar 0,72.
 
@@ -48,7 +49,7 @@ Pembagian penulis mengikuti `07_team_schedule.md` §13.5.
 Catatan kerangka:
 - RQ5 (few-shot) baru ditambahkan setelah §16 v1.7; Bab 3, 5, 6 perlu memisahkan jelas hasil **ZSL (k = 0)** dan
   **few-shot (k ≥ 1)** supaya aturan inductive ZSL tidak terkesan dilanggar.
-- Ref 9 (He dkk., ResNet) di §17 belum lengkap (tanpa judul lengkap/halaman/DOI); perlu dilengkapi sebelum final.
+- §0 ini, baris status, dan baris "Sumber" di header adalah catatan internal; hapus saat penggabungan laporan.
 
 ---
 
@@ -96,8 +97,15 @@ Pendekatan ZSL pada ChestX-ray14 sebelumnya memiliki dua kelompok kelemahan.
 - **RQ5.** Berapa banyak citra berlabel unseen (few-shot, k ≥ 1) yang setara dengan deskripsi teks, dan apakah
   teks masih berguna ketika sedikit citra tersedia? [13]
 
-Hipotesis H1–H5 untuk RQ1–RQ4 ditulis di `00_overview.md` §3.3 (tidak disalin di sini; masuk Bab 3 atau 1 sesuai
-format akhir).
+Hipotesis untuk RQ1–RQ4 (semuanya boleh ditolak; hasil negatif tetap dilaporkan):
+
+- **H1.** AUROC unseen T3 > T1.
+- **H2.** AUROC unseen T2 > T1.
+- **H3.** ASL ≥ BCE pada AUROC seen dan unseen.
+- **H4.** DenseNet-121 ≥ ResNet50.
+- **H5.** Model zero-shot terbaik tetap di bawah supervised penuh pada penyakit unseen.
+
+RQ5 bersifat eksploratif dan tidak memiliki hipotesis terarah.
 
 ### 1.4 Kontribusi
 
@@ -121,7 +129,7 @@ bawah upper bound supervised (0,814; ΔU −0,193 [−0,204, −0,181]). Sumber 
 keunggulan unseen yang konsisten: dengan ASL, definisi ontologi (T2) dan deskripsi LLM (T3) justru lebih rendah dari
 T1 (ΔU −0,059 dan −0,041, paired bootstrap signifikan); dengan BCE, T3 hanya unggul tipis atas T1 (ΔU +0,009
 [0,000, 0,016]) sambil menurunkan seen dan H. Sebaliknya, ASL lebih baik dari BCE untuk ketiga sumber teks. Grad-CAM
-memberi petunjuk penyebabnya: peta aktivasi keempat penyakit unseen pada citra yang sama hampir identik (korelasi
+sejalan dengan temuan ini, tanpa membuktikan penyebabnya: peta aktivasi keempat penyakit unseen pada citra yang sama hampir identik (korelasi
 0,76–0,85 pada E01 dan E04), sejalan dengan embedding teks antarkelas yang sangat mirip (cosine 0,95–0,99).
 Reproduksi Hayat dkk. [2] pada split acak mereka memberi S 0,783 / U 0,643 / H 0,706 dengan bobot rilis penulis dan
 S 0,789 / U 0,619 / H 0,694 bila dilatih ulang, sehingga performa seen paper (0,79) tereproduksi tetapi unseen (0,66)
@@ -187,14 +195,15 @@ dataset (termasuk ChestX-ray14): model harus mengenali patologi baru dari k cont
 mempertahankan kinerja seen. Dua pendekatan dibandingkan: BatchBased (backbone dibekukan, head linear dilatih ulang
 per episode) dan ProtoNet-ML (prototipe embedding); BatchBased lebih baik pada hampir semua setting, kecuali 1-shot. GFSL (k ≥ 1, contoh citra)
 dan GZSL (k = 0, teks) adalah dua ujung dari masalah yang sama; MetaChest menyebut input multimodal sebagai future
-work, yang kami uji lewat fusi prototipe teks + citra (N01c). Perbedaan protokol (pemilihan model MetaChest memakai
-kelas unseen meta-validation, AUROC digabung per episode) dibahas di Bab 6.
+work, yang kami uji lewat fusi prototipe teks + citra (N01c). Perbedaan protokol juga membuat angkanya tidak sebanding langsung
+dengan N01: pemilihan model MetaChest memakai kelas unseen meta-validation dan AUROC digabung per episode, sedangkan
+N01 memakai backbone ZSL yang dipilih tanpa unseen dan AUROC dihitung pada test resmi.
 
 ### 2.5 Model supervised dan pretraining CXR modern
 
-Sebagai konteks upper bound, model supervised 14 label pada ChestX-ray14 mencapai mean AUC sekitar 82–83:
-Medical MAE [14] (ViT dengan self-supervised MAE pretraining, 83,0; DenseNet-121 ImageNet 82,2), Foundation Ark
-[15] (pretraining multi-dataset dengan label heterogen, 83,05), dan LT-ViT [16] (token label pada ViT, 81,98). Bobot
+Sebagai konteks upper bound, model supervised 14 label pada ChestX-ray14 mencapai mean AUC sekitar 0,82–0,83:
+Medical MAE [14] (ViT dengan self-supervised MAE pretraining, 0,830; DenseNet-121 ImageNet 0,822), Foundation Ark
+[15] (pretraining multi-dataset dengan label heterogen, 0,8305), dan LT-ViT [16] (token label pada ViT, 0,8198). Bobot
 pretrained Ark dan Medical MAE tidak kami pakai karena sudah melihat label atau citra unseen kami. Medical MAE juga
 menunjukkan DenseNet-121 lebih unggul dari ViT untuk lokalisasi berbasis Grad-CAM, yang mendukung pilihan backbone
 dan analisis Grad-CAM kami.
@@ -225,6 +234,6 @@ mencocokkan fitur citra DenseNet-121 dengan embedding teks PubMedBERT mampu meng
 acak (config terpilih T1 + ASL: mAUROC unseen 0,621 [0,612–0,632], H 0,694), secara deskriptif mendekati kode Hayat dkk. pada test yang sama (unseen 0,621; komposisi training berbeda), tetapi masih tertinggal sekitar 0,19 dari upper bound supervised.
 Teks klinis yang lebih kaya, baik definisi ontologi maupun deskripsi LLM, tidak memberi keunggulan unseen yang
 konsisten atas nama label; faktor yang lebih menentukan adalah fungsi loss (ASL lebih baik dari BCE untuk semua
-sumber teks). Kemiripan embedding antarkelas yang tinggi dan peta Grad-CAM yang hampir identik konsisten dengan dugaan keterbatasan daya beda representasi, tetapi belum membuktikan penyebabnya. Grad-CAM dilakukan pada E04, bukan konfigurasi terpilih akhir E02. Sebaliknya, sedikit
+sumber teks). Kemiripan embedding antarkelas yang tinggi dan peta Grad-CAM yang hampir identik konsisten dengan dugaan keterbatasan daya beda representasi, tetapi belum membuktikan penyebabnya. Grad-CAM dilakukan pada E01 dan E04, bukan konfigurasi terpilih akhir E02. Sebaliknya, sedikit
 citra berlabel (k = 10) dengan head linear sudah menaikkan unseen menjadi sekitar 0,72, dalam setting few-shot yang berbeda dari ZSL; temuan ini terbatas pada protokol yang diuji. Arah selanjutnya adalah representasi teks yang lebih
 diskriminatif antarkelas, variasi seed, dan validasi lokasi oleh radiolog.

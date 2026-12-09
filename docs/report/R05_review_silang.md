@@ -113,3 +113,10 @@ antarkelas 0,95/0,98/0,99 cocok. Rumus target Grad-CAM (cos/τ + b) sesuai `comm
 
 Yang sudah baik: posisi proyek (§2.7) konsisten dengan §1.2 dan R03 Tabel 4.3; pemisahan ZSL (k = 0) vs few-shot
 (k ≥ 1) jelas; Bab 7 sudah selaras dengan nada Bab 6 (B14).
+
+**Tindak lanjut Seif — 9 Desember 2026.** F1–F7 diterapkan: F1 Abstrak dan §1.4 diperhalus ("konsisten dengan
+dugaan", "sejalan … tanpa membuktikan penyebabnya", menyebut E01/E04); F2 Abstrak menambah "perbandingan deskriptif";
+F3 H1–H5 disalin ke §1.3, rujukan internal dihapus; F4 perbedaan protokol MetaChest dijelaskan langsung di §2.4
+(rujukan "dibahas di Bab 6" dihapus); F5 catatan ref 9 yang usang diganti dengan penanda konten internal (§0, header)
+yang dihapus saat merge; F6 `A06_gradcam_bab5.md` ditandai usang, digantikan oleh R03 §5.6; F7 angka literatur
+diseragamkan ke skala 0–1 dan Bab 7 menyebut "E01 dan E04".
