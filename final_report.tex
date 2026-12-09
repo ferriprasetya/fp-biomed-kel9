@@ -13,6 +13,13 @@
 \newcommand{\pmark}{\cellcolor{yellow!22}\textcolor{orange!75!black}{(\ding{51})}}
 \newcommand{\xmark}{\cellcolor{red!12}\textcolor{red!70!black}{\ding{55}}}
 \newcommand{\namark}{\cellcolor{gray!10}\textcolor{gray!70!black}{---}}
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage{pgfplots}
@@ -26,24 +33,40 @@
 
 \author{
 \IEEEauthorblockN{Ferri Adi Prasetya}
-\IEEEauthorblockA{\textit{Department of Informatics Engineering}\\
-\textit{Institut Teknologi Sepuluh Nopember}\\
-Surabaya, Indonesia}
+\IEEEauthorblockA{\small\textit{Department of Informatics Engineering,}\\
+\textit{Institut Teknologi Sepuluh Nopember (ITS)}\\
+Surabaya, Indonesia\\
+5054241019@student.its.ac.id}
 \and
 \IEEEauthorblockN{Muhammad Fathur Aziz}
-\IEEEauthorblockA{\textit{Department of Informatics Engineering}\\
-\textit{Institut Teknologi Sepuluh Nopember}\\
-Surabaya, Indonesia}
+\IEEEauthorblockA{\small\textit{Department of Informatics Engineering,}\\
+\textit{Institut Teknologi Sepuluh Nopember (ITS)}\\
+Surabaya, Indonesia\\
+5054241043@student.its.ac.id}
 \and
 \IEEEauthorblockN{Mohammad Akmal Fayyazi}
-\IEEEauthorblockA{\textit{Department of Informatics Engineering}\\
-\textit{Institut Teknologi Sepuluh Nopember}\\
-Surabaya, Indonesia}
-\and
+\IEEEauthorblockA{\small\textit{Department of Informatics Engineering,}\\
+\textit{Institut Teknologi Sepuluh Nopember (ITS)}\\
+Surabaya, Indonesia\\
+5054241045@student.its.ac.id}
+\linebreakand
 \IEEEauthorblockN{Seifeldein Akbar}
-\IEEEauthorblockA{\textit{Department of Informatics Engineering}\\
-\textit{Institut Teknologi Sepuluh Nopember}\\
-Surabaya, Indonesia}
+\IEEEauthorblockA{\small\textit{Department of Informatics Engineering,}\\
+\textit{Institut Teknologi Sepuluh Nopember (ITS)}\\
+Surabaya, Indonesia\\
+5054241032@student.its.ac.id}
+\and
+\IEEEauthorblockN{Imam Mustafa Kamal}
+\IEEEauthorblockA{\small\textit{Department of Informatics Engineering,}\\
+\textit{Institut Teknologi Sepuluh Nopember (ITS)}\\
+Surabaya, Indonesia\\
+imamkamal@its.ac.id}
+\and
+\IEEEauthorblockN{Chastine Fatichah}
+\IEEEauthorblockA{\small\textit{Department of Informatics Engineering,}\\
+\textit{Institut Teknologi Sepuluh Nopember (ITS)}\\
+Surabaya, Indonesia\\
+chastine@if.its.ac.id}
 }
 
 \maketitle
