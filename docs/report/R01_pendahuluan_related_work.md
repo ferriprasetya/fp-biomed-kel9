@@ -218,16 +218,13 @@ dan Asymmetric Loss [7] untuk mengatasi ketimpangan positif–negatif pada multi
 
 ---
 
-## 7. Kesimpulan (draft, untuk disepakati dengan Fayyazi)
+## 7. Kesimpulan
 
 Pada multi-label GZSL ChestX-ray14 dengan protokol per pasien dan pemilihan model tanpa label unseen, model yang
 mencocokkan fitur citra DenseNet-121 dengan embedding teks PubMedBERT mampu mengenali empat penyakit unseen di atas
-acak (config terpilih T1 + ASL: mAUROC unseen 0,621 [0,612–0,632], H 0,694), setara dengan kode Hayat dkk. yang
-dijalankan pada protokol yang sama (unseen 0,621), tetapi masih tertinggal sekitar 0,19 dari upper bound supervised.
+acak (config terpilih T1 + ASL: mAUROC unseen 0,621 [0,612–0,632], H 0,694), secara deskriptif mendekati kode Hayat dkk. pada test yang sama (unseen 0,621; komposisi training berbeda), tetapi masih tertinggal sekitar 0,19 dari upper bound supervised.
 Teks klinis yang lebih kaya, baik definisi ontologi maupun deskripsi LLM, tidak memberi keunggulan unseen yang
 konsisten atas nama label; faktor yang lebih menentukan adalah fungsi loss (ASL lebih baik dari BCE untuk semua
-sumber teks). Kemiripan embedding antarkelas yang tinggi dan peta Grad-CAM yang hampir identik menunjukkan bahwa
-hambatan utamanya adalah daya beda representasi teks, bukan panjang atau kekayaan deskripsinya. Sebaliknya, sedikit
-citra berlabel (k = 10) dengan head linear sudah menaikkan unseen menjadi sekitar 0,72, sehingga pada praktiknya beberapa
-contoh citra lebih bernilai daripada deskripsi teks. Arah selanjutnya adalah representasi teks yang lebih
+sumber teks). Kemiripan embedding antarkelas yang tinggi dan peta Grad-CAM yang hampir identik konsisten dengan dugaan keterbatasan daya beda representasi, tetapi belum membuktikan penyebabnya. Grad-CAM dilakukan pada E04, bukan konfigurasi terpilih akhir E02. Sebaliknya, sedikit
+citra berlabel (k = 10) dengan head linear sudah menaikkan unseen menjadi sekitar 0,72, dalam setting few-shot yang berbeda dari ZSL; temuan ini terbatas pada protokol yang diuji. Arah selanjutnya adalah representasi teks yang lebih
 diskriminatif antarkelas, variasi seed, dan validasi lokasi oleh radiolog.

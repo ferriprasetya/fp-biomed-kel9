@@ -14,7 +14,7 @@ Hasil ini tidak mendukung anggapan bahwa deskripsi kelas yang lebih panjang sela
 
 Representasi kelas yang digunakan E01–E06 berasal dari PubMedBERT dengan mean pooling dan normalisasi L2. Pengetahuan linguistik biomedis belum tentu menghasilkan jarak embedding yang sesuai dengan perbedaan visual pada radiograf. Analisis kemiripan menunjukkan bahwa embedding antarkelas sangat berdekatan: rata-rata cosine sekitar 0,95 pada T1 dan 0,98 pada T2. Pada T3, kemiripan tiap kelas unseen dengan kelas seen terdekat mencapai 0,994–0,997. Kedekatan ini dapat membatasi perbedaan skor antarpenyakit ketika citra diproyeksikan ke ruang teks.
 
-| Teks | Seen terdekat untuk Pneumonia | Cosine | Seen terdekat untuk Fibrosis | Cosine | Spearman kemiripan teks–ko-occurence |
+| Teks | Seen terdekat untuk Pneumonia | Cosine | Seen terdekat untuk Fibrosis | Cosine | Spearman kemiripan teks–co-occurrence |
 |---|---|---:|---|---:|---:|
 | T1 | Pneumothorax | 0,9760 | Mass | 0,9580 | 0,4374 |
 | T2 | Atelectasis | 0,9927 | Atelectasis | 0,9880 | 0,2185 |
@@ -22,7 +22,7 @@ Representasi kelas yang digunakan E01–E06 berasal dari PubMedBERT dengan mean 
 
 Sumber: `results/text_similarity/unseen_nearest_seen.csv` dan `alignment_spearman.csv`. Ko-occurence merupakan hubungan label dalam data, bukan standar kebenaran klinis.
 
-Seluruh kelas unseen pada T2 memiliki Atelectasis sebagai tetangga seen terdekat. Pada T3, Pneumonia dan Fibrosis sama-sama dekat dengan Consolidation, meskipun keduanya tidak harus memiliki pola visual yang identik. Korelasi kemiripan teks dengan ko-occurence lebih tinggi pada T1 daripada T2/T3. Temuan ini konsisten dengan keterbatasan struktur semantik untuk transfer visual, tetapi tidak membuktikan bahwa kemiripan teks menyebabkan kesalahan model. Ablasi centering embedding dan encoder alternatif dibatalkan sehingga penjelasan kausal tersebut belum diuji.
+Seluruh kelas unseen pada T2 memiliki Atelectasis sebagai tetangga seen terdekat. Pada T3, Pneumonia dan Fibrosis sama-sama dekat dengan Consolidation, meskipun keduanya tidak harus memiliki pola visual yang identik. Korelasi kemiripan teks dengan co-occurrence lebih tinggi pada T1 daripada T2/T3. Temuan ini konsisten dengan keterbatasan struktur semantik untuk transfer visual, tetapi tidak membuktikan bahwa kemiripan teks menyebabkan kesalahan model. Ablasi centering embedding dan encoder alternatif dibatalkan sehingga penjelasan kausal tersebut belum diuji.
 
 Implikasinya, kualitas teks sebaiknya dinilai dari kemampuannya membedakan ciri visual kelas, bukan hanya kelengkapan definisi. Deskripsi yang benar secara terminologis dapat tetap menghasilkan embedding yang terlalu serupa. Pengujian berikutnya dapat membandingkan deskripsi ciri radiologis yang lebih spesifik, pembentukan ruang semantik yang lebih diskriminatif, dan encoder alternatif dengan protokol pemilihan model yang tetap sama.
 
@@ -44,13 +44,13 @@ Perbedaan ranking antar-citra dan antar-kelas juga penting. E04 memperoleh AUROC
 
 ## 6.5 Posisi terhadap baseline Hayat dan literatur
 
-B1a dan B1b mereproduksi model Hayat dkk. [2] pada protokol penulis, yaitu split acak dengan test 10.505 citra tanpa No Finding. B1a memperoleh S/U/H sebesar 0,783/0,643/0,706, sedangkan B1b memperoleh 0,789/0,619/0,694. Angka paper yang menjadi acuan adalah 0,79/0,66/0,72. Reproduksi ini menunjukkan bahwa hasil seen dapat didekati, tetapi unseen tidak persis sama dengan angka paper.
+B1a dan B1b mereproduksi model Hayat dkk. [2] pada protokol penulis, yaitu split acak dengan test 10.505 citra tanpa No Finding pada CSV kode resmi. Paper melaporkan 10.510 citra; tidak disertakannya No Finding pada paper disimpulkan dari jumlah citra. B1a memperoleh S/U/H sebesar 0,783/0,643/0,706, sedangkan B1b memperoleh 0,789/0,619/0,694. Angka paper yang menjadi acuan adalah 0,79/0,66/0,72. Reproduksi ini menunjukkan bahwa hasil seen dapat didekati, tetapi unseen tidak persis sama dengan angka paper.
 
 E02 menghasilkan S/U/H 0,787/0,621/0,694 pada test resmi per pasien yang mencakup No Finding. Kedekatan angkanya dengan B1b hanya bersifat deskriptif karena komposisi test dan protokol berbeda. T1 proyek memakai PubMedBERT, sedangkan baseline Hayat memakai BioBERT; keduanya menggunakan nama label tetapi bukan encoder teks yang sama. Karena itu, angka tersebut belum membuktikan kesetaraan metode ataupun keunggulan protokol tertentu.
 
 B2 terbaru memakai split pasien proyek dengan validation lengkap 7.904 citra dan test resmi penuh 25.596 citra. Dengan batch 16 dan seed 42, run ini memperoleh S/U/H 0,7597/0,6208/0,6833; CI unseen 0,6106–0,6309. Checkpoint epoch 30 dipilih berdasarkan validation seen, kemudian test dievaluasi sekali. Dibanding E02 pada test yang sama, unseen hampir sama (0,6208 vs 0,6212), tetapi seen dan H lebih rendah. Belum tersedia paired bootstrap B2 sehingga selisih ini hanya deskriptif. Training B2 tetap menyaring No Finding (28.448 dari 73.901 citra), dan scheduler memakai loss validation subset dengan temuan. Karena itu, komposisi training belum identik dengan E01–E06. Hasil ini menggantikan run lama yang menggunakan test 15.684 citra.
 
-Model supervised E08 memberi acuan internal yang lebih sesuai karena menggunakan test resmi yang sama. mAUROC unseen E08 sebesar 0,814 melampaui E02 sebesar 0,1925 (CI selisih E02−E08 −0,2037 sampai −0,1809), mendukung H5. Studi supervised yang dirangkum dalam brief melaporkan mean AUROC sekitar 82–83% pada ChestX-ray14 [14,15]. Angka literatur itu umumnya merangkum 14 kelas dan memakai kondisi pelatihan berbeda, sehingga tidak sebanding langsung dengan rata-rata empat unseen di sini. Bobot yang telah melihat label unseen juga tidak memenuhi batasan inductive ZSL proyek.
+Model supervised E08 memberi acuan internal yang lebih sesuai karena menggunakan test resmi yang sama. mAUROC unseen E08 sebesar 0,814 melampaui E02 sebesar 0,1925 (CI selisih E02−E08 −0,2037 sampai −0,1809), mendukung H5. Studi supervised yang dirangkum dalam Bab 2.5 melaporkan mean AUROC sekitar 82–83% pada ChestX-ray14 [14,15]. Angka literatur itu umumnya merangkum 14 kelas dan memakai kondisi pelatihan berbeda, sehingga tidak sebanding langsung dengan rata-rata empat unseen di sini. Bobot yang telah melihat label unseen juga tidak memenuhi batasan inductive ZSL proyek.
 
 ## 6.6 Pelajaran dari eksperimen few-shot
 
@@ -64,7 +64,7 @@ Fusi teks dan prototipe N01c juga melampaui prototipe N01a pada episode represen
 
 Pertama, eksperimen dilakukan pada satu dataset dengan label hasil ekstraksi otomatis dari laporan. Noise label dan ketimpangan kelas membatasi interpretasi, terutama pada kelas jarang seperti Hernia. Tidak tersedia validasi eksternal atau penilaian klinis yang membuktikan generalisasi di rumah sakit lain.
 
-Kedua, run inti menggunakan satu seed. Bootstrap 1.000 resample mengukur ketidakpastian sampel test, bukan variasi akibat inisialisasi dan training. Resampling dilakukan per citra, sedangkan beberapa citra dapat berasal dari pasien yang sama; CI belum memperhitungkan pengelompokan pasien. Perbandingan berulang juga perlu ditafsirkan hati-hati karena hasil yang tersedia tidak mencantumkan koreksi multipel.
+Kedua, run inti menggunakan satu seed. Pada run inti, learning rate baru turun pada epoch early stopping, sehingga scheduler tidak sempat memengaruhi pembaruan bobot berikutnya. Bootstrap 1.000 resample mengukur ketidakpastian sampel test, bukan variasi akibat inisialisasi dan training. Resampling dilakukan per citra, sedangkan beberapa citra dapat berasal dari pasien yang sama; CI belum memperhitungkan pengelompokan pasien. Perbandingan berulang juga perlu ditafsirkan hati-hati karena hasil yang tersedia tidak mencantumkan koreksi multipel.
 
 Ketiga, teks kelas dipadatkan menjadi satu embedding dengan satu encoder dan pooling. Ablasi centering, encoder alternatif, dan seed tambahan tidak terlaksana. Oleh sebab itu, kegagalan T2/T3 mengungguli T1 secara konsisten tidak dapat digeneralisasi menjadi kesimpulan bahwa ontologi atau deskripsi LLM tidak bermanfaat untuk seluruh pendekatan ZSL.
 
@@ -73,17 +73,3 @@ Keempat, No Finding diwakili oleh semua label nol, sementara top-k selalu mengel
 Kelima, keterbatasan GPU dan waktu menyebabkan B2 memiliki penyimpangan protokol serta N01 dan A06 tetap menggunakan E04. B2 tetap dilaporkan dengan penyaringan No Finding pada training dan penggunaan subset validation untuk scheduler. Pengembangan selanjutnya perlu memprioritaskan pembanding Hayat dengan komposisi training yang sama, variasi seed, bootstrap per pasien, dan pemeriksaan lokasi sorotan dengan anotasi yang sesuai.
 
 Secara keseluruhan, temuan mendukung manfaat ASL dan adanya sinyal transfer zero-shot, tetapi tidak menunjukkan keunggulan konsisten deskripsi klinis yang lebih panjang. Pemisahan semantik antarkelas, kesesuaian teks dengan ciri visual, dan keseragaman protokol menjadi faktor utama yang perlu diuji lebih lanjut.
-
----
-
-## Sumber internal untuk penelusuran angka
-
-- `docs/plan/00_overview.md` — RQ1–RQ4 dan H1–H5.
-- `docs/plan/07_team_schedule.md` §13.5 dan `08_decisions_refs.md` v1.6 — cakupan R04, termasuk A05/A07.
-- `docs/report/R03_data_protokol_hasil.md`, `results/summary.csv`, dan `results/A04_bootstrap/paired_bootstrap.csv` — hasil dan perbandingan berpasangan.
-- `results/text_similarity/` — kemiripan embedding, tetangga seen, dan korelasi ko-occurence.
-- `docs/report/A06_gradcam_bab5.md` dan `results/A06_gradcam/` — analisis Grad-CAM.
-- `docs/experiments/B1a_hayat_released/result.md`, `B1b_hayat_retrain_s1002/result.md`, dan `B2_hayat_s42/result.md` — hasil reproduksi dan penyimpangan protokol.
-- `docs/plan/09_n01_metode_selain_zsl.md` dan laporan R03 §5.5 — rancangan dan hasil few-shot serta konteks supervised literatur.
-
-Catatan integrasi: gunakan E02 sebagai konfigurasi terpilih akhir; pertahankan E04 sebagai sumber N01/A06. Review silang R05 belum dilakukan. R04 tidak memerlukan perubahan `results/summary.csv`.

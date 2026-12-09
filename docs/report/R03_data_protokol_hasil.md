@@ -13,11 +13,11 @@ dari Seif, `docs/report/A06_gradcam_bab5.md`). Semua angka = test set resmi kecu
 
 ### 4.1 Dataset
 
-Kami memakai ChestX-ray14 [3]: 112.120 citra rontgen dada frontal dari 30.805 pasien dengan 14 label penyakit
+Kami memakai ChestX-ray14, rilis NIH yang diperbarui dari ChestX-ray8 [3]: 112.120 citra rontgen dada frontal dari 30.805 pasien dengan 14 label penyakit
 (ditambah "No Finding"). Label diekstraksi otomatis dari laporan radiologi dengan NLP sehingga mengandung noise; ini
 dicatat sebagai keterbatasan. Citra diambil dari mirror Kaggle yang sudah di-resize ke 224 × 224 (grayscale PNG,
 CC0), sedangkan daftar split resmi diambil dari rilis asli NIH. Citra dinormalisasi dengan mean/std ImageNet;
-augmentasi training berupa rotasi acak ±10° dan sedikit perubahan brightness/contrast, tanpa flip vertikal.
+augmentasi training berupa rotasi acak ±10° dan sedikit perubahan brightness/contrast, tanpa flip.
 
 ### 4.2 Pembagian penyakit seen dan unseen
 
@@ -111,6 +111,8 @@ keputusan.
 | E08 supervised | DenseNet-121, 14 label, `train_full` | Upper bound |
 | B1a/B1b Hayat dkk. [2] | Kode dan protokol paper: bobot rilis (B1a) dan training ulang (B1b) | Reproduksi literatur pada split acak paper |
 
+| B2 Hayat dkk. [2] | Kode resmi pada split per pasien proyek, pemilihan val S; training tanpa No Finding | Pembanding pada test resmi penuh yang sama; komposisi training berbeda |
+
 **Tabel 4.3.** Perbedaan protokol dengan literatur.
 
 | Aspek | Soysal dkk. [1] | Hayat dkk. [2] | Proyek ini |
@@ -118,8 +120,8 @@ keputusan.
 | Definisi unseen | Kombinasi label (semua penyakit tetap di training) | 4 penyakit | 4 penyakit (sama dengan Hayat) |
 | Split | Acak per citra | Acak 70/10/20 | Resmi NIH per pasien + 10% pasien val |
 | Pemilihan model | Di test | Ditulis: H di val (kode: AUROC seen di val) | val mAUROC_S saja |
-| Test | — | Tanpa No Finding (10.505 citra) | Test resmi penuh termasuk No Finding (25.596) |
-| Metrik | Precision top-1 | AUROC S/U/H, P/R/F1@k | AUROC S/U/H + per penyakit, P/R/F1@k, mAP, bootstrap CI, paired bootstrap |
+| Test | — | 10.510 menurut paper; 10.505 di CSV kode resmi. Tidak menyertakan No Finding disimpulkan dari jumlah citra paper | Test resmi penuh termasuk No Finding (25.596) |
+| Metrik | Precision (exact match / at least one) | AUROC S/U/H, P/R/F1@k | AUROC S/U/H + per penyakit, P/R/F1@k, mAP, bootstrap CI, paired bootstrap |
 
 Karena split, test set, dan perlakuan No Finding berbeda, angka kami **tidak sebanding langsung** dengan angka paper
 Hayat dkk.; B1a/B1b menjelaskan seberapa jauh angka paper dapat direproduksi pada protokol paper itu sendiri.
@@ -234,7 +236,7 @@ Tebal = terbaik di antara run ZSL.
   [0,437–0,491]. Skor kelas tersebut terbalik: model memberi skor lebih tinggi pada citra negatif, konsisten dengan
   embedding teks kelas yang terlalu dekat dengan kelas seen lain (Bab 6).
 - **Seen relatif stabil antar-config** (Effusion 0,81–0,82), kecuali **Hernia** (86 citra positif): di bawah 0,5
-  pada semua run BCE ZSL (0,39–0,46) dan E06, tetapi 0,80–0,85 pada E02 dan E04.
+  pada semua run BCE ZSL (0,39–0,46) dan E06, tetapi 0,80–0,86 pada E02 dan E04.
 - **Prediksi ZSL murni** (kandidat hanya 4 unseen, kolom ZSL U di Tabel 5.1) memperlihatkan masalah yang sama: T3 di
   bawah acak (0,454 dan 0,467) walaupun AUROC GZSL-nya tinggi. Di antara empat kelas unseen, T3 cenderung menukar
   urutan penyakit.
@@ -250,12 +252,14 @@ sehingga hanya sebanding satu sama lain; baris "kita" memakai protokol §4.
 | B1a: bobot rilis Hayat, dievaluasi ulang | protokol paper | 0,783 | 0,643 | 0,706 |
 | B1b: kode Hayat dilatih ulang (seed 1002) | protokol paper | 0,789 | 0,619 | 0,694 |
 | E02 config terpilih (kita) | split resmi per pasien, test penuh, pemilihan val S | 0,787 | 0,621 | 0,694 |
+| B2: kode Hayat pada split pasien proyek | test resmi penuh, pemilihan val S; training tanpa No Finding | 0,760 | 0,621 | 0,683 |
 
-Angka E02 sangat dekat dengan B1b (kode resmi Hayat yang dilatih ulang): S 0,787 vs 0,789, U 0,621 vs 0,619, H sama
-0,694, padahal protokol kita lebih ketat (split per pasien, test termasuk No Finding, model dipilih tanpa unseen).
-Kedua model memakai embedding nama label (T1/BioBERT), sehingga hasil ini konsisten dengan temuan RQ1 bahwa nama label
-adalah sumber teks yang kompetitif. Selisih ke angka paper (U 0,66) juga tidak tereproduksi oleh kode resmi itu
-sendiri (B1b, CI 0,604–0,636). `[TBD: B2 = kode Hayat pada split dan pemilihan model kita, pembanding yang adil.]`
+Kedekatan angka E02 dan B1b hanya bersifat deskriptif karena test dan protokol berbeda. E02 memakai
+PubMedBERT, sedangkan B1b memakai BioBERT; keduanya menggunakan nama label tetapi encoder berbeda.
+B2 memberikan pembanding yang lebih sesuai pada test penuh yang sama (25.596 citra): U hampir sama dengan
+E02 (0,6208 vs 0,6212), sedangkan S dan H lebih rendah. Training B2 tetap menyaring No Finding dan
+scheduler memakai subset validation dengan temuan, sehingga protokol training belum identik. Belum tersedia
+paired bootstrap B2; kedekatan ini tidak membuktikan kesetaraan metode.
 
 ### 5.5 Few-shot sebagai pembanding (N01, RQ5)
 
@@ -279,10 +283,45 @@ proyeksi **E04** tetap beku (§4.3; N01 dijalankan sebelum E02 selesai). S ident
   keunggulan di semua k. Namun fusi tidak mendekati head linear.
 - Pada k = 50, N01b menutup sekitar 75% celah U antara E04 dan E08 tanpa melatih ulang backbone.
 
-### 5.6 Grad-CAM
+### 5.6 Visualisasi Grad-CAM pada penyakit unseen
 
-`[Tempel subbagian dari docs/report/A06_gradcam_bab5.md (Seif): Tabel prediksi unseen teratas, korelasi antar-CAM
-0,76 (E01) dan 0,85 (E04), Gambar compare_*.png. Catatan: A06 membandingkan E01 vs E04; E02 belum dianalisis.]`
+Untuk melihat bagian citra yang mendasari skor penyakit unseen, kami menghitung Grad-CAM [17] pada blok
+fitur terakhir DenseNet-121 dengan target logit ZSL kelas unseen (cos(v, T_c)/τ + b). Dua model dibandingkan: E01
+(T1, BCE) dan E04 (T2, ASL), config terpilih sementara saat A06 dijalankan; config terpilih akhir E02 (T1, ASL)
+belum dianalisis dengan Grad-CAM. Dari split test diambil 25 citra positif per penyakit unseen (acak,
+seed 42, citra sama untuk kedua model). Untuk setiap citra kami menghitung peta keempat kelas unseen, lalu mencatat
+(i) kelas unseen dengan softmax tertinggi dan (ii) rata-rata korelasi Pearson antar-pasangan keempat peta, yang
+mengukur apakah model melihat area berbeda untuk penyakit berbeda (nilai 1 = peta identik).
+
+**Tabel 5.6.** Prediksi unseen teratas dan kespesifikan Grad-CAM (25 citra positif per penyakit; acak = 0,25).
+
+| Model | Top-1 unseen benar | Pneumonia | Edema | Emphysema | Fibrosis | Korelasi antar-CAM |
+|---|---|---|---|---|---|---|
+| E01 (T1, BCE) | 0,27 | 0,00 | 0,96 | 0,04 | 0,08 | 0,76 |
+| E04 (T2, ASL) | 0,35 | 0,80 | 0,00 | 0,00 | 0,60 | 0,85 |
+
+Kedua model menunjukkan keterbatasan dalam membedakan penyakit unseen per citra. E01 memilih Edema pada 80 dari 100 citra, sedangkan E04
+memilih Pneumonia (56) atau Fibrosis (35) dan tidak pernah memilih Emphysema; akurasi top-1 hanya 0,27 dan 0,35,
+sedikit di atas tebakan acak 0,25. Kelas yang "disukai" berpindah ketika sumber teks berganti, yang konsisten dengan kemungkinan pengaruh geometri embedding teks; pergantian loss juga membatasi atribusi kausal. Peta Grad-CAM keempat kelas pada citra yang
+sama juga sangat mirip (korelasi 0,76 untuk E01 dan 0,85 untuk E04; Gambar 5.1): peta kelas yang berbeda sering menyorot area serupa. Ini belum membuktikan penyebab prediksi atau kebenaran lokasi lesi. E04 lebih seragam, sejalan
+dengan kemiripan antarkelas embedding T2 yang lebih tinggi (cosine rata-rata 0,98 vs 0,95 untuk T1).
+
+Secara kualitatif, area yang disorot umumnya parenkim paru dengan opasitas di zona tengah–bawah, yang cocok untuk
+Pneumonia (mirip temuan seen Consolidation/Infiltration) tetapi tidak untuk Emphysema. Pada beberapa citra peta jatuh
+di luar paru, misalnya pada sudut citra atau marker teks ("PORTABLE", "AP"), indikasi shortcut yang lazim pada
+ChestX-ray14. Sinyal Emphysema pada E04 (AUROC 0,689, tertinggi di antara unseen) tetap muncul pada ranking
+antar-citra, meskipun Emphysema tidak pernah menjadi prediksi teratas di dalam satu citra.
+
+**Gambar 5.1.** Grad-CAM E01 (baris atas) dan E04 (baris bawah) untuk citra positif Pneumonia; kolom = target
+kelas unseen, tanda * = label benar. File: `results/A06_gradcam/compare_Pneumonia.png` (juga tersedia untuk Edema,
+Emphysema, Fibrosis).
+
+Keterbatasan: 25 citra per penyakit, satu seed, dan tanpa anotasi lokasi oleh radiolog (BBox NIH hanya mencakup
+Pneumonia di antara penyakit unseen), sehingga kesimpulan lokasi bersifat kualitatif.
+
+Sampel bersifat multi-label; top-1 terhadap kelas sasaran bukan evaluasi diagnosis lengkap.
+
+![Grad-CAM E01 dan E04 untuk Pneumonia](../../results/A06_gradcam/compare_Pneumonia.png)
 
 ### 5.7 Ringkasan status hipotesis
 

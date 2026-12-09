@@ -81,3 +81,11 @@ Prioritas: **P1** = harus diperbaiki sebelum dikumpulkan, **P2** = sebaiknya dip
 2. Tim: putuskan B4 dan catat di §16.
 3. Fayyazi: B9, B11, B12, B14.
 4. Seif: lengkapi ref [9] (A20) bersama Ferri; perbaikan R01/A06 di Tabel A dan B sudah dilakukan dalam commit ini.
+
+## E. Tindak lanjut naskah — 9 Desember 2026
+
+Perbaikan A2, A6, A18, B1–B3, B5, B7, B9–B14 telah diterapkan pada naskah.
+B2 ditambahkan ke protokol dan hasil; perbandingan dibatasi sebagai deskriptif. Grad-CAM
+diintegrasikan dengan batasan kausal dan multi-label. Kesimpulan Bab 7 diselaraskan dengan Bab 6.
+Catatan internal R04 dihapus. B4 dan A20 sudah selesai sebelumnya sesuai tabel di atas.
+Ringkasan dan daftar tindak lanjut sebelumnya merekam kondisi saat review awal, bukan status terbaru.
