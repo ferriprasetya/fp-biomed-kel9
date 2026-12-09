@@ -81,7 +81,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | R04 | Diskusi | Fayyazi | F3 · 11 Des | done | [Bab 6 Diskusi](report/R04_diskusi.md); mencakup A05/A07, hasil inti, B1/B2, N01, Grad-CAM, dan keterbatasan; menunggu review silang R05 | §13.5 |
 | R05 | Review silang tiap bab | Semua | F3 · 11 Des | done | 9 Des (Seif): [R05_review_silang.md](report/R05_review_silang.md), yaitu validitas klaim literatur vs `docs/papers/` dan konsistensi angka antarbab vs `results/`; angka hasil konsisten; perbaikan R01/A06 sudah; tindak lanjut naskah R03/R04 dan kesimpulan diterapkan (R05 §E); keputusan E02/E04 selesai v1.8; 9 Des (Ferri): review bab Seif (R01 + A06) di R05 §F, angka cocok semua, 1 P1 (nada klaim Grad-CAM di Abstrak/§1.4) + P2/P3 untuk Seif; F1–F7 sudah ditindaklanjuti Seif 9 Des; 9 Des (dicentang Seif): semua temuan P1 sudah ditindaklanjuti; sisa P3 typo "Ko-occurence" R04 baris 23 | §14 |
 | R06 | Slide + demo | Semua | F3 · 11 Des | todo | 9 Des | §14 |
-| R07 | README repo final | Ferri | F3 · 11 Des | todo | 8–9 Des | §14 |
+| R07 | README repo final | Ferri | F3 · 11 Des | done | 9 Des: `README.md` final disusun selaras dengan `final_report.pdf` (ringkasan, temuan RQ1–RQ5, tabel E01–E09/B1–B2/N01, reproduksibilitas, daftar 6 penulis) | §14 |
 
 ## Milestone
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
@@ -91,4 +91,4 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | M03 | Baseline pipeline lengkap + rencana metode selain ZSL | Semua | 6 Des | done | selesai jika X02, X06, X14, X15 selesai (atau dicatat gagal), config terpilih dikunci, metode N01 ditetapkan (X16) (terpenuhi: X02, X06, X14, X15, X16 done; config terpilih E02 dikunci v1.8; dicentang Seif 9 Des) | §14 revisi |
 | M04 | Eksperimen selain ZSL selesai | Semua | 7 Des | done | selesai jika X17 (N01) selesai dan tercatat via `analyze-result` (terpenuhi 7 Des: 3 result.md + 3 baris summary.md) | §14 revisi |
 | M05 | Feature freeze + analisis akhir | Semua | akhir 7 Des | done | tidak ada eksperimen baru setelahnya; A04, A06, A08 selesai; `results/summary.csv` final (terpenuhi: A04, A06, A08 done; `results/summary.csv` ada; dicentang Seif 9 Des) | §14 revisi |
-| M06 | Pengumpulan paper + PPT | Semua | 9 Des 23:59 WIB | todo | target ±20.00; paper 8–9 Des, PPT + demo 9 Des | §14 revisi |
+| M06 | Pengumpulan paper + PPT | Semua | 9 Des 23:59 WIB | doing | 9 Des: paper IEEE final selesai (`final_report.pdf` / `final_report.tex`, 9 hlm, review Round 1 + `R06_method_comparison.md`); sisa PPT final + pengumpulan | §14 revisi |
