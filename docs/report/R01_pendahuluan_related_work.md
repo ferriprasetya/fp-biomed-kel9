@@ -1,10 +1,30 @@
 # R01 — Kerangka laporan, Pendahuluan, Related Work (draft)
 
-Penulis: Seifeldein Akbar · draft 7 Des 2026, diperbarui 8 Des (ringkasan temuan §1.4 dengan B1 + A06) · status: **draft, belum direview (R05)**
+Penulis: Seifeldein Akbar · draft 7 Des 2026, diperbarui 8 Des (ringkasan temuan §1.4 dengan B1 + A06), 9 Des
+(config terpilih E02, B2, CI/paired bootstrap A04, Abstrak, Bab 7) · status: **draft lengkap, belum direview (R05)**
 
 Sumber: `docs/plan/00_overview.md`, `08_decisions_refs.md` §16–§17, `09_n01_metode_selain_zsl.md` §7, review di
-`docs/papers/`. Nomor sitasi `[n]` = nomor di `08_decisions_refs.md` §17. Bagian bertanda `[TBD …]` menunggu hasil
-B2/A04 dan diisi 8–9 Des; selain itu draft tidak bergantung pada run yang belum selesai.
+`docs/papers/`, angka dari `results/A04_bootstrap/`, `docs/report/R03_data_protokol_hasil.md`, dan
+`docs/experiments/B2_hayat_s42/result.md`. Nomor sitasi `[n]` = nomor di `08_decisions_refs.md` §17.
+
+---
+
+## Abstrak
+
+Klasifikasi penyakit toraks dari rontgen dada umumnya supervised, sehingga penyakit baru membutuhkan banyak citra
+berlabel. Kami mempelajari multi-label generalized zero-shot learning (GZSL) pada ChestX-ray14 dengan 10 penyakit seen
+dan 4 penyakit unseen (Pneumonia, Edema, Emphysema, Fibrosis), dengan fokus pada sumber teks kelas: nama label (T1),
+definisi ontologi (T2), dan deskripsi temuan radiologis dari LLM yang divalidasi (T3). Fitur citra DenseNet-121
+diproyeksikan dan dicocokkan dengan embedding teks PubMedBERT melalui cosine similarity, dilatih dengan BCE atau
+Asymmetric Loss (ASL). Protokolnya lebih ketat dari literatur pembanding: split resmi NIH per pasien, pemilihan model
+hanya dari mAUROC seen di validation, baseline acak, upper bound supervised, dan bootstrap CI. Config terpilih (T1 +
+ASL) mencapai mAUROC seen 0,787, unseen 0,621 [0,612–0,632], dan harmonic mean 0,694 pada test resmi, di atas acak
+(unseen 0,487) tetapi jauh di bawah supervised (0,814). Teks klinis yang lebih kaya tidak meningkatkan kinerja unseen
+secara konsisten, sedangkan ASL lebih baik dari BCE untuk ketiga sumber teks. Embedding teks antarkelas yang sangat
+mirip dan peta Grad-CAM yang hampir identik antarpenyakit unseen menunjukkan bahwa model menangkap sinyal kelainan
+umum, bukan identitas penyakit. Reproduksi kode Hayat dkk. pada protokol kami memberi unseen yang setara (0,621).
+Dengan 10 citra berlabel per penyakit unseen, head linear few-shot di atas backbone beku menaikkan mAUROC unseen
+menjadi 0,720.
 
 ---
 
@@ -93,17 +113,21 @@ format akhir).
 
 Kami tidak mengklaim model baru atau state-of-the-art.
 
-Secara ringkas, config terpilih (T2 definisi ontologi + ASL, dipilih dari mAUROC seen validation) mencapai mAUROC
-seen 0,780, unseen 0,562, dan harmonic mean 0,653 pada test resmi per pasien. Angka unseen ini di atas baseline acak
-(0,487) tetapi jauh di bawah upper bound supervised (0,814), dan sumber teks yang lebih kaya tidak memberi keunggulan
-unseen yang jelas: nama label saja (T1) memberi 0,563 dan deskripsi LLM (T3) 0,572–0,580. Grad-CAM menunjukkan
-penyebabnya: peta aktivasi keempat penyakit unseen pada citra yang sama hampir identik (korelasi 0,76–0,85), sejalan
-dengan embedding teks antarkelas yang sangat mirip (cosine 0,95–0,99). Reproduksi Hayat dkk. [2] pada split acak
-mereka memberi S 0,783 / U 0,643 / H 0,706 dengan bobot rilis penulis dan S 0,789 / U 0,619 / H 0,694 bila dilatih
-ulang, sehingga performa seen paper (0,79) tereproduksi tetapi unseen (0,66) tidak sepenuhnya.
-`[TBD: hasil B2 (kode Hayat dengan split per pasien dan pemilihan model kami) sebagai pembanding adil config terpilih,
-serta CI/paired bootstrap dari A04.]` Dengan hanya 10 citra berlabel per penyakit unseen, generalized few-shot (head
-linear di atas backbone yang sama) menaikkan mAUROC unseen menjadi 0,720, menutup sebagian besar celah ke upper bound.
+Secara ringkas, config terpilih (T1 nama label + ASL, E02, dipilih dari mAUROC seen validation 0,833) mencapai
+mAUROC seen 0,787 [0,782–0,792], unseen 0,621 [0,612–0,632], dan harmonic mean 0,694 [0,688–0,701] pada test resmi
+per pasien (CI 95% bootstrap). Angka unseen ini jelas di atas baseline acak (ΔU +0,135 [0,120, 0,149]) tetapi jauh di
+bawah upper bound supervised (0,814; ΔU −0,193 [−0,204, −0,181]). Sumber teks yang lebih kaya tidak memberi
+keunggulan unseen yang konsisten: dengan ASL, definisi ontologi (T2) dan deskripsi LLM (T3) justru lebih rendah dari
+T1 (ΔU −0,059 dan −0,041, paired bootstrap signifikan); dengan BCE, T3 hanya unggul tipis atas T1 (ΔU +0,009
+[0,000, 0,016]) sambil menurunkan seen dan H. Sebaliknya, ASL lebih baik dari BCE untuk ketiga sumber teks. Grad-CAM
+memberi petunjuk penyebabnya: peta aktivasi keempat penyakit unseen pada citra yang sama hampir identik (korelasi
+0,76–0,85 pada E01 dan E04), sejalan dengan embedding teks antarkelas yang sangat mirip (cosine 0,95–0,99).
+Reproduksi Hayat dkk. [2] pada split acak mereka memberi S 0,783 / U 0,643 / H 0,706 dengan bobot rilis penulis dan
+S 0,789 / U 0,619 / H 0,694 bila dilatih ulang, sehingga performa seen paper (0,79) tereproduksi tetapi unseen (0,66)
+tidak sepenuhnya. Pada split per pasien dan aturan pemilihan model kami (B2), kode Hayat memberi S 0,760 / U 0,621 /
+H 0,683: unseen setara config terpilih, sedangkan seen dan H sedikit lebih rendah (perbandingan deskriptif; B2 dilatih
+tanpa citra No Finding). Dengan hanya 10 citra berlabel per penyakit unseen, generalized few-shot (head linear di atas
+backbone E04 yang dibekukan) menaikkan mAUROC unseen menjadi 0,720, menutup sebagian besar celah ke upper bound.
 
 ### 1.5 Struktur laporan
 
@@ -188,3 +212,19 @@ dan Asymmetric Loss [7] untuk mengatasi ketimpangan positif–negatif pada multi
 | Split per pasien | Tidak | Tidak disebut | — | Tidak dilaporkan | Ya |
 | Pemilihan model tanpa unseen | Tidak (test) | Tidak (val H) | — | Tidak | Ya (val mAUROC seen) |
 | Contoh citra unseen | — | — | — | k ≥ 1 | k = 0 (ZSL) dan k ≥ 1 (N01) |
+
+---
+
+## 7. Kesimpulan (draft, untuk disepakati dengan Fayyazi)
+
+Pada multi-label GZSL ChestX-ray14 dengan protokol per pasien dan pemilihan model tanpa label unseen, model yang
+mencocokkan fitur citra DenseNet-121 dengan embedding teks PubMedBERT mampu mengenali empat penyakit unseen di atas
+acak (config terpilih T1 + ASL: mAUROC unseen 0,621 [0,612–0,632], H 0,694), setara dengan kode Hayat dkk. yang
+dijalankan pada protokol yang sama (unseen 0,621), tetapi masih tertinggal sekitar 0,19 dari upper bound supervised.
+Teks klinis yang lebih kaya, baik definisi ontologi maupun deskripsi LLM, tidak memberi keunggulan unseen yang
+konsisten atas nama label; faktor yang lebih menentukan adalah fungsi loss (ASL lebih baik dari BCE untuk semua
+sumber teks). Kemiripan embedding antarkelas yang tinggi dan peta Grad-CAM yang hampir identik menunjukkan bahwa
+hambatan utamanya adalah daya beda representasi teks, bukan panjang atau kekayaan deskripsinya. Sebaliknya, sedikit
+citra berlabel (k = 10) dengan head linear sudah menaikkan unseen menjadi 0,720, sehingga pada praktiknya beberapa
+contoh citra lebih bernilai daripada deskripsi teks. Arah selanjutnya adalah representasi teks yang lebih
+diskriminatif antarkelas, variasi seed, dan validasi lokasi oleh radiolog.

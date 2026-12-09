@@ -75,7 +75,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 ## Laporan dan presentasi
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | doing | 8–9 Des; draft 7 Des: [R01_pendahuluan_related_work.md](report/R01_pendahuluan_related_work.md) (kerangka bab + Bab 1–2); 8 Des: paragraf ringkasan temuan §1.4 diisi (E04, T1/T3, A06, B1a/B1b, N01b); sisa: kalimat B2 + CI A04 (`[TBD]`), lalu Abstrak setelah bab lain selesai | §13.5 |
+| R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | done | [R01_pendahuluan_related_work.md](report/R01_pendahuluan_related_work.md): kerangka bab, Bab 1–2; 9 Des: §1.4 diperbarui ke config terpilih E02 + B2 + CI/paired bootstrap A04, Abstrak dan draft Bab 7 Kesimpulan ditulis (Bab 7 untuk disepakati dengan Fayyazi); menunggu review silang R05 | §13.5 |
 | R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | 8–9 Des | §13.5 |
 | R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | doing | 9 Des: [R03_data_protokol_hasil.md](report/R03_data_protokol_hasil.md) Bab 4 + Bab 5 lengkap termasuk E02; sisa `[TBD]` B2 (Fayyazi), tempel Grad-CAM A06, keputusan tim config terpilih E02 vs basis N01/A06 E04 | §13.5 |
 | R04 | Diskusi | Fayyazi | F3 · 11 Des | done | [Bab 6 Diskusi](report/R04_diskusi.md); mencakup A05/A07, hasil inti, B1/B2, N01, Grad-CAM, dan keterbatasan; menunggu review silang R05 | §13.5 |
