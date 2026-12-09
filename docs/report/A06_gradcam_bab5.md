@@ -10,7 +10,8 @@ Nomor gambar/tabel menyesuaikan bab. Sitasi `[n]` = nomor di `08_decisions_refs.
 
 Untuk melihat bagian citra yang mendasari skor penyakit unseen, kami menghitung Grad-CAM [17] pada blok
 fitur terakhir DenseNet-121 dengan target logit ZSL kelas unseen (cos(v, T_c)/τ + b). Dua model dibandingkan: E01
-(T1, BCE) dan config terpilih E04 (T2, ASL). Dari split test diambil 25 citra positif per penyakit unseen (acak,
+(T1, BCE) dan E04 (T2, ASL), config terpilih sementara saat A06 dijalankan; config terpilih akhir E02 (T1, ASL)
+belum dianalisis dengan Grad-CAM. Dari split test diambil 25 citra positif per penyakit unseen (acak,
 seed 42, citra sama untuk kedua model). Untuk setiap citra kami menghitung peta keempat kelas unseen, lalu mencatat
 (i) kelas unseen dengan softmax tertinggi dan (ii) rata-rata korelasi Pearson antar-pasangan keempat peta, yang
 mengukur apakah model melihat area berbeda untuk penyakit berbeda (nilai 1 = peta identik).

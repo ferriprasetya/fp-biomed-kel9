@@ -24,7 +24,7 @@ secara konsisten, sedangkan ASL lebih baik dari BCE untuk ketiga sumber teks. Em
 mirip dan peta Grad-CAM yang hampir identik antarpenyakit unseen menunjukkan bahwa model menangkap sinyal kelainan
 umum, bukan identitas penyakit. Reproduksi kode Hayat dkk. pada protokol kami memberi unseen yang setara (0,621).
 Dengan 10 citra berlabel per penyakit unseen, head linear few-shot di atas backbone beku menaikkan mAUROC unseen
-menjadi 0,720.
+menjadi sekitar 0,72.
 
 ---
 
@@ -42,7 +42,7 @@ Pembagian penulis mengikuti `07_team_schedule.md` §13.5.
 | 5. Hasil | Tabel E01–E09, B1/B2, kurva E09 → ZSL → N01 (k = 1…50) → E08, kinerja per penyakit (A08), bootstrap & paired bootstrap (A04), Grad-CAM (A06) | Fathur (+ Seif untuk Grad-CAM) | `results/`, `docs/experiments/summary.md` |
 | 6. Diskusi | Jawaban RQ1–RQ5, kemiripan teks (eks-A07), analisis kesalahan (eks-A05), beda protokol vs literatur, keterbatasan (satu seed, tanpa validasi radiolog untuk T3), future work | Fayyazi | `09_n01` §7, `results/text_similarity/` |
 | 7. Kesimpulan | 1 paragraf | Fayyazi / Seif | — |
-| Referensi | §17 (16 entri) | semua | `08_decisions_refs.md` §17 |
+| Referensi | §17 (17 entri) | semua | `08_decisions_refs.md` §17 |
 | Lampiran | Teks T1/T2/T3 + prompt LLM, config per run, link repo | Ferri | `texts/`, `configs/` |
 
 Catatan kerangka:
@@ -75,8 +75,9 @@ Pendekatan ZSL pada ChestX-ray14 sebelumnya memiliki dua kelompok kelemahan.
 1. **Protokol.** Soysal dkk. [1] mendefinisikan kelas unseen sebagai kombinasi label (836 kombinasi), sehingga
    setiap penyakit individual tetap muncul di training; split dilakukan acak per citra tanpa pemisahan pasien,
    pemilihan skenario dilakukan pada test set, tidak ada baseline, dan metriknya hanya precision. Hayat dkk. [2]
-   sudah memakai unseen di level penyakit (10 seen / 4 unseen), tetapi split-nya acak 70/10/20 tanpa pemisahan
-   pasien dan model dipilih berdasarkan harmonic mean di validation set, yang ikut memakai label unseen.
+   sudah memakai unseen di level penyakit (10 seen / 4 unseen), tetapi split-nya acak 70/10/20 tanpa menyebut
+   pemisahan pasien, dan menurut paper model dipilih berdasarkan harmonic mean di validation set, yang ikut memakai
+   label unseen (kode resminya memilih checkpoint dari AUROC seen; temuan reproduksi B1).
 2. **Sumber semantik kelas.** Representasi kelas umumnya hanya nama label (embedding BioBERT dari nama kelas [2,
    12]) atau atribut biner ontologi yang banyak tidak visual [1]. Model vision-language seperti CheXzero [4], KAD [5],
    dan Xplainer [6] memakai teks yang lebih kaya, tetapi dilatih dengan pasangan citra–laporan radiologi
@@ -127,7 +128,7 @@ S 0,789 / U 0,619 / H 0,694 bila dilatih ulang, sehingga performa seen paper (0,
 tidak sepenuhnya. Pada split per pasien dan aturan pemilihan model kami (B2), kode Hayat memberi S 0,760 / U 0,621 /
 H 0,683: unseen setara config terpilih, sedangkan seen dan H sedikit lebih rendah (perbandingan deskriptif; B2 dilatih
 tanpa citra No Finding). Dengan hanya 10 citra berlabel per penyakit unseen, generalized few-shot (head linear di atas
-backbone E04 yang dibekukan) menaikkan mAUROC unseen menjadi 0,720, menutup sebagian besar celah ke upper bound.
+backbone E04 yang dibekukan) menaikkan mAUROC unseen menjadi 0,720 (episode median; rata-rata 20 episode 0,718), menutup sebagian besar celah ke upper bound.
 
 ### 1.5 Struktur laporan
 
@@ -157,8 +158,10 @@ dipakai saat training maupun pemilihan model (inductive ZSL).
   0,79, unseen 0,66, harmonic mean 0,72. Pembagian seen/unseen kami mengikuti paper ini, tetapi split dan aturan
   pemilihan model kami berbeda, sehingga angkanya tidak sebanding langsung; karena itu kami mereproduksinya (B1/B2).
 - **Mahapatra dkk. [12]** mengusulkan GZSL generatif berbasis feature disentanglement dan sintesis fitur WGAN-GP
-  dengan kamus kemiripan citra–teks, melaporkan akurasi S/U/H sekitar 86–88% pada ChestX-ray14 dengan 7 seen /
-  7 unseen. Metrik (akurasi) dan pembagian kelasnya berbeda dari kami, dan pendekatannya jauh lebih kompleks.
+  dengan kamus kemiripan citra–teks, melaporkan average per-class accuracy S/U/H sekitar 85–88% pada ChestX-ray14 dengan 7 seen /
+  7 unseen. Metrik (akurasi) dan pembagian kelasnya berbeda dari kami, pendekatannya jauh lebih kompleks, dan
+  setting-nya transductive (memakai citra unseen tanpa label saat training) dengan backbone yang lebih dulu
+  di-fine-tune pada CheXpert, sehingga tidak memenuhi batasan inductive ZSL kami.
 
 Ketiga paper memakai nama label atau atribut sebagai sumber semantik; tidak ada yang membandingkan sumber teks
 klinis secara terkontrol.
@@ -182,7 +185,7 @@ Model-model ini kuat, tetapi membutuhkan pretraining pada laporan radiologi. Pro
 **MetaChest [13]** mendefinisikan generalized few-shot learning (GFSL) multi-label pada 479 ribu CXR dari empat
 dataset (termasuk ChestX-ray14): model harus mengenali patologi baru dari k contoh (k ∈ {1, 5, 15, 30}) sambil
 mempertahankan kinerja seen. Dua pendekatan dibandingkan: BatchBased (backbone dibekukan, head linear dilatih ulang
-per episode) dan ProtoNet-ML (prototipe embedding); BatchBased hampir selalu lebih baik. GFSL (k ≥ 1, contoh citra)
+per episode) dan ProtoNet-ML (prototipe embedding); BatchBased lebih baik pada hampir semua setting, kecuali 1-shot. GFSL (k ≥ 1, contoh citra)
 dan GZSL (k = 0, teks) adalah dua ujung dari masalah yang sama; MetaChest menyebut input multimodal sebagai future
 work, yang kami uji lewat fusi prototipe teks + citra (N01c). Perbedaan protokol (pemilihan model MetaChest memakai
 kelas unseen meta-validation, AUROC digabung per episode) dibahas di Bab 6.
@@ -210,7 +213,7 @@ dan Asymmetric Loss [7] untuk mengatasi ketimpangan positif–negatif pada multi
 | Butuh laporan radiologi | Tidak | Tidak | Ya | Tidak | Tidak |
 | Sumber semantik kelas | Atribut DBpedia | Nama label | Laporan + prompt | — (citra) | Nama / ontologi / LLM, dibandingkan |
 | Split per pasien | Tidak | Tidak disebut | — | Tidak dilaporkan | Ya |
-| Pemilihan model tanpa unseen | Tidak (test) | Tidak (val H) | — | Tidak | Ya (val mAUROC seen) |
+| Pemilihan model tanpa unseen | Tidak (test) | Tidak (paper: val H; kode: val AUROC seen) | — | Tidak | Ya (val mAUROC seen) |
 | Contoh citra unseen | — | — | — | k ≥ 1 | k = 0 (ZSL) dan k ≥ 1 (N01) |
 
 ---
@@ -225,6 +228,6 @@ Teks klinis yang lebih kaya, baik definisi ontologi maupun deskripsi LLM, tidak 
 konsisten atas nama label; faktor yang lebih menentukan adalah fungsi loss (ASL lebih baik dari BCE untuk semua
 sumber teks). Kemiripan embedding antarkelas yang tinggi dan peta Grad-CAM yang hampir identik menunjukkan bahwa
 hambatan utamanya adalah daya beda representasi teks, bukan panjang atau kekayaan deskripsinya. Sebaliknya, sedikit
-citra berlabel (k = 10) dengan head linear sudah menaikkan unseen menjadi 0,720, sehingga pada praktiknya beberapa
+citra berlabel (k = 10) dengan head linear sudah menaikkan unseen menjadi sekitar 0,72, sehingga pada praktiknya beberapa
 contoh citra lebih bernilai daripada deskripsi teks. Arah selanjutnya adalah representasi teks yang lebih
 diskriminatif antarkelas, variasi seed, dan validasi lokasi oleh radiolog.
