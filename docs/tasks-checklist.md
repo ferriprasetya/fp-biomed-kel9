@@ -43,7 +43,7 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
 | X01 | E01 DenseNet-121 · T1 · BCE | Fathur | F1 · 23–24 Nov | done | `E01_T1_bce_densenet121_s42` → [result.md](experiments/E01_T1_bce_densenet121_s42/result.md); S 0,726 / U 0,563 / H 0,635; checkpoint: Kaggle Dataset `mfathuraziz/e01-t1-bce-densenet121-s42-ckpt` | §13.3 |
-| X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | todo | dijadwalkan 6 Des; run_id: `E02_T1_asl_densenet121_s42`; kerangka [result.md](experiments/E02_T1_asl_densenet121_s42/result.md) siap; run setelah E01 | §13.3 |
+| X02 | E02 DenseNet-121 · T1 · ASL | Fathur | F1 · 24–25 Nov | done | `E02_T1_asl_densenet121_s42` → [result.md](experiments/E02_T1_asl_densenet121_s42/result.md); 9 Des: S 0,787 / U 0,621 / H 0,694, val S 0,833 > E04 sehingga config terpilih §10.4 = E02 (N01/A06 di E04, keputusan tim); checkpoint: Kaggle Dataset `mfathuraziz/e02-t1-asl-densenet121-s42-ckpt` | §13.3 |
 | X03 | E03 DenseNet-121 · T2 · BCE | Fayyazi | F1 · 23–24 Nov | done | `E03_T2_bce_densenet121_s42`; [result.md](experiments/E03_T2_bce_densenet121_s42/result.md) | §13.3 |
 | X04 | E04 DenseNet-121 · T2 · ASL | Fayyazi | F1 · 24–25 Nov | done | `E04_T2_asl_densenet121_s42`; [result.md](experiments/E04_T2_asl_densenet121_s42/result.md) | §13.3 |
 | X05 | E05 DenseNet-121 · T3 · BCE | Ferri | F1 · 23–24 Nov | done | `E05_T3_bce_densenet121_s42` → [result.md](experiments/E05_T3_bce_densenet121_s42/result.md); S 0,670 / U 0,572 / H 0,617; checkpoint: Kaggle Dataset `prasetyaferri/e05-t3-bce-densenet121-s42` | §13.3 |
@@ -63,21 +63,21 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
-| A01 | `merge_results.py` → tabel gabungan E01–E09 (lalu tiap malam) | Fathur | F1 · 25 Nov | done | `results/summary.csv` 7 run (E01, E03, E04, E05, E07, E08, E09) per 25 Nov; E02/E06/E01c belum ada, jalankan ulang setelah selesai | §13.3 |
+| A01 | `merge_results.py` → tabel gabungan E01–E09 (lalu tiap malam) | Fathur | F1 · 25 Nov | done | 9 Des: `results/summary.csv` 12 run (E01–E09, N01a/b/c); B1a/B1b ditolak by design (split Hayat, val 4.477); E01c dibatalkan | §13.3 |
 | A02 | Grad-CAM checkpoint E01 | Seif | F1 · 25 Nov | done | dipenuhi lewat F17: `results/E01_T1_bce_densenet121_s42/gradcam/` (20 citra test) + `NOTES.md` (bias ke Edema); interpretasi final = A06 | §13.3 |
 | A03 | Matriks kemiripan teks T1/T2/T3 | Fayyazi | F1 · 25 Nov | done | dipenuhi lewat F18: `notebooks/ferri/F18_text_similarity.ipynb` → `results/text_similarity/`; interpretasi = A07 | §13.3 |
-| A04 | Bootstrap CI + paired bootstrap perbandingan utama | Fathur | F2 · 4 Des | todo | digeser ke 7 Des | §13.5, §14 |
+| A04 | Bootstrap CI + paired bootstrap perbandingan utama | Fathur | F2 · 4 Des | done | 9 Des: `scripts/bootstrap_analysis.py` → `results/A04_bootstrap/` (CI per run identik dengan `metrics.json`; 15 pasangan × S/U/H + per label unseen, termasuk E02; `paired_forest.png`) | §13.5, §14 |
 | A05 | Analisis kesalahan | Ferri | F2 · 4 Des | dropped | dilebur ke R04 Diskusi (§16 v1.6) | §13.5 |
 | A06 | Grad-CAM final (model terbaik) + interpretasi | Seif | F2 · 4 Des | done | 8 Des: E04 (config terpilih) `results/E04_T2_asl_densenet121_s42/gradcam/` + pembanding E01 vs E04 (25 citra/label, CAM 4 kelas unseen per citra) `scripts/gradcam_a06.py` → `results/A06_gradcam/` + [NOTES.md](../results/A06_gradcam/NOTES.md); top-1 unseen 0,27 (E01, runtuh ke Edema) / 0,35 (E04, Pneumonia/Fibrosis), korelasi antar-CAM 0,76 / 0,85 → heatmap tidak spesifik kelas | §13.5 |
 | A07 | Interpretasi kemiripan teks | Fayyazi | F2 · 4 Des | dropped | dilebur ke R04 Diskusi (§16 v1.6) | §13.5 |
-| A08 | Kinerja per penyakit | Fathur | F2 · 4 Des | todo | digeser ke 7 Des | §13.5 |
+| A08 | Kinerja per penyakit | Fathur | F2 · 4 Des | done | 9 Des: `results/A08_per_disease/` (AUROC 14 label × 12 run + CI, `unseen_auroc_ci.png`, `auroc_heatmap.png`); dibahas di R03 §5.3 | §13.5 |
 
 ## Laporan dan presentasi
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
 |---|---|---|---|---|---|---|
 | R01 | Pendahuluan, related work, kerangka laporan | Seif | F3 · 11 Des | doing | 8–9 Des; draft 7 Des: [R01_pendahuluan_related_work.md](report/R01_pendahuluan_related_work.md) (kerangka bab + Bab 1–2); 8 Des: paragraf ringkasan temuan §1.4 diisi (E04, T1/T3, A06, B1a/B1b, N01b); sisa: kalimat B2 + CI A04 (`[TBD]`), lalu Abstrak setelah bab lain selesai | §13.5 |
 | R02 | Metode (arsitektur, training, sisi teks) | Ferri | F3 · 11 Des | todo | 8–9 Des | §13.5 |
-| R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | todo | 8–9 Des | §13.5 |
+| R03 | Data, protokol evaluasi, hasil | Fathur | F3 · 11 Des | doing | 9 Des: [R03_data_protokol_hasil.md](report/R03_data_protokol_hasil.md) Bab 4 + Bab 5 lengkap termasuk E02; sisa `[TBD]` B2 (Fayyazi), tempel Grad-CAM A06, keputusan tim config terpilih E02 vs basis N01/A06 E04 | §13.5 |
 | R04 | Diskusi | Fayyazi | F3 · 11 Des | todo | 8–9 Des | §13.5 |
 | R05 | Review silang tiap bab | Semua | F3 · 11 Des | todo | 8–9 Des | §14 |
 | R06 | Slide + demo | Semua | F3 · 11 Des | todo | 9 Des | §14 |

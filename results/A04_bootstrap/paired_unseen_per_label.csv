@@ -1,0 +1,61 @@
+a,b,variabel,label,a_auroc,b_auroc,delta,ci_lo,ci_hi,signifikan
+E03_T2_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T2 vs T1 (BCE),Pneumonia,0.5399,0.5164,0.0235,0.0043,0.0449,True
+E03_T2_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T2 vs T1 (BCE),Edema,0.5412,0.6705,-0.1293,-0.1414,-0.1182,True
+E03_T2_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T2 vs T1 (BCE),Emphysema,0.5680,0.5562,0.0118,-0.0032,0.0276,False
+E03_T2_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T2 vs T1 (BCE),Fibrosis,0.4964,0.5102,-0.0138,-0.0374,0.0099,False
+E05_T3_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T3 vs T1 (BCE),Pneumonia,0.6590,0.5164,0.1426,0.1213,0.1642,True
+E05_T3_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T3 vs T1 (BCE),Edema,0.6440,0.6705,-0.0265,-0.0346,-0.0185,True
+E05_T3_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T3 vs T1 (BCE),Emphysema,0.5160,0.5562,-0.0402,-0.0527,-0.0277,True
+E05_T3_bce_densenet121_s42,E01_T1_bce_densenet121_s42,teks T3 vs T1 (BCE),Fibrosis,0.4685,0.5102,-0.0417,-0.0608,-0.0221,True
+E05_T3_bce_densenet121_s42,E03_T2_bce_densenet121_s42,teks T3 vs T2 (BCE),Pneumonia,0.6590,0.5399,0.1191,0.0955,0.1387,True
+E05_T3_bce_densenet121_s42,E03_T2_bce_densenet121_s42,teks T3 vs T2 (BCE),Edema,0.6440,0.5412,0.1028,0.0918,0.1140,True
+E05_T3_bce_densenet121_s42,E03_T2_bce_densenet121_s42,teks T3 vs T2 (BCE),Emphysema,0.5160,0.5680,-0.0519,-0.0630,-0.0401,True
+E05_T3_bce_densenet121_s42,E03_T2_bce_densenet121_s42,teks T3 vs T2 (BCE),Fibrosis,0.4685,0.4964,-0.0279,-0.0480,-0.0081,True
+E04_T2_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T2 vs T1 (ASL),Pneumonia,0.5248,0.5433,-0.0185,-0.0448,0.0109,False
+E04_T2_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T2 vs T1 (ASL),Edema,0.4845,0.6357,-0.1512,-0.1653,-0.1376,True
+E04_T2_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T2 vs T1 (ASL),Emphysema,0.6886,0.6668,0.0218,0.0055,0.0374,True
+E04_T2_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T2 vs T1 (ASL),Fibrosis,0.5493,0.6390,-0.0897,-0.1118,-0.0662,True
+E06_T3_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T3 vs T1 (ASL),Pneumonia,0.6567,0.5433,0.1135,0.0895,0.1378,True
+E06_T3_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T3 vs T1 (ASL),Edema,0.6640,0.6357,0.0283,0.0176,0.0397,True
+E06_T3_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T3 vs T1 (ASL),Emphysema,0.6212,0.6668,-0.0456,-0.0624,-0.0281,True
+E06_T3_asl_densenet121_s42,E02_T1_asl_densenet121_s42,teks T3 vs T1 (ASL),Fibrosis,0.3799,0.6390,-0.2591,-0.2936,-0.2265,True
+E06_T3_asl_densenet121_s42,E04_T2_asl_densenet121_s42,teks T3 vs T2 (ASL),Pneumonia,0.6567,0.5248,0.1320,0.0998,0.1630,True
+E06_T3_asl_densenet121_s42,E04_T2_asl_densenet121_s42,teks T3 vs T2 (ASL),Edema,0.6640,0.4845,0.1795,0.1637,0.1954,True
+E06_T3_asl_densenet121_s42,E04_T2_asl_densenet121_s42,teks T3 vs T2 (ASL),Emphysema,0.6212,0.6886,-0.0673,-0.0784,-0.0553,True
+E06_T3_asl_densenet121_s42,E04_T2_asl_densenet121_s42,teks T3 vs T2 (ASL),Fibrosis,0.3799,0.5493,-0.1694,-0.1937,-0.1447,True
+E02_T1_asl_densenet121_s42,E01_T1_bce_densenet121_s42,loss ASL vs BCE (T1),Pneumonia,0.5433,0.5164,0.0269,0.0087,0.0443,True
+E02_T1_asl_densenet121_s42,E01_T1_bce_densenet121_s42,loss ASL vs BCE (T1),Edema,0.6357,0.6705,-0.0348,-0.0443,-0.0249,True
+E02_T1_asl_densenet121_s42,E01_T1_bce_densenet121_s42,loss ASL vs BCE (T1),Emphysema,0.6668,0.5562,0.1106,0.0952,0.1257,True
+E02_T1_asl_densenet121_s42,E01_T1_bce_densenet121_s42,loss ASL vs BCE (T1),Fibrosis,0.6390,0.5102,0.1289,0.1032,0.1527,True
+E04_T2_asl_densenet121_s42,E03_T2_bce_densenet121_s42,loss ASL vs BCE (T2),Pneumonia,0.5248,0.5399,-0.0151,-0.0299,0.0010,False
+E04_T2_asl_densenet121_s42,E03_T2_bce_densenet121_s42,loss ASL vs BCE (T2),Edema,0.4845,0.5412,-0.0567,-0.0667,-0.0461,True
+E04_T2_asl_densenet121_s42,E03_T2_bce_densenet121_s42,loss ASL vs BCE (T2),Emphysema,0.6886,0.5680,0.1206,0.1084,0.1329,True
+E04_T2_asl_densenet121_s42,E03_T2_bce_densenet121_s42,loss ASL vs BCE (T2),Fibrosis,0.5493,0.4964,0.0529,0.0360,0.0693,True
+E06_T3_asl_densenet121_s42,E05_T3_bce_densenet121_s42,loss ASL vs BCE (T3),Pneumonia,0.6567,0.6590,-0.0023,-0.0232,0.0171,False
+E06_T3_asl_densenet121_s42,E05_T3_bce_densenet121_s42,loss ASL vs BCE (T3),Edema,0.6640,0.6440,0.0200,0.0102,0.0290,True
+E06_T3_asl_densenet121_s42,E05_T3_bce_densenet121_s42,loss ASL vs BCE (T3),Emphysema,0.6212,0.5160,0.1052,0.0935,0.1169,True
+E06_T3_asl_densenet121_s42,E05_T3_bce_densenet121_s42,loss ASL vs BCE (T3),Fibrosis,0.3799,0.4685,-0.0886,-0.1054,-0.0723,True
+E01_T1_bce_densenet121_s42,E07_T1_bce_resnet50_s42,backbone DenseNet-121 vs ResNet50 (T1·BCE),Pneumonia,0.5164,0.5146,0.0019,-0.0123,0.0157,False
+E01_T1_bce_densenet121_s42,E07_T1_bce_resnet50_s42,backbone DenseNet-121 vs ResNet50 (T1·BCE),Edema,0.6705,0.6939,-0.0234,-0.0316,-0.0143,True
+E01_T1_bce_densenet121_s42,E07_T1_bce_resnet50_s42,backbone DenseNet-121 vs ResNet50 (T1·BCE),Emphysema,0.5562,0.4865,0.0697,0.0569,0.0817,True
+E01_T1_bce_densenet121_s42,E07_T1_bce_resnet50_s42,backbone DenseNet-121 vs ResNet50 (T1·BCE),Fibrosis,0.5102,0.4645,0.0456,0.0294,0.0611,True
+E02_T1_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,config terpilih (E02) vs supervised,Pneumonia,0.5433,0.7094,-0.1661,-0.1968,-0.1372,True
+E02_T1_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,config terpilih (E02) vs supervised,Edema,0.6357,0.8406,-0.2049,-0.2217,-0.1878,True
+E02_T1_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,config terpilih (E02) vs supervised,Emphysema,0.6668,0.8915,-0.2247,-0.2412,-0.2092,True
+E02_T1_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,config terpilih (E02) vs supervised,Fibrosis,0.6390,0.8134,-0.1744,-0.1996,-0.1492,True
+E02_T1_asl_densenet121_s42,E09_random_s42,config terpilih (E02) vs acak,Pneumonia,0.5433,0.4661,0.0771,0.0420,0.1093,True
+E02_T1_asl_densenet121_s42,E09_random_s42,config terpilih (E02) vs acak,Edema,0.6357,0.4969,0.1388,0.1151,0.1633,True
+E02_T1_asl_densenet121_s42,E09_random_s42,config terpilih (E02) vs acak,Emphysema,0.6668,0.4959,0.1709,0.1495,0.1946,True
+E02_T1_asl_densenet121_s42,E09_random_s42,config terpilih (E02) vs acak,Fibrosis,0.6390,0.4878,0.1512,0.1159,0.1886,True
+E04_T2_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,E04 (basis N01) vs supervised,Pneumonia,0.5248,0.7094,-0.1846,-0.2130,-0.1551,True
+E04_T2_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,E04 (basis N01) vs supervised,Edema,0.4845,0.8406,-0.3561,-0.3754,-0.3366,True
+E04_T2_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,E04 (basis N01) vs supervised,Emphysema,0.6886,0.8915,-0.2030,-0.2176,-0.1878,True
+E04_T2_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,E04 (basis N01) vs supervised,Fibrosis,0.5493,0.8134,-0.2642,-0.2910,-0.2366,True
+N01b_T2_linear_densenet121_s42,E04_T2_asl_densenet121_s42,few-shot N01b (k=10) vs ZSL E04,Pneumonia,0.6793,0.5248,0.1545,0.1263,0.1828,True
+N01b_T2_linear_densenet121_s42,E04_T2_asl_densenet121_s42,few-shot N01b (k=10) vs ZSL E04,Edema,0.7828,0.4845,0.2983,0.2791,0.3179,True
+N01b_T2_linear_densenet121_s42,E04_T2_asl_densenet121_s42,few-shot N01b (k=10) vs ZSL E04,Emphysema,0.7047,0.6886,0.0162,0.0003,0.0310,True
+N01b_T2_linear_densenet121_s42,E04_T2_asl_densenet121_s42,few-shot N01b (k=10) vs ZSL E04,Fibrosis,0.7151,0.5493,0.1658,0.1320,0.1965,True
+N01c_T2_fusion_densenet121_s42,N01a_T2_proto_densenet121_s42,fusi teks+prototipe vs prototipe (k=10),Pneumonia,0.5217,0.5079,0.0138,0.0030,0.0243,True
+N01c_T2_fusion_densenet121_s42,N01a_T2_proto_densenet121_s42,fusi teks+prototipe vs prototipe (k=10),Edema,0.6588,0.7215,-0.0626,-0.0735,-0.0522,True
+N01c_T2_fusion_densenet121_s42,N01a_T2_proto_densenet121_s42,fusi teks+prototipe vs prototipe (k=10),Emphysema,0.7131,0.6801,0.0330,0.0255,0.0398,True
+N01c_T2_fusion_densenet121_s42,N01a_T2_proto_densenet121_s42,fusi teks+prototipe vs prototipe (k=10),Fibrosis,0.6307,0.5697,0.0611,0.0455,0.0773,True

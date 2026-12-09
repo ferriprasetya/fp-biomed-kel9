@@ -1,0 +1,169 @@
+run_id,nama,kelompok,label,jenis,auroc,ci_lo,ci_hi
+E09_random_s42,E09 acak,baseline,Atelectasis,seen,0.5081,0.4980,0.5185
+E09_random_s42,E09 acak,baseline,Cardiomegaly,seen,0.5010,0.4829,0.5193
+E09_random_s42,E09 acak,baseline,Effusion,seen,0.4997,0.4909,0.5085
+E09_random_s42,E09 acak,baseline,Infiltration,seen,0.5005,0.4927,0.5086
+E09_random_s42,E09 acak,baseline,Mass,seen,0.4917,0.4768,0.5063
+E09_random_s42,E09 acak,baseline,Nodule,seen,0.4981,0.4835,0.5124
+E09_random_s42,E09 acak,baseline,Pneumonia,unseen,0.4661,0.4425,0.4923
+E09_random_s42,E09 acak,baseline,Pneumothorax,seen,0.4948,0.4832,0.5065
+E09_random_s42,E09 acak,baseline,Consolidation,seen,0.5115,0.4973,0.5249
+E09_random_s42,E09 acak,baseline,Edema,unseen,0.4969,0.4795,0.5163
+E09_random_s42,E09 acak,baseline,Emphysema,unseen,0.4959,0.4774,0.5139
+E09_random_s42,E09 acak,baseline,Fibrosis,unseen,0.4878,0.4602,0.5140
+E09_random_s42,E09 acak,baseline,Pleural_Thickening,seen,0.5230,0.5060,0.5386
+E09_random_s42,E09 acak,baseline,Hernia,seen,0.4742,0.4141,0.5283
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Atelectasis,seen,0.7588,0.7509,0.7673
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Cardiomegaly,seen,0.8493,0.8353,0.8613
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Effusion,seen,0.8200,0.8142,0.8262
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Infiltration,seen,0.6808,0.6731,0.6883
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Mass,seen,0.7874,0.7749,0.7988
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Nodule,seen,0.7434,0.7296,0.7567
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Pneumonia,unseen,0.5146,0.4957,0.5354
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Pneumothorax,seen,0.8203,0.8121,0.8292
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Consolidation,seen,0.7293,0.7189,0.7399
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Edema,unseen,0.6939,0.6791,0.7085
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Emphysema,unseen,0.4865,0.4705,0.5034
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Fibrosis,unseen,0.4645,0.4372,0.4913
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Pleural_Thickening,seen,0.6729,0.6560,0.6884
+E07_T1_bce_resnet50_s42,E07 T1·BCE·ResNet50,ZSL,Hernia,seen,0.4577,0.3990,0.5156
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Atelectasis,seen,0.7655,0.7574,0.7733
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Cardiomegaly,seen,0.8036,0.7882,0.8178
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Effusion,seen,0.8228,0.8169,0.8291
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Infiltration,seen,0.6983,0.6904,0.7053
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Mass,seen,0.7931,0.7818,0.8044
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Nodule,seen,0.7356,0.7217,0.7489
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Pneumonia,unseen,0.5164,0.4966,0.5369
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Pneumothorax,seen,0.8114,0.8032,0.8199
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Consolidation,seen,0.7239,0.7134,0.7350
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Edema,unseen,0.6705,0.6549,0.6854
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Emphysema,unseen,0.5562,0.5413,0.5718
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Fibrosis,unseen,0.5102,0.4843,0.5375
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Pleural_Thickening,seen,0.6711,0.6550,0.6857
+E01_T1_bce_densenet121_s42,E01 T1·BCE,ZSL,Hernia,seen,0.4383,0.3817,0.4993
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Atelectasis,seen,0.7615,0.7527,0.7691
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Cardiomegaly,seen,0.8714,0.8605,0.8811
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Effusion,seen,0.8216,0.8157,0.8280
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Infiltration,seen,0.6790,0.6711,0.6861
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Mass,seen,0.8031,0.7925,0.8129
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Nodule,seen,0.7486,0.7364,0.7622
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Pneumonia,unseen,0.5433,0.5220,0.5651
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Pneumothorax,seen,0.8348,0.8266,0.8425
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Consolidation,seen,0.7370,0.7261,0.7479
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Edema,unseen,0.6357,0.6211,0.6524
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Emphysema,unseen,0.6668,0.6520,0.6809
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Fibrosis,unseen,0.6390,0.6150,0.6627
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Pleural_Thickening,seen,0.7570,0.7420,0.7707
+E02_T1_asl_densenet121_s42,E02 T1·ASL (terpilih),ZSL,Hernia,seen,0.8548,0.8125,0.8942
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Atelectasis,seen,0.7438,0.7349,0.7528
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Cardiomegaly,seen,0.7092,0.6908,0.7254
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Effusion,seen,0.8139,0.8077,0.8203
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Infiltration,seen,0.6964,0.6883,0.7037
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Mass,seen,0.7598,0.7469,0.7719
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Nodule,seen,0.6822,0.6687,0.6967
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Pneumonia,unseen,0.5399,0.5183,0.5623
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Pneumothorax,seen,0.7509,0.7412,0.7606
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Consolidation,seen,0.6986,0.6880,0.7096
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Edema,unseen,0.5412,0.5262,0.5561
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Emphysema,unseen,0.5680,0.5516,0.5843
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Fibrosis,unseen,0.4964,0.4709,0.5220
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Pleural_Thickening,seen,0.6815,0.6653,0.6963
+E03_T2_bce_densenet121_s42,E03 T2·BCE,ZSL,Hernia,seen,0.4644,0.4031,0.5244
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Atelectasis,seen,0.7638,0.7552,0.7718
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Cardiomegaly,seen,0.8735,0.8625,0.8843
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Effusion,seen,0.8087,0.8026,0.8151
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Infiltration,seen,0.6823,0.6744,0.6898
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Mass,seen,0.8109,0.7998,0.8220
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Nodule,seen,0.7431,0.7306,0.7579
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Pneumonia,unseen,0.5248,0.5024,0.5475
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Pneumothorax,seen,0.8199,0.8119,0.8284
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Consolidation,seen,0.7401,0.7288,0.7504
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Edema,unseen,0.4845,0.4701,0.4997
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Emphysema,unseen,0.6886,0.6725,0.7039
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Fibrosis,unseen,0.5493,0.5259,0.5742
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Pleural_Thickening,seen,0.7527,0.7380,0.7661
+E04_T2_asl_densenet121_s42,E04 T2·ASL (basis N01),ZSL,Hernia,seen,0.8012,0.7546,0.8466
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Atelectasis,seen,0.7065,0.6977,0.7165
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Cardiomegaly,seen,0.7470,0.7317,0.7612
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Effusion,seen,0.8061,0.8000,0.8129
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Infiltration,seen,0.6852,0.6776,0.6927
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Mass,seen,0.7158,0.7027,0.7288
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Nodule,seen,0.6852,0.6713,0.6994
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Pneumonia,unseen,0.6590,0.6373,0.6824
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Pneumothorax,seen,0.6103,0.6006,0.6192
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Consolidation,seen,0.6948,0.6832,0.7059
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Edema,unseen,0.6440,0.6296,0.6598
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Emphysema,unseen,0.5160,0.5021,0.5305
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Fibrosis,unseen,0.4685,0.4448,0.4915
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Pleural_Thickening,seen,0.6587,0.6424,0.6737
+E05_T3_bce_densenet121_s42,E05 T3·BCE,ZSL,Hernia,seen,0.3911,0.3376,0.4518
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Atelectasis,seen,0.7646,0.7561,0.7726
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Cardiomegaly,seen,0.8288,0.8149,0.8412
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Effusion,seen,0.8178,0.8121,0.8241
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Infiltration,seen,0.6743,0.6666,0.6818
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Mass,seen,0.8051,0.7943,0.8158
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Nodule,seen,0.7497,0.7372,0.7627
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Pneumonia,unseen,0.6567,0.6332,0.6827
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Pneumothorax,seen,0.7952,0.7868,0.8037
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Consolidation,seen,0.7251,0.7141,0.7352
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Edema,unseen,0.6640,0.6477,0.6798
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Emphysema,unseen,0.6212,0.6074,0.6358
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Fibrosis,unseen,0.3799,0.3560,0.4033
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Pleural_Thickening,seen,0.7043,0.6881,0.7187
+E06_T3_asl_densenet121_s42,E06 T3·ASL,ZSL,Hernia,seen,0.4435,0.3926,0.4957
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Atelectasis,seen,0.7638,0.7552,0.7718
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Cardiomegaly,seen,0.8735,0.8625,0.8843
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Effusion,seen,0.8087,0.8026,0.8151
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Infiltration,seen,0.6823,0.6744,0.6898
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Mass,seen,0.8109,0.7998,0.8220
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Nodule,seen,0.7431,0.7306,0.7580
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Pneumonia,unseen,0.5079,0.4837,0.5275
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Pneumothorax,seen,0.8199,0.8118,0.8284
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Consolidation,seen,0.7401,0.7288,0.7504
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Edema,unseen,0.7215,0.7048,0.7370
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Emphysema,unseen,0.6801,0.6662,0.6948
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Fibrosis,unseen,0.5697,0.5441,0.5937
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Pleural_Thickening,seen,0.7527,0.7380,0.7661
+N01a_T2_proto_densenet121_s42,N01a prototipe k=10,few-shot,Hernia,seen,0.8013,0.7546,0.8466
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Atelectasis,seen,0.7638,0.7552,0.7718
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Cardiomegaly,seen,0.8735,0.8625,0.8843
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Effusion,seen,0.8087,0.8026,0.8151
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Infiltration,seen,0.6823,0.6744,0.6898
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Mass,seen,0.8109,0.7998,0.8220
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Nodule,seen,0.7431,0.7306,0.7580
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Pneumonia,unseen,0.5217,0.4966,0.5447
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Pneumothorax,seen,0.8199,0.8118,0.8284
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Consolidation,seen,0.7401,0.7288,0.7504
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Edema,unseen,0.6588,0.6419,0.6760
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Emphysema,unseen,0.7131,0.6987,0.7282
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Fibrosis,unseen,0.6307,0.6067,0.6547
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Pleural_Thickening,seen,0.7527,0.7380,0.7661
+N01c_T2_fusion_densenet121_s42,N01c fusi k=10,few-shot,Hernia,seen,0.8013,0.7546,0.8466
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Atelectasis,seen,0.7638,0.7552,0.7718
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Cardiomegaly,seen,0.8735,0.8625,0.8843
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Effusion,seen,0.8087,0.8026,0.8151
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Infiltration,seen,0.6823,0.6744,0.6898
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Mass,seen,0.8109,0.7998,0.8220
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Nodule,seen,0.7431,0.7306,0.7580
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Pneumonia,unseen,0.6793,0.6553,0.7048
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Pneumothorax,seen,0.8199,0.8118,0.8284
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Consolidation,seen,0.7401,0.7288,0.7504
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Edema,unseen,0.7828,0.7700,0.7955
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Emphysema,unseen,0.7047,0.6877,0.7213
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Fibrosis,unseen,0.7151,0.6899,0.7397
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Pleural_Thickening,seen,0.7527,0.7380,0.7661
+N01b_T2_linear_densenet121_s42,N01b linear k=10,few-shot,Hernia,seen,0.8013,0.7546,0.8466
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Atelectasis,seen,0.7645,0.7562,0.7721
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Cardiomegaly,seen,0.8863,0.8770,0.8956
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Effusion,seen,0.8288,0.8230,0.8345
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Infiltration,seen,0.6959,0.6883,0.7026
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Mass,seen,0.8111,0.8012,0.8209
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Nodule,seen,0.7452,0.7319,0.7586
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Pneumonia,unseen,0.7094,0.6869,0.7332
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Pneumothorax,seen,0.8612,0.8542,0.8680
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Consolidation,seen,0.7459,0.7351,0.7564
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Edema,unseen,0.8406,0.8296,0.8519
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Emphysema,unseen,0.8915,0.8814,0.9012
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Fibrosis,unseen,0.8134,0.7938,0.8340
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Pleural_Thickening,seen,0.7680,0.7544,0.7806
+E08_supervised_bce_densenet121_s42,E08 supervised,supervised,Hernia,seen,0.8498,0.8042,0.8928

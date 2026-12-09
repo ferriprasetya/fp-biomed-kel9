@@ -1,0 +1,1 @@
+https://www.kaggle.com/datasets/mfathuraziz/e02-t1-asl-densenet121-s42-ckpt

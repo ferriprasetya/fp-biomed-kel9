@@ -1,0 +1,46 @@
+a,b,rq,variabel,metrik,a_nilai,b_nilai,delta,ci_lo,ci_hi,p_le_0,signifikan
+E03_T2_bce_densenet121_s42,E01_T1_bce_densenet121_s42,RQ1/H2,teks T2 vs T1 (BCE),mAUROC_S,0.7001,0.7264,-0.0263,-0.0307,-0.0218,1.0000,True
+E03_T2_bce_densenet121_s42,E01_T1_bce_densenet121_s42,RQ1/H2,teks T2 vs T1 (BCE),mAUROC_U,0.5364,0.5633,-0.0270,-0.0358,-0.0177,1.0000,True
+E03_T2_bce_densenet121_s42,E01_T1_bce_densenet121_s42,RQ1/H2,teks T2 vs T1 (BCE),H,0.6074,0.6345,-0.0272,-0.0330,-0.0209,1.0000,True
+E05_T3_bce_densenet121_s42,E01_T1_bce_densenet121_s42,RQ1/H1,teks T3 vs T1 (BCE),mAUROC_S,0.6701,0.7264,-0.0563,-0.0602,-0.0523,1.0000,True
+E05_T3_bce_densenet121_s42,E01_T1_bce_densenet121_s42,RQ1/H1,teks T3 vs T1 (BCE),mAUROC_U,0.5719,0.5633,0.0086,0.0003,0.0164,0.0220,True
+E05_T3_bce_densenet121_s42,E01_T1_bce_densenet121_s42,RQ1/H1,teks T3 vs T1 (BCE),H,0.6171,0.6345,-0.0174,-0.0227,-0.0123,1.0000,True
+E05_T3_bce_densenet121_s42,E03_T2_bce_densenet121_s42,RQ1,teks T3 vs T2 (BCE),mAUROC_S,0.6701,0.7001,-0.0300,-0.0345,-0.0254,1.0000,True
+E05_T3_bce_densenet121_s42,E03_T2_bce_densenet121_s42,RQ1,teks T3 vs T2 (BCE),mAUROC_U,0.5719,0.5364,0.0355,0.0267,0.0443,0.0000,True
+E05_T3_bce_densenet121_s42,E03_T2_bce_densenet121_s42,RQ1,teks T3 vs T2 (BCE),H,0.6171,0.6074,0.0097,0.0040,0.0155,0.0000,True
+E04_T2_asl_densenet121_s42,E02_T1_asl_densenet121_s42,RQ1/H2,teks T2 vs T1 (ASL),mAUROC_S,0.7796,0.7869,-0.0073,-0.0109,-0.0034,1.0000,True
+E04_T2_asl_densenet121_s42,E02_T1_asl_densenet121_s42,RQ1/H2,teks T2 vs T1 (ASL),mAUROC_U,0.5618,0.6212,-0.0594,-0.0699,-0.0485,1.0000,True
+E04_T2_asl_densenet121_s42,E02_T1_asl_densenet121_s42,RQ1/H2,teks T2 vs T1 (ASL),H,0.6530,0.6943,-0.0413,-0.0483,-0.0337,1.0000,True
+E06_T3_asl_densenet121_s42,E02_T1_asl_densenet121_s42,RQ1/H1,teks T3 vs T1 (ASL),mAUROC_S,0.7308,0.7869,-0.0560,-0.0617,-0.0503,1.0000,True
+E06_T3_asl_densenet121_s42,E02_T1_asl_densenet121_s42,RQ1/H1,teks T3 vs T1 (ASL),mAUROC_U,0.5805,0.6212,-0.0407,-0.0523,-0.0290,1.0000,True
+E06_T3_asl_densenet121_s42,E02_T1_asl_densenet121_s42,RQ1/H1,teks T3 vs T1 (ASL),H,0.6470,0.6943,-0.0473,-0.0546,-0.0404,1.0000,True
+E06_T3_asl_densenet121_s42,E04_T2_asl_densenet121_s42,RQ1,teks T3 vs T2 (ASL),mAUROC_S,0.7308,0.7796,-0.0488,-0.0552,-0.0423,1.0000,True
+E06_T3_asl_densenet121_s42,E04_T2_asl_densenet121_s42,RQ1,teks T3 vs T2 (ASL),mAUROC_U,0.5805,0.5618,0.0187,0.0074,0.0302,0.0010,True
+E06_T3_asl_densenet121_s42,E04_T2_asl_densenet121_s42,RQ1,teks T3 vs T2 (ASL),H,0.6470,0.6530,-0.0060,-0.0139,0.0022,0.9400,False
+E02_T1_asl_densenet121_s42,E01_T1_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T1),mAUROC_S,0.7869,0.7264,0.0605,0.0542,0.0673,0.0000,True
+E02_T1_asl_densenet121_s42,E01_T1_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T1),mAUROC_U,0.6212,0.5633,0.0579,0.0491,0.0660,0.0000,True
+E02_T1_asl_densenet121_s42,E01_T1_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T1),H,0.6943,0.6345,0.0598,0.0539,0.0658,0.0000,True
+E04_T2_asl_densenet121_s42,E03_T2_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T2),mAUROC_S,0.7796,0.7001,0.0795,0.0726,0.0867,0.0000,True
+E04_T2_asl_densenet121_s42,E03_T2_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T2),mAUROC_U,0.5618,0.5364,0.0254,0.0182,0.0326,0.0000,True
+E04_T2_asl_densenet121_s42,E03_T2_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T2),H,0.6530,0.6074,0.0456,0.0401,0.0511,0.0000,True
+E06_T3_asl_densenet121_s42,E05_T3_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T3),mAUROC_S,0.7308,0.6701,0.0608,0.0562,0.0652,0.0000,True
+E06_T3_asl_densenet121_s42,E05_T3_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T3),mAUROC_U,0.5805,0.5719,0.0086,0.0013,0.0158,0.0130,True
+E06_T3_asl_densenet121_s42,E05_T3_bce_densenet121_s42,RQ2/H3,loss ASL vs BCE (T3),H,0.6470,0.6171,0.0299,0.0251,0.0346,0.0000,True
+E01_T1_bce_densenet121_s42,E07_T1_bce_resnet50_s42,RQ3/H4,backbone DenseNet-121 vs ResNet50 (T1·BCE),mAUROC_S,0.7264,0.7320,-0.0056,-0.0102,-0.0008,0.9900,True
+E01_T1_bce_densenet121_s42,E07_T1_bce_resnet50_s42,RQ3/H4,backbone DenseNet-121 vs ResNet50 (T1·BCE),mAUROC_U,0.5633,0.5399,0.0234,0.0165,0.0302,0.0000,True
+E01_T1_bce_densenet121_s42,E07_T1_bce_resnet50_s42,RQ3/H4,backbone DenseNet-121 vs ResNet50 (T1·BCE),H,0.6345,0.6214,0.0131,0.0082,0.0179,0.0000,True
+E02_T1_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,RQ4/H5,config terpilih (E02) vs supervised,mAUROC_S,0.7869,0.7957,-0.0088,-0.0129,-0.0043,1.0000,True
+E02_T1_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,RQ4/H5,config terpilih (E02) vs supervised,mAUROC_U,0.6212,0.8137,-0.1925,-0.2037,-0.1809,1.0000,True
+E02_T1_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,RQ4/H5,config terpilih (E02) vs supervised,H,0.6943,0.8046,-0.1103,-0.1169,-0.1032,1.0000,True
+E02_T1_asl_densenet121_s42,E09_random_s42,baseline,config terpilih (E02) vs acak,mAUROC_S,0.7869,0.5003,0.2866,0.2784,0.2963,0.0000,True
+E02_T1_asl_densenet121_s42,E09_random_s42,baseline,config terpilih (E02) vs acak,mAUROC_U,0.6212,0.4867,0.1345,0.1198,0.1491,0.0000,True
+E02_T1_asl_densenet121_s42,E09_random_s42,baseline,config terpilih (E02) vs acak,H,0.6943,0.4934,0.2009,0.1917,0.2102,0.0000,True
+E04_T2_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,RQ4/H5,E04 (basis N01) vs supervised,mAUROC_S,0.7796,0.7957,-0.0160,-0.0206,-0.0113,1.0000,True
+E04_T2_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,RQ4/H5,E04 (basis N01) vs supervised,mAUROC_U,0.5618,0.8137,-0.2519,-0.2647,-0.2388,1.0000,True
+E04_T2_asl_densenet121_s42,E08_supervised_bce_densenet121_s42,RQ4/H5,E04 (basis N01) vs supervised,H,0.6530,0.8046,-0.1516,-0.1595,-0.1431,1.0000,True
+N01b_T2_linear_densenet121_s42,E04_T2_asl_densenet121_s42,RQ5,few-shot N01b (k=10) vs ZSL E04,mAUROC_S,0.7796,0.7796,0.0000,0.0000,0.0000,0.0150,True
+N01b_T2_linear_densenet121_s42,E04_T2_asl_densenet121_s42,RQ5,few-shot N01b (k=10) vs ZSL E04,mAUROC_U,0.7205,0.5618,0.1587,0.1449,0.1718,0.0000,True
+N01b_T2_linear_densenet121_s42,E04_T2_asl_densenet121_s42,RQ5,few-shot N01b (k=10) vs ZSL E04,H,0.7489,0.6530,0.0959,0.0871,0.1038,0.0000,True
+N01c_T2_fusion_densenet121_s42,N01a_T2_proto_densenet121_s42,RQ5,fusi teks+prototipe vs prototipe (k=10),mAUROC_S,0.7796,0.7796,0.0000,0.0000,0.0000,1.0000,False
+N01c_T2_fusion_densenet121_s42,N01a_T2_proto_densenet121_s42,RQ5,fusi teks+prototipe vs prototipe (k=10),mAUROC_U,0.6311,0.6198,0.0113,0.0053,0.0173,0.0000,True
+N01c_T2_fusion_densenet121_s42,N01a_T2_proto_densenet121_s42,RQ5,fusi teks+prototipe vs prototipe (k=10),H,0.6975,0.6906,0.0070,0.0033,0.0107,0.0000,True
