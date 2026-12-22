@@ -44,6 +44,28 @@ class ZSLModel(nn.Module):
         return v @ self.class_emb.T / self.tau + self.bias
 
 
+class MLPFusionModel(nn.Module):
+    """F2 (ADR-01): satu MLP untuk semua pasangan citra dan teks kelas."""
+
+    def __init__(self, class_emb, backbone="densenet121", dropout=0.2, pretrained=True):
+        super().__init__()
+        assert class_emb.shape == (NUM_LABELS, 768), class_emb.shape
+        self.backbone, dim = build_backbone(backbone, pretrained)
+        self.register_buffer("class_emb", F.normalize(class_emb.detach().float(), dim=-1))
+        self.image_proj = nn.Sequential(nn.Linear(dim, 256), nn.ReLU())
+        self.text_proj = nn.Sequential(nn.Linear(768, 256), nn.ReLU())
+        self.shared_mlp = nn.Sequential(
+            nn.Linear(1024, 256), nn.ReLU(), nn.Dropout(dropout), nn.Linear(256, 1)
+        )
+
+    def forward(self, x):
+        v = self.image_proj(self.backbone(x))[:, None, :]
+        t = self.text_proj(self.class_emb)[None, :, :]
+        v, t = torch.broadcast_tensors(v, t)  # [batch, kelas, 256]
+        pairs = torch.cat((v, t, v * t, (v - t).abs()), dim=-1)
+        return self.shared_mlp(pairs).squeeze(-1)
+
+
 class SupervisedModel(nn.Module):
     """Upper bound E08 (§7.4): linear head 14 output."""
 
@@ -59,6 +81,11 @@ class SupervisedModel(nn.Module):
 def build_model(cfg, class_emb=None, pretrained=True):
     if cfg["model"] == "supervised":
         return SupervisedModel(cfg["backbone"], pretrained)
+    fusion = cfg.get("fusion", "cosine")
+    if fusion == "mlp_fusion":
+        return MLPFusionModel(class_emb, cfg["backbone"], cfg.get("dropout", 0.2), pretrained)
+    if fusion != "cosine":
+        raise ValueError(f"fusion tidak dikenal: {fusion}")
     return ZSLModel(class_emb, cfg["backbone"], cfg.get("tau", 0.07), cfg.get("dropout", 0.2), pretrained,
                     cfg.get("center_emb", False))
 

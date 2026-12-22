@@ -1,0 +1,34 @@
+run_id: P01_biovil_xplainer_test
+experiment: P01
+model: biovil
+backbone: resnet50
+protocol: VLP Zero-Shot Transfer (MIMIC-CXR pretrained)
+checkpoint: microsoft/BiomedVLP-CXR-BERT-specialized
+revision: d233f2f4e145bba80c80c60af67349873b81c623
+test_split: test
+n_test: 25596
+labels:
+- Atelectasis
+- Cardiomegaly
+- Effusion
+- Infiltration
+- Mass
+- Nodule
+- Pneumonia
+- Pneumothorax
+- Consolidation
+- Edema
+- Emphysema
+- Fibrosis
+- Pleural_Thickening
+- Hernia
+text: T3 validated + T1 label names
+aggregation: geometric mean of pairwise softmax
+resize: 512
+center_crop: 480
+batch_size: 32
+num_workers: 2
+image_dir: /kaggle/input/datasets/khanfashee/nih-chest-x-ray-14-224x224-resized/images-224/images-224
+n_boot: 1000
+bootstrap_seed: 42
+device: cuda

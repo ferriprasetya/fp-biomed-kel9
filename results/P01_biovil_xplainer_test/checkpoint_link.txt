@@ -1,0 +1,1 @@
+https://huggingface.co/microsoft/BiomedVLP-CXR-BERT-specialized/tree/d233f2f4e145bba80c80c60af67349873b81c623

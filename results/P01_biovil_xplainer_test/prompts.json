@@ -1,0 +1,282 @@
+{
+  "Atelectasis": [
+    [
+      "A wedge-shaped or triangular homogeneous opacity has its apex at the hilum and its base toward the pleural surface. This finding indicating atelectasis is present.",
+      "A wedge-shaped or triangular homogeneous opacity has its apex at the hilum and its base toward the pleural surface. This finding indicating atelectasis is absent."
+    ],
+    [
+      "A minor fissure is displaced from its normal position, appearing as a sharp, bowed or angled border along the opacified lung. This finding indicating atelectasis is present.",
+      "A minor fissure is displaced from its normal position, appearing as a sharp, bowed or angled border along the opacified lung. This finding indicating atelectasis is absent."
+    ],
+    [
+      "The trachea and mediastinal silhouette are shifted toward the side of the opacity. This finding indicating atelectasis is present.",
+      "The trachea and mediastinal silhouette are shifted toward the side of the opacity. This finding indicating atelectasis is absent."
+    ],
+    [
+      "The hemidiaphragm on the same side as the opacity is elevated, sometimes with a small triangular peak along its dome. This finding indicating atelectasis is present.",
+      "The hemidiaphragm on the same side as the opacity is elevated, sometimes with a small triangular peak along its dome. This finding indicating atelectasis is absent."
+    ],
+    [
+      "Linear, band-like opacities with sharp margins lie horizontally or obliquely in the lower lung zones, often parallel to the diaphragm. This finding indicating atelectasis is present.",
+      "Linear, band-like opacities with sharp margins lie horizontally or obliquely in the lower lung zones, often parallel to the diaphragm. This finding indicating atelectasis is absent."
+    ]
+  ],
+  "Cardiomegaly": [
+    [
+      "The transverse width of the cardiac silhouette exceeds half of the maximal internal thoracic width (cardiothoracic ratio >0.50 on PA view). This finding indicating cardiomegaly is present.",
+      "The transverse width of the cardiac silhouette exceeds half of the maximal internal thoracic width (cardiothoracic ratio >0.50 on PA view). This finding indicating cardiomegaly is absent."
+    ],
+    [
+      "The left heart border extends laterally beyond the midclavicular line toward the left lateral chest wall. This finding indicating cardiomegaly is present.",
+      "The left heart border extends laterally beyond the midclavicular line toward the left lateral chest wall. This finding indicating cardiomegaly is absent."
+    ],
+    [
+      "The cardiac apex is displaced, pointing downward and laterally toward the left costophrenic angle or lifted above the left hemidiaphragm. This finding indicating cardiomegaly is present.",
+      "The cardiac apex is displaced, pointing downward and laterally toward the left costophrenic angle or lifted above the left hemidiaphragm. This finding indicating cardiomegaly is absent."
+    ],
+    [
+      "The right heart border bulges convexly into the right lung field, projecting farther than usual from the right margin of the spine. This finding indicating cardiomegaly is present.",
+      "The right heart border bulges convexly into the right lung field, projecting farther than usual from the right margin of the spine. This finding indicating cardiomegaly is absent."
+    ]
+  ],
+  "Effusion": [
+    [
+      "The lateral costophrenic angle is blunted, with loss of its normal sharp, acute contour. This finding indicating pleural effusion is present.",
+      "The lateral costophrenic angle is blunted, with loss of its normal sharp, acute contour. This finding indicating pleural effusion is absent."
+    ],
+    [
+      "A homogeneous, dense opacity occupies the lower lung zone and obscures the underlying lung markings. This finding indicating pleural effusion is present.",
+      "A homogeneous, dense opacity occupies the lower lung zone and obscures the underlying lung markings. This finding indicating pleural effusion is absent."
+    ],
+    [
+      "The upper border of the opacity forms a concave, meniscus-shaped curve that rises higher laterally along the chest wall. This finding indicating pleural effusion is present.",
+      "The upper border of the opacity forms a concave, meniscus-shaped curve that rises higher laterally along the chest wall. This finding indicating pleural effusion is absent."
+    ],
+    [
+      "The hemidiaphragm silhouette is obscured, with its normal dome-shaped border no longer visible. This finding indicating pleural effusion is present.",
+      "The hemidiaphragm silhouette is obscured, with its normal dome-shaped border no longer visible. This finding indicating pleural effusion is absent."
+    ],
+    [
+      "The trachea and heart borders are displaced toward the side opposite a large hemithoracic opacity. This finding indicating pleural effusion is present.",
+      "The trachea and heart borders are displaced toward the side opposite a large hemithoracic opacity. This finding indicating pleural effusion is absent."
+    ]
+  ],
+  "Infiltration": [
+    [
+      "Ill-defined, hazy areas of increased density partially obscure the underlying vascular markings. This finding indicating pulmonary infiltrate is present.",
+      "Ill-defined, hazy areas of increased density partially obscure the underlying vascular markings. This finding indicating pulmonary infiltrate is absent."
+    ],
+    [
+      "Patchy, fluffy opacities with indistinct borders are scattered within one or both lung fields. This finding indicating pulmonary infiltrate is present.",
+      "Patchy, fluffy opacities with indistinct borders are scattered within one or both lung fields. This finding indicating pulmonary infiltrate is absent."
+    ],
+    [
+      "Branching, tubular lucencies are visible within an area of increased lung density. This finding indicating pulmonary infiltrate is present.",
+      "Branching, tubular lucencies are visible within an area of increased lung density. This finding indicating pulmonary infiltrate is absent."
+    ]
+  ],
+  "Mass": [
+    [
+      "A rounded or oval opacity larger than 3 cm in diameter is projected over the lung field. This finding indicating lung mass is present.",
+      "A rounded or oval opacity larger than 3 cm in diameter is projected over the lung field. This finding indicating lung mass is absent."
+    ],
+    [
+      "The opacity has spiculated, lobulated, or irregular margins that stand out against the surrounding aerated lung. This finding indicating lung mass is present.",
+      "The opacity has spiculated, lobulated, or irregular margins that stand out against the surrounding aerated lung. This finding indicating lung mass is absent."
+    ],
+    [
+      "The lesion shows homogeneous soft-tissue density that obscures the underlying vascular markings. This finding indicating lung mass is present.",
+      "The lesion shows homogeneous soft-tissue density that obscures the underlying vascular markings. This finding indicating lung mass is absent."
+    ],
+    [
+      "A focal, asymmetric, convex bulge enlarges one hilum and increases its density compared with the opposite side. This finding indicating lung mass is present.",
+      "A focal, asymmetric, convex bulge enlarges one hilum and increases its density compared with the opposite side. This finding indicating lung mass is absent."
+    ],
+    [
+      "A thick-walled lucency with an irregular, nodular inner margin lies within the focal opacity, with or without an air-fluid level. This finding indicating lung mass is present.",
+      "A thick-walled lucency with an irregular, nodular inner margin lies within the focal opacity, with or without an air-fluid level. This finding indicating lung mass is absent."
+    ]
+  ],
+  "Nodule": [
+    [
+      "A single rounded opacity measuring 3 cm or less in diameter is visible within the lung field. This finding indicating lung nodule is present.",
+      "A single rounded opacity measuring 3 cm or less in diameter is visible within the lung field. This finding indicating lung nodule is absent."
+    ],
+    [
+      "The opacity has a discrete margin that may be smooth, lobulated, or spiculated. This finding indicating lung nodule is present.",
+      "The opacity has a discrete margin that may be smooth, lobulated, or spiculated. This finding indicating lung nodule is absent."
+    ],
+    [
+      "The opacity is surrounded by lucent, aerated lung on all sides, separate from the hilum, mediastinum, and pleura. This finding indicating lung nodule is present.",
+      "The opacity is surrounded by lucent, aerated lung on all sides, separate from the hilum, mediastinum, and pleura. This finding indicating lung nodule is absent."
+    ],
+    [
+      "A dense white focus of central, laminated, popcorn-like, or diffuse calcification is visible within the small round opacity. This finding indicating lung nodule is present.",
+      "A dense white focus of central, laminated, popcorn-like, or diffuse calcification is visible within the small round opacity. This finding indicating lung nodule is absent."
+    ]
+  ],
+  "Pneumonia": [
+    [
+      "A homogeneous white opacity with ill-defined borders fills part or all of a lobe and may end sharply at a fissure. This finding indicating pneumonia is present.",
+      "A homogeneous white opacity with ill-defined borders fills part or all of a lobe and may end sharply at a fissure. This finding indicating pneumonia is absent."
+    ],
+    [
+      "Dark, branching tubular lucencies run through an area of dense white lung. This finding indicating pneumonia is present.",
+      "Dark, branching tubular lucencies run through an area of dense white lung. This finding indicating pneumonia is absent."
+    ],
+    [
+      "Multiple fluffy, poorly marginated white patches are scattered in one or both lungs, often in the lower zones and around the bronchi. This finding indicating pneumonia is present.",
+      "Multiple fluffy, poorly marginated white patches are scattered in one or both lungs, often in the lower zones and around the bronchi. This finding indicating pneumonia is absent."
+    ],
+    [
+      "Fine linear markings or hazy, faintly increased density spread through the perihilar or lower lungs, with vessel margins blurred but still partly visible. This finding indicating pneumonia is present.",
+      "Fine linear markings or hazy, faintly increased density spread through the perihilar or lower lungs, with vessel margins blurred but still partly visible. This finding indicating pneumonia is absent."
+    ]
+  ],
+  "Pneumothorax": [
+    [
+      "A thin, sharply defined white visceral pleural line runs roughly parallel to the inner chest wall, convex toward it. This finding indicating pneumothorax is present.",
+      "A thin, sharply defined white visceral pleural line runs roughly parallel to the inner chest wall, convex toward it. This finding indicating pneumothorax is absent."
+    ],
+    [
+      "No lung markings are visible in the space between the white line and the inner rib margins. This finding indicating pneumothorax is present.",
+      "No lung markings are visible in the space between the white line and the inner rib margins. This finding indicating pneumothorax is absent."
+    ],
+    [
+      "A uniformly hyperlucent (black) zone occupies the lung periphery, most often crescent-shaped at the apex on an upright view. This finding indicating pneumothorax is present.",
+      "A uniformly hyperlucent (black) zone occupies the lung periphery, most often crescent-shaped at the apex on an upright view. This finding indicating pneumothorax is absent."
+    ],
+    [
+      "The costophrenic sulcus is abnormally deep and lucent, extending inferiorly along the lateral chest wall on a supine view. This finding indicating pneumothorax is present.",
+      "The costophrenic sulcus is abnormally deep and lucent, extending inferiorly along the lateral chest wall on a supine view. This finding indicating pneumothorax is absent."
+    ],
+    [
+      "The lung is reduced in size and displaced toward the hilum, with its outer edge separated from the chest wall by a lucent gap. This finding indicating pneumothorax is present.",
+      "The lung is reduced in size and displaced toward the hilum, with its outer edge separated from the chest wall by a lucent gap. This finding indicating pneumothorax is absent."
+    ]
+  ],
+  "Consolidation": [
+    [
+      "A homogeneous or patchy white opacity obscures the underlying vascular markings within the affected lung zone. This finding indicating lung consolidation is present.",
+      "A homogeneous or patchy white opacity obscures the underlying vascular markings within the affected lung zone. This finding indicating lung consolidation is absent."
+    ],
+    [
+      "Branching, dark, tubular air-filled bronchi stand out against the surrounding white lung (air bronchograms). This finding indicating lung consolidation is present.",
+      "Branching, dark, tubular air-filled bronchi stand out against the surrounding white lung (air bronchograms). This finding indicating lung consolidation is absent."
+    ],
+    [
+      "The opacity has ill-defined, fluffy margins where it fades into adjacent aerated lung. This finding indicating lung consolidation is present.",
+      "The opacity has ill-defined, fluffy margins where it fades into adjacent aerated lung. This finding indicating lung consolidation is absent."
+    ],
+    [
+      "The opacity has a sharp, straight border where it abuts a fissure, such as the minor fissure, in a segmental or lobar distribution. This finding indicating lung consolidation is present.",
+      "The opacity has a sharp, straight border where it abuts a fissure, such as the minor fissure, in a segmental or lobar distribution. This finding indicating lung consolidation is absent."
+    ],
+    [
+      "The normal heart border or hemidiaphragm contour is lost where the opacity lies directly against it (silhouette sign). This finding indicating lung consolidation is present.",
+      "The normal heart border or hemidiaphragm contour is lost where the opacity lies directly against it (silhouette sign). This finding indicating lung consolidation is absent."
+    ]
+  ],
+  "Edema": [
+    [
+      "Bilateral, symmetric perihilar airspace opacities form a \"bat-wing\" pattern with relative sparing of the lung periphery. This finding indicating pulmonary edema is present.",
+      "Bilateral, symmetric perihilar airspace opacities form a \"bat-wing\" pattern with relative sparing of the lung periphery. This finding indicating pulmonary edema is absent."
+    ],
+    [
+      "Thin, short (1\u20132 cm) horizontal linear opacities extend perpendicular to the pleural surface at the lateral lung bases (Kerley B lines). This finding indicating pulmonary edema is present.",
+      "Thin, short (1\u20132 cm) horizontal linear opacities extend perpendicular to the pleural surface at the lateral lung bases (Kerley B lines). This finding indicating pulmonary edema is absent."
+    ],
+    [
+      "The hila appear enlarged and hazy, with indistinct, blurred vascular margins. This finding indicating pulmonary edema is present.",
+      "The hila appear enlarged and hazy, with indistinct, blurred vascular margins. This finding indicating pulmonary edema is absent."
+    ],
+    [
+      "Upper-zone vessels are distended, with a diameter equal to or greater than that of the lower-zone vessels (cephalization). This finding indicating pulmonary edema is present.",
+      "Upper-zone vessels are distended, with a diameter equal to or greater than that of the lower-zone vessels (cephalization). This finding indicating pulmonary edema is absent."
+    ],
+    [
+      "Bronchi seen end-on near the hila show thickened, ill-defined ring-shaped walls (peribronchial cuffing). This finding indicating pulmonary edema is present.",
+      "Bronchi seen end-on near the hila show thickened, ill-defined ring-shaped walls (peribronchial cuffing). This finding indicating pulmonary edema is absent."
+    ]
+  ],
+  "Emphysema": [
+    [
+      "More than six anterior ribs are visible above the diaphragm. This finding indicating pulmonary emphysema is present.",
+      "More than six anterior ribs are visible above the diaphragm. This finding indicating pulmonary emphysema is absent."
+    ],
+    [
+      "The hemidiaphragms are flattened, with loss of their normal dome contour. This finding indicating pulmonary emphysema is present.",
+      "The hemidiaphragms are flattened, with loss of their normal dome contour. This finding indicating pulmonary emphysema is absent."
+    ],
+    [
+      "The lungs show abnormally increased lucency, with sparse, thinned, and rapidly tapering peripheral vascular markings. This finding indicating pulmonary emphysema is present.",
+      "The lungs show abnormally increased lucency, with sparse, thinned, and rapidly tapering peripheral vascular markings. This finding indicating pulmonary emphysema is absent."
+    ],
+    [
+      "Focal rounded lucent areas without internal lung markings are present, bordered by thin, smooth, hairline walls. This finding indicating pulmonary emphysema is present.",
+      "Focal rounded lucent areas without internal lung markings are present, bordered by thin, smooth, hairline walls. This finding indicating pulmonary emphysema is absent."
+    ],
+    [
+      "The cardiac silhouette is narrow, elongated, and vertically oriented in the midline, with lucent lung visible beneath its inferior border. This finding indicating pulmonary emphysema is present.",
+      "The cardiac silhouette is narrow, elongated, and vertically oriented in the midline, with lucent lung visible beneath its inferior border. This finding indicating pulmonary emphysema is absent."
+    ]
+  ],
+  "Fibrosis": [
+    [
+      "Fine-to-coarse reticular opacities form an irregular net-like pattern of intersecting lines, predominantly in the peripheral and basal zones of both lungs. This finding indicating pulmonary fibrosis is present.",
+      "Fine-to-coarse reticular opacities form an irregular net-like pattern of intersecting lines, predominantly in the peripheral and basal zones of both lungs. This finding indicating pulmonary fibrosis is absent."
+    ],
+    [
+      "Both lungs appear reduced in volume, with elevated hemidiaphragms and crowded lower-zone markings. This finding indicating pulmonary fibrosis is present.",
+      "Both lungs appear reduced in volume, with elevated hemidiaphragms and crowded lower-zone markings. This finding indicating pulmonary fibrosis is absent."
+    ],
+    [
+      "The heart borders and hemidiaphragm contours appear shaggy and ill-defined where they abut adjacent linear opacities. This finding indicating pulmonary fibrosis is present.",
+      "The heart borders and hemidiaphragm contours appear shaggy and ill-defined where they abut adjacent linear opacities. This finding indicating pulmonary fibrosis is absent."
+    ]
+  ],
+  "Pleural_Thickening": [
+    [
+      "A smooth or irregular band of soft-tissue density runs parallel to the inner margin of the lateral chest wall, separating the lung edge from the ribs. This finding indicating pleural thickening is present.",
+      "A smooth or irregular band of soft-tissue density runs parallel to the inner margin of the lateral chest wall, separating the lung edge from the ribs. This finding indicating pleural thickening is absent."
+    ],
+    [
+      "The costophrenic angle is blunted, with a sharply angulated or straightened contour. This finding indicating pleural thickening is present.",
+      "The costophrenic angle is blunted, with a sharply angulated or straightened contour. This finding indicating pleural thickening is absent."
+    ],
+    [
+      "A cap-like soft-tissue opacity lies along the lung apex, with a smooth or undulating lower border. This finding indicating pleural thickening is present.",
+      "A cap-like soft-tissue opacity lies along the lung apex, with a smooth or undulating lower border. This finding indicating pleural thickening is absent."
+    ],
+    [
+      "A focal, plaque-like opacity along the chest wall or hemidiaphragm has a sharp inner margin when seen in profile and an ill-defined, veil-like appearance when seen en face. This finding indicating pleural thickening is present.",
+      "A focal, plaque-like opacity along the chest wall or hemidiaphragm has a sharp inner margin when seen in profile and an ill-defined, veil-like appearance when seen en face. This finding indicating pleural thickening is absent."
+    ],
+    [
+      "A continuous sheet-like opacity extends along at least one quarter of the lateral chest wall, with tapering upper and lower margins. This finding indicating pleural thickening is present.",
+      "A continuous sheet-like opacity extends along at least one quarter of the lateral chest wall, with tapering upper and lower margins. This finding indicating pleural thickening is absent."
+    ]
+  ],
+  "Hernia": [
+    [
+      "A rounded soft-tissue opacity projects over the cardiac silhouette in the midline or just left of midline, immediately above the diaphragm. This finding indicating hiatal hernia is present.",
+      "A rounded soft-tissue opacity projects over the cardiac silhouette in the midline or just left of midline, immediately above the diaphragm. This finding indicating hiatal hernia is absent."
+    ],
+    [
+      "An air-fluid level with a straight horizontal border lies within the retrocardiac opacity on the upright image. This finding indicating hiatal hernia is present.",
+      "An air-fluid level with a straight horizontal border lies within the retrocardiac opacity on the upright image. This finding indicating hiatal hernia is absent."
+    ],
+    [
+      "A gas-filled lucency with a thin, smooth, curved wall is seen behind the heart, above the level of the hemidiaphragms. This finding indicating hiatal hernia is present.",
+      "A gas-filled lucency with a thin, smooth, curved wall is seen behind the heart, above the level of the hemidiaphragms. This finding indicating hiatal hernia is absent."
+    ],
+    [
+      "A smooth, well-defined convex border forms a double contour through or beyond the lower right or left heart border. This finding indicating hiatal hernia is present.",
+      "A smooth, well-defined convex border forms a double contour through or beyond the lower right or left heart border. This finding indicating hiatal hernia is absent."
+    ],
+    [
+      "The normal gastric air bubble is absent or reduced beneath the left hemidiaphragm. This finding indicating hiatal hernia is present.",
+      "The normal gastric air bubble is absent or reduced beneath the left hemidiaphragm. This finding indicating hiatal hernia is absent."
+    ]
+  ]
+}

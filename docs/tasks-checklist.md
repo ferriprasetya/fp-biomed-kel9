@@ -61,6 +61,10 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X17 | N01 eksperimen selain ZSL | Ferri | 7 Des | done | `N01a_T2_proto_densenet121_s42` → [result.md](experiments/N01a_T2_proto_densenet121_s42/result.md), `N01b_T2_linear_densenet121_s42` → [result.md](experiments/N01b_T2_linear_densenet121_s42/result.md), `N01c_T2_fusion_densenet121_s42` → [result.md](experiments/N01c_T2_fusion_densenet121_s42/result.md); k = 10: U 0,620 / 0,720 / 0,631 (E04 ZSL 0,562), N01b terbaik di semua k; `scripts/fewshot.py`, keputusan implementasi §10 `09_n01`; Kaggle T4 25 menit (kernel `prasetyaferri/n01-fewshot-e04`) | §10.1 |
 | X18 | E04 DenseNet-121 · T2 · ASL · seed 43 | Fayyazi | Revisi · 19 Des | done | 22 Des · [E04_T2_asl_densenet121_s43](experiments/E04_T2_asl_densenet121_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 | X19 | E04 DenseNet-121 · T2 · ASL · seed 44 | Fayyazi | Revisi · 19 Des | done | 22 Des · [E04_T2_asl_densenet121_s44](experiments/E04_T2_asl_densenet121_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X20 | F2 · MLP Fusion · seed 42 | Fayyazi | Revisi · 19 Des | done | 22 Des · [F2_T1_asl_mlp_s42](experiments/F2_T1_asl_mlp_s42/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X21 | F2 · MLP Fusion · seed 43 | Fayyazi | Revisi · 20 Des | done | 22 Des · [F2_T1_asl_mlp_s43](experiments/F2_T1_asl_mlp_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X22 | F2 · MLP Fusion · seed 44 | Fayyazi | Revisi · 20 Des | done | 22 Des · [F2_T1_asl_mlp_s44](experiments/F2_T1_asl_mlp_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X23 | P01 · Inferensi BioViL/Xplainer | Fayyazi | Revisi · 20 Des | done | 22 Des · [P01_biovil_xplainer_test](experiments/P01_biovil_xplainer_test/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |

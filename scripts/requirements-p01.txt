@@ -1,0 +1,6 @@
+hi-ml-multimodal==0.2.2
+transformers==4.57.3
+torch>=2.6
+pandas
+scikit-learn
+pyyaml

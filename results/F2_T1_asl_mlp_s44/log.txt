@@ -1,0 +1,12 @@
+F2_T1_asl_mlp_s44 | device cuda amp True | train 73901 val 7904 test 25596
+epoch 1 | loss 0.0502 | val mAUROC_S 0.7394 | lr 1.0e-04 | 56.10 min
+epoch 2 | loss 0.0475 | val mAUROC_S 0.7937 | lr 1.0e-04 | 6.73 min
+epoch 3 | loss 0.0463 | val mAUROC_S 0.8090 | lr 1.0e-04 | 6.74 min
+epoch 4 | loss 0.0453 | val mAUROC_S 0.8186 | lr 1.0e-04 | 6.76 min
+epoch 5 | loss 0.0443 | val mAUROC_S 0.8255 | lr 1.0e-04 | 6.75 min
+epoch 6 | loss 0.0435 | val mAUROC_S 0.8257 | lr 1.0e-04 | 6.76 min
+epoch 7 | loss 0.0426 | val mAUROC_S 0.8308 | lr 1.0e-04 | 6.74 min
+epoch 8 | loss 0.0415 | val mAUROC_S 0.8225 | lr 1.0e-04 | 6.77 min
+epoch 9 | loss 0.0403 | val mAUROC_S 0.8194 | lr 1.0e-05 | 6.78 min
+early stopping di epoch 9 (patience 2)
+best epoch 7 | val S 0.8308 | test S 0.7811 U 0.5919 H 0.6734 | total 128.7 min
