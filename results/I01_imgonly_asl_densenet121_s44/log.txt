@@ -1,0 +1,10 @@
+I01_imgonly_asl_densenet121_s44 | device cuda amp True | train 73901 val 7904 test 25596
+epoch 1 | loss 0.0484 | val mAUROC_S 0.7948 | lr 1.0e-04 | 6.60 min
+epoch 2 | loss 0.0459 | val mAUROC_S 0.8209 | lr 1.0e-04 | 6.58 min
+epoch 3 | loss 0.0449 | val mAUROC_S 0.8314 | lr 1.0e-04 | 6.59 min
+epoch 4 | loss 0.0440 | val mAUROC_S 0.8347 | lr 1.0e-04 | 6.67 min
+epoch 5 | loss 0.0430 | val mAUROC_S 0.8364 | lr 1.0e-04 | 6.68 min
+epoch 6 | loss 0.0420 | val mAUROC_S 0.8290 | lr 1.0e-04 | 6.70 min
+epoch 7 | loss 0.0406 | val mAUROC_S 0.8230 | lr 1.0e-05 | 6.69 min
+early stopping di epoch 7 (patience 2)
+best epoch 5 | val S 0.8364 | test S 0.7909 U None H None | total 48.7 min
