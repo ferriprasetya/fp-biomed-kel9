@@ -1,0 +1,58 @@
+{
+  "Atelectasis": [
+    "atelectasis",
+    "no atelectasis"
+  ],
+  "Cardiomegaly": [
+    "cardiomegaly",
+    "no cardiomegaly"
+  ],
+  "Effusion": [
+    "pleural effusion",
+    "no pleural effusion"
+  ],
+  "Infiltration": [
+    "pulmonary infiltrate",
+    "no pulmonary infiltrate"
+  ],
+  "Mass": [
+    "lung mass",
+    "no lung mass"
+  ],
+  "Nodule": [
+    "lung nodule",
+    "no lung nodule"
+  ],
+  "Pneumonia": [
+    "pneumonia",
+    "no pneumonia"
+  ],
+  "Pneumothorax": [
+    "pneumothorax",
+    "no pneumothorax"
+  ],
+  "Consolidation": [
+    "lung consolidation",
+    "no lung consolidation"
+  ],
+  "Edema": [
+    "pulmonary edema",
+    "no pulmonary edema"
+  ],
+  "Emphysema": [
+    "pulmonary emphysema",
+    "no pulmonary emphysema"
+  ],
+  "Fibrosis": [
+    "pulmonary fibrosis",
+    "no pulmonary fibrosis"
+  ],
+  "Pleural_Thickening": [
+    "pleural thickening",
+    "no pleural thickening"
+  ],
+  "Hernia": [
+    "hiatal hernia",
+    "no hiatal hernia"
+  ]
+}

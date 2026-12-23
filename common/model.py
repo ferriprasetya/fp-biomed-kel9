@@ -78,10 +78,51 @@ class SupervisedModel(nn.Module):
         return self.head(self.backbone(x))
 
 
+class ImageOnlySeenModel(nn.Module):
+    """I01: DenseNet with a linear head for the ten seen classes."""
+
+    def __init__(self, backbone="densenet121", pretrained=True):
+        super().__init__()
+        self.backbone, dim = build_backbone(backbone, pretrained)
+        self.head = nn.Linear(dim, len(SEEN_IDX))
+
+    def forward(self, x):
+        return self.head(self.backbone(x))
+
+
+class SpatialCrossAttentionModel(nn.Module):
+    """F3: shared class queries attend to the DenseNet spatial feature map."""
+
+    def __init__(self, class_emb, backbone="densenet121", tau=0.07, dropout=0.2, pretrained=True):
+        super().__init__()
+        if backbone != "densenet121":
+            raise ValueError("F3 requires DenseNet-121")
+        assert class_emb.shape == (NUM_LABELS, 768)
+        self.backbone, dim = build_backbone(backbone, pretrained)
+        self.register_buffer("class_emb", F.normalize(class_emb.detach().float(), dim=-1))
+        self.query = nn.Linear(768, 256)
+        self.key = nn.Linear(dim, 256)
+        self.value = nn.Linear(dim, 256)
+        self.attention = nn.MultiheadAttention(256, 4, dropout=dropout, batch_first=True)
+        self.tau = tau
+        self.bias = nn.Parameter(torch.zeros(()))
+
+    def forward(self, x):
+        spatial = F.relu(self.backbone.features(x)).flatten(2).transpose(1, 2)
+        q = self.query(self.class_emb).unsqueeze(0).expand(x.shape[0], -1, -1)
+        attended, _ = self.attention(q, self.key(spatial), self.value(spatial), need_weights=False)
+        return F.cosine_similarity(attended, q, dim=-1) / self.tau + self.bias
+
+
 def build_model(cfg, class_emb=None, pretrained=True):
     if cfg["model"] == "supervised":
         return SupervisedModel(cfg["backbone"], pretrained)
+    if cfg["model"] == "image_only_seen":
+        return ImageOnlySeenModel(cfg["backbone"], pretrained)
     fusion = cfg.get("fusion", "cosine")
+    if fusion == "cross_attn":
+        return SpatialCrossAttentionModel(class_emb, cfg["backbone"], cfg.get("tau", 0.07),
+                                          cfg.get("dropout", 0.2), pretrained)
     if fusion == "mlp_fusion":
         return MLPFusionModel(class_emb, cfg["backbone"], cfg.get("dropout", 0.2), pretrained)
     if fusion != "cosine":

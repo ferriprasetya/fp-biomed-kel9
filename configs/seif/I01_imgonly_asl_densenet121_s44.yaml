@@ -1,0 +1,7 @@
+run_id: I01_imgonly_asl_densenet121_s44
+experiment: I01
+model: image_only_seen
+backbone: densenet121
+text: null
+loss: asl
+seed: 44

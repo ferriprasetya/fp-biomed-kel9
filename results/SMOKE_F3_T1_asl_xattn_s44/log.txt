@@ -1,0 +1,4 @@
+SMOKE_F3_T1_asl_xattn_s44 | device cuda amp True | train 1478 val 159 test 512
+epoch 1 | batch 24/24 | loss 0.1275 | 0.30 min
+epoch 1 | loss 0.1275 | val mAUROC_S 0.6758 | lr 1.0e-04 | 0.52 min
+best epoch 1 | val S 0.6758 | test S 0.5193 U 0.5063715274941639 H 0.5127574097060731 | total 0.9 min

@@ -17,7 +17,7 @@ import yaml
 
 from common.dataset import make_loader
 from common.evaluate import build_metrics, save_run, val_mauroc_s
-from common.labels import NUM_LABELS
+from common.labels import NUM_LABELS, SEEN_IDX
 from common.losses import build_loss
 from common.model import build_model
 
@@ -47,7 +47,12 @@ def predict(model, loader, device, amp):
     ps, ys = [], []
     for x, y in loader:
         with torch.autocast(device.type, enabled=amp):
-            ps.append(torch.sigmoid(model(x.to(device, non_blocking=True)).float()).cpu())
+            scores = torch.sigmoid(model(x.to(device, non_blocking=True)).float()).cpu()
+            if scores.shape[1] == len(SEEN_IDX):
+                aligned = torch.full((len(scores), NUM_LABELS), float("nan"))
+                aligned[:, SEEN_IDX] = scores
+                scores = aligned
+            ps.append(scores)
         ys.append(y)
     return torch.cat(ys).numpy(), torch.cat(ps).numpy()
 
@@ -70,10 +75,13 @@ def main(cfg, out_root, ckpt_dir):
     log(f"{cfg['run_id']} | device {device} amp {amp} | train {len(train_dl.dataset)} val {len(val_dl.dataset)} "
         f"test {len(test_dl.dataset)}")
 
-    class_emb = None if cfg["model"] == "supervised" else torch.load(ROOT / "embeddings" / f"class_emb_{cfg['text']}.pt")
+    image_only = cfg["model"] == "image_only_seen"
+    class_emb = torch.load(ROOT / "embeddings" / f"class_emb_{cfg['text']}.pt") if cfg["model"] == "zsl" else None
     model = build_model(cfg, class_emb).to(device)
     # supervised (E08) memakai 14 label; ZSL hanya seen (inductive)
     loss_fn = build_loss(cfg["loss"], idx=range(NUM_LABELS)) if cfg["model"] == "supervised" else build_loss(cfg["loss"])
+    if image_only:
+        loss_fn = build_loss(cfg["loss"], idx=range(len(SEEN_IDX)))
     opt = torch.optim.AdamW(model.parameters(), lr=float(cfg["lr"]), weight_decay=float(cfg["weight_decay"]))
     sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="max", factor=cfg["lr_factor"], patience=cfg["lr_patience"])
     scaler = torch.amp.GradScaler(enabled=amp)
@@ -84,8 +92,10 @@ def main(cfg, out_root, ckpt_dir):
     for epoch in range(1, cfg["epochs"] + 1):
         model.train()
         t0, total, n = time.time(), 0.0, 0
-        for x, y in train_dl:
+        for batch, (x, y) in enumerate(train_dl, 1):
             x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
+            if image_only:
+                y = y[:, SEEN_IDX]
             with torch.autocast(device.type, enabled=amp):
                 loss = loss_fn(model(x), y)
             opt.zero_grad(set_to_none=True)
@@ -93,6 +103,9 @@ def main(cfg, out_root, ckpt_dir):
             scaler.step(opt)
             scaler.update()
             total, n = total + loss.item() * len(x), n + len(x)
+            if batch % 100 == 0 or batch == len(train_dl):
+                log(f"epoch {epoch} | batch {batch}/{len(train_dl)} | loss {total / n:.4f} | "
+                    f"{(time.time() - t0) / 60:.2f} min")
         y_val, s_val = predict(model, val_dl, device, amp)
         score = val_mauroc_s(y_val, s_val)
         sched.step(score)
@@ -111,10 +124,11 @@ def main(cfg, out_root, ckpt_dir):
     model.load_state_dict(torch.load(ckpt, map_location=device))
     y_val, s_val = predict(model, val_dl, device, amp)
     y_test, s_test = predict(model, test_dl, device, amp)  # test sekali, dari checkpoint terbaik
-    m = build_metrics(cfg["run_id"], y_val, s_val, y_test, s_test, best_epoch, train_min, cfg["n_boot"])
+    m = build_metrics(cfg["run_id"], y_val, s_val, y_test, s_test, best_epoch, train_min, cfg["n_boot"],
+                      seen_only=image_only)
     t = m["test"]
     log(f"best epoch {best_epoch} | val S {m['val']['mAUROC_S']:.4f} | test S {t['mAUROC_S']:.4f} "
-        f"U {t['mAUROC_U']:.4f} H {t['H']:.4f} | total {(time.time() - t_start) / 60:.1f} min")
+        f"U {t['mAUROC_U']} H {t['H']} | total {(time.time() - t_start) / 60:.1f} min")
     save_run(Path(out_root) / cfg["run_id"], yaml.safe_dump(cfg, sort_keys=False), m, s_val, s_test,
              "\n".join(lines) + "\n", str(ckpt.resolve()))
     return m

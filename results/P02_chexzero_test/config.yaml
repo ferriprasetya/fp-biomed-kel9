@@ -1,0 +1,35 @@
+run_id: P02_chexzero_test
+experiment: P02
+model: chexzero
+backbone: ViT-B/32
+protocol: VLP Zero-Shot Transfer (MIMIC-CXR pretrained)
+checkpoint: best_128_0.0002_original_15000_0.859.pt
+checkpoint_sha256: 620ee11d836f65104cd77c3764fd11ee787d709b0873ea58ca1acbf89c40c50c
+text: T1 positive/negative prompts
+labels:
+- Atelectasis
+- Cardiomegaly
+- Effusion
+- Infiltration
+- Mass
+- Nodule
+- Pneumonia
+- Pneumothorax
+- Consolidation
+- Edema
+- Emphysema
+- Fibrosis
+- Pleural_Thickening
+- Hernia
+test_split: test
+n_test: 25596
+resize: 224
+mean: 101.48761
+std: 83.43944
+aggregation: positive probability from unscaled pairwise cosine softmax
+batch_size: 64
+num_workers: 2
+image_dir: C:\Users\asuss\Downloads\archive\images-224\images-224
+n_boot: 1000
+bootstrap_seed: 42
+device: cuda

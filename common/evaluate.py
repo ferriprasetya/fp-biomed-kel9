@@ -80,9 +80,25 @@ def val_mauroc_s(y, s):
     return float(np.nanmean(per_label(roc_auc_score, y[:, SEEN_IDX], s[:, SEEN_IDX])))
 
 
-def build_metrics(run_id, y_val, s_val, y_test, s_test, best_epoch=None, train_time_min=0.0, n_boot=N_BOOT):
+def seen_only_metrics(y, s, n_boot=N_BOOT):
+    auc = per_label(roc_auc_score, y[:, SEEN_IDX], s[:, SEEN_IDX])
+    rng = np.random.default_rng(42)
+    samples = [val_mauroc_s(y[i], s[i]) for i in
+               (rng.integers(0, len(y), len(y)) for _ in range(n_boot))]
+    return {"auroc": {label: float(auc[SEEN_IDX.index(c)]) if c in SEEN_IDX else None
+                      for c, label in enumerate(LABELS)},
+            "mAUROC_S": float(np.nanmean(auc)), "mAUROC_S_ci": np.nanpercentile(samples, [2.5, 97.5]).tolist(),
+            "mAUROC_U": None, "H": None, "mAUROC_U_ci": [None, None], "H_ci": [None, None],
+            "zsl_mAUROC_U": None, "mAP": None,
+            "gzsl_at_k": {f"k{k}": dict.fromkeys(("P", "R", "F1")) for k in (2, 3)},
+            "gzsl_at_k_findings": {f"k{k}": dict.fromkeys(("P", "R", "F1")) for k in (2, 3)}}
+
+
+def build_metrics(run_id, y_val, s_val, y_test, s_test, best_epoch=None, train_time_min=0.0, n_boot=N_BOOT,
+                  seen_only=False):
     return {"run_id": run_id, "best_epoch": best_epoch, "val": {"mAUROC_S": val_mauroc_s(y_val, s_val)},
-            "test": test_metrics(y_test, s_test, n_boot), "train_time_min": round(float(train_time_min), 2)}
+            "test": (seen_only_metrics if seen_only else test_metrics)(y_test, s_test, n_boot),
+            "train_time_min": round(float(train_time_min), 2)}
 
 
 def save_run(out_dir, config_text, metrics, s_val, s_test, log_text, checkpoint_link):

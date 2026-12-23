@@ -1,0 +1,1 @@
+P02_chexzero_test | cuda | 25596 images | 0.81 min | mAUROC_S=0.71261 mAUROC_U=0.61889 H=0.66245
