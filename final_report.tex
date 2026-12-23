@@ -104,11 +104,11 @@ We do not claim a new model or state-of-the-art performance; all code, configura
 \section{Related Work}
 %=====================================================================
 
-\textbf{ZSL and GZSL on CXR.} Lampert et al.~\cite{lampert2009} formalized ZSL with semantic attributes as the bridge between classes. We follow the inductive principle that no unseen-class information is used for training or model selection. Soysal et al.~\cite{soysal2023} predicted 1,258 binary DBpedia attributes with ResNet50 and reported 23.25\% exact-match precision. Hayat et al.~\cite{hayat2021} projected DenseNet-121 features and BioBERT label-name embeddings into a joint latent space trained with ranking, alignment, and inter-class consistency losses, reporting seen/unseen/harmonic AUROC of 0.79/0.66/0.72 on the 10/4 seen/unseen division that we also adopt. Mahapatra et al.~\cite{mahapatra2025} reported 85--88\% per-class accuracy with generative GZSL based on feature disentanglement, but with a 7/7 division, a transductive setting, and a backbone fine-tuned on CheXpert.
+\textbf{Label-only ZSL and GZSL on CXR.} Semantic attributes connect seen and unseen classes in inductive ZSL~\cite{lampert2009}. Chest radiograph studies implement this principle at different levels of supervision. Soysal et al.~\cite{soysal2023} predict 1,258 binary DBpedia attributes with ResNet-50 and report 23.25\% exact-match precision on an image-level random split, where individual diseases can appear during training and unseen classes are label combinations. Hayat et al.~\cite{hayat2021} instead define unseen classes at the disease level and align DenseNet-121 features with BioBERT label-name embeddings through ranking, alignment, and inter-class consistency losses. Their 10-seen/4-unseen division yields S/U/H AUROC of 0.79/0.66/0.72 on a random split. Mahapatra et al.~\cite{mahapatra2025} extend multi-label GZSL through generative feature disentanglement and report 85--88\% per-class accuracy across 7-seen/7-unseen combinations. Their transductive training includes unlabeled unseen images, and their ResNet-101 backbone undergoes fine-tuning on CheXpert before NIH evaluation. We adopt disease-level unseen classes, patient-separated splits, and seen-only validation to identify the effects of text representations and fusion under a fixed inductive protocol.
 
-\textbf{Vision-language CXR models.} CheXzero~\cite{tiu2022} trains a contrastive model on 377k MIMIC-CXR image--report pairs (mean AUC 0.889 on CheXpert). KAD~\cite{zhang2023} injects UMLS knowledge into a PubMedBERT-based text encoder (zero-shot ChestX-ray14 mean AUC 0.789). Xplainer~\cite{pellegrini2023} classifies through ChatGPT-generated, radiologist-filtered descriptions of radiological observations (zero-shot ChestX-ray14 mean AUROC 0.717); this ``classification by description'' idea is the closest to our T3. All of these models require pretraining on radiology reports, whereas we work in a \emph{label-only} setting.
+\textbf{Report-pretrained vision-language CXR models.} Contrastive image--report pretraining enables transfer to target CXR datasets with disease names or textual findings as queries. CheXzero~\cite{tiu2022} learns from 377,110 MIMIC-CXR image--report pairs and reports mean AUROC of 0.889 across five CheXpert competition diseases. It calculates disease scores from positive and negative prompts. KAD~\cite{zhang2023} integrates UMLS knowledge with a biomedical text encoder and a disease query network, which reaches a mean AUROC of 0.789 over 14 NIH labels at 224-pixel resolution. Its source training includes 13 of the 14 NIH diseases. Xplainer~\cite{pellegrini2023} uses report-pretrained BioViL and radiologist-filtered, ChatGPT-generated observations to classify diseases by description, which yields a mean AUROC of 0.717 on the official 14-label NIH test set. Xplainer provides the closest methodological motivation for T3, while CheXzero motivates a comparison based on positive and negative disease-name prompts. We evaluate both public vision-language models on the same NIH test images as our label-only model. The report-pretrained models provide transfer references with different source supervision and pretraining corpora.
 
-\textbf{Few-shot and supervised CXR.} MetaChest~\cite{montalvo2026} defines multi-label generalized few-shot learning on 479k CXRs and compares a linear head trained on a frozen backbone (BatchBased) with a prototypical network (ProtoNet-ML); BatchBased wins in almost all settings except 1-shot. It lists multimodal input as future work, which we test with text--prototype fusion. Its numbers are not directly comparable with ours, because MetaChest selects models using meta-validation unseen classes and pools AUROC per episode. Supervised 14-label models reach a mean AUC of about 0.82--0.83~\cite{xiao2023,ma2023,marikkar2023}; we do not use their pretrained weights because they have already seen our unseen labels or images. Table~\ref{tab:method_comp} summarizes how our protocol and experimental scope compare with these four CXR paradigms.
+\textbf{Few-shot and supervised CXR.} MetaChest~\cite{montalvo2026} defines multi-label generalized few-shot learning on 479k CXRs. Its BatchBased linear head outperforms ProtoNet-ML in almost all settings except 1-shot, and its proposed use of multimodal input motivates our text--prototype fusion experiment. MetaChest selects models using meta-validation unseen classes and pools AUROC per episode, which differs from our held-out patient-level evaluation. Supervised 14-label models reach a mean AUROC of about 0.82--0.83~\cite{xiao2023,ma2023,marikkar2023} with training access to the target diseases. Table~\ref{tab:method_comp} summarizes four CXR paradigms and their differences in supervision, protocol, and evaluation metrics. Our study addresses the role of clinical text sources and fusion within disease-level inductive GZSL when the NIH training data provide image labels alone.
 
 \begin{table*}[t]
 \caption{Method comparison across thoracic CXR classification paradigms and reference papers.}
@@ -125,8 +125,8 @@ Xiao et al.~\cite{xiao2023} (Med.\ MAE) & & ViT-B/16 (MAE 0.5M CXR) & \cmark & \
 Ma et al.~\cite{ma2023} (Ark-6) & & Swin-B (multi-ds 704k CXR) & \cmark & \xmark & \cmark & \namark & \xmark & CXR14 mAUC 0.831 (14 cls) \\
 Marikkar et al.~\cite{marikkar2023} (LT-ViT) & & ViT-S + label tokens & \cmark & \xmark & \pmark & \namark & \xmark & CXR14 mAUC 0.820 (14 cls) \\
 \midrule
-Tiu et al.~\cite{tiu2022} (CheXzero) & \multirow{3}{*}{\rotatebox[origin=c]{90}{VLM}} & ViT-B/32 + CLIP (MIMIC) & \xmark & \cmark & \pmark & \xmark & \xmark & CheXpert mAUC 0.889 (no CXR14) \\
-Zhang et al.~\cite{zhang2023} (KAD) & & ResNet-50 + UMLS-PubMedBERT & \xmark & \cmark & \cmark & \pmark & \xmark & CXR14 ZS mAUC 0.789 (13S/1U) \\
+Tiu et al.~\cite{tiu2022} (CheXzero) & \multirow{3}{*}{\rotatebox[origin=c]{90}{VLM}} & ViT-B/32 + CLIP (MIMIC) & \xmark & \cmark & \pmark & \xmark & \xmark & CheXpert mAUC 0.889 (5 cls) \\
+Zhang et al.~\cite{zhang2023} (KAD) & & ResNet-50 + UMLS-PubMedBERT & \xmark & \pmark & \cmark & \pmark & \xmark & CXR14 ZS mAUC 0.789 (14 cls) \\
 Pellegrini et al.~\cite{pellegrini2023} (Xplainer) & & BioViL + ChatGPT obs. & \xmark & \cmark & \cmark & \pmark & \pmark & CXR14 ZS mAUC 0.717 (14 cls) \\
 \midrule
 Montalvo-Lezama~\cite{montalvo2026} (MetaChest) & \rotatebox[origin=c]{90}{FS} & MobileNetV3 / DN-121 ($k$-shot) & \cmark & \pmark & \xmark & \xmark & \xmark & 4-ds HM 0.853 (30-shot, 5-way) \\
@@ -423,28 +423,55 @@ Table~\ref{tab:paired} summarizes the paired bootstrap results. \textbf{RQ1: und
 Fig.~\ref{fig:perdisease} shows that the mean U hides trade-offs between diseases. Each text source wins on a different disease: T1 on Edema (0.670--0.694 with BCE) and Fibrosis (0.639 with ASL), T2 with ASL on Emphysema (0.689), and T3 on Pneumonia (0.657--0.659). Switching from T1 to T3 (with ASL) raises Pneumonia by $+$0.114 [0.090, 0.138] but lowers Fibrosis by $-$0.259 [$-$0.294, $-$0.227]. E02 is the only ZSL run with all four unseen AUROCs above 0.54. Several unseen AUROCs lie below chance with the whole CI below 0.5 (Edema on E04, 0.485; Fibrosis on E05, E06, and E07, as low as 0.380 on E06), meaning that the scores for that class tend to be inverted. The ZSL-only metric (Table~\ref{tab:main}) shows the same problem: T3 runs fall below chance (0.454 and 0.467) despite a relatively high GZSL U, indicating that T3 tends to swap the ranking among the unseen classes. Seen classes are stable across configurations except for the rare Hernia, which is below 0.5 for all BCE ZSL runs and E06 but 0.80--0.86 for E02 and E04.
 
 \subsection{Comparison with prior work}
-Table~\ref{tab:hayat} places our results next to Hayat et al.~\cite{hayat2021}. Under the paper protocol, seen performance is reproduced but unseen performance falls short of the published 0.66 (0.643 with released weights in B1a; 0.619 after re-training in B1b), plausibly reflecting the 10,505 vs.\ 10,510 test CSV discrepancy, preprocessing differences, or training seed. On the same full patient-level test set as ours, the Hayat code (B2) obtains nearly the same U as E02 (0.621 [0.611--0.631] vs.\ 0.621 [0.612--0.632]) with lower S and H. However, this comparison is strictly descriptive and cannot isolate method from protocol, because B2 differs from E02 across five simultaneous variables: (1) training composition (28,448 of 73,901 images retained, excluding No Finding), (2) batch size (16 vs.\ 64), (3) training budget (checkpoint selected at epoch 30 vs.\ max 10), (4) LR scheduler validation subset (findings-only), and (5) text encoder (BioBERT vs.\ PubMedBERT). No paired bootstrap is available for B2.
+Table~\ref{tab:hayat} reports the Hayat et al.~\cite{hayat2021} reproduction and the two report-pretrained transfer references. Under the original random-split protocol, B1a and B1b reproduce the published seen AUROC of 0.79 to within 0.007 and 0.001, respectively. Their unseen AUROC values of 0.643 and 0.619 fall below the published 0.66. The test CSV discrepancy (10,505 versus 10,510 samples), preprocessing differences, and training seed may contribute to this gap. On our patient-level test split, B2 achieves U of 0.621 [0.611--0.631] and E02 seed 42 achieves U of 0.621 [0.612--0.632]. E02 has higher S and H by 0.027 and 0.011, respectively. The comparison remains descriptive because the training protocols also differ in five factors. B2 retains 28,448 of 73,901 training images after removing No Finding, uses batch size 16 versus 64, selects the checkpoint at epoch 30 versus a maximum of 10 epochs, uses a findings-only validation subset for the learning-rate scheduler, and uses BioBERT versus PubMedBERT. A paired bootstrap for B2 is unavailable.
 
 \begin{table}[t]
-\caption{Descriptive comparison with Hayat et al.~\cite{hayat2021}. Rows above the rule share the paper protocol; rows below share our patient-level test split (training protocols still differ).}
+\caption{AUROC-based comparison with Hayat et al.~\cite{hayat2021} and report-pretrained vision-language references. The first three rows use Hayat's random-split protocol. The remaining rows use our 25,596-image patient-level test split. S, U, and H follow our ten-seen/four-unseen grouping for the latter rows. Brackets denote 95\% test-image bootstrap confidence intervals for U.}
 \label{tab:hayat}
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}llccc@{}}
 \toprule
-Method & Protocol (best ep.) & S & U [95\% CI] & H\\
+Method & Protocol & S & U [95\% CI] & H\\
 \midrule
-Hayat et al. (paper) & random split & 0.79 & 0.66 & 0.72\\
-B1a: released weights & random split & 0.783 & 0.643 & 0.706\\
-B1b: re-trained & random split & 0.789 & 0.619 & 0.694\\
+Hayat et al. (paper) & Random & 0.79 & 0.66 & 0.72\\
+B1a: released & Random & 0.783 & 0.643 & 0.706\\
+B1b: re-trained & Random & 0.789 & 0.619 & 0.694\\
 \midrule
-B2: Hayat code$^{*}$ & patient test (ep.\ 30) & 0.760 & 0.621 [0.611--0.631] & 0.683\\
-E02 (ours) & patient test (ep.\ 8) & 0.787 & 0.621 [0.612--0.632] & 0.694\\
+B2: Hayat code$^{*}$ & Patient test & 0.760 & 0.621 [0.611--0.631] & 0.683\\
+E02 (seed 42) & Patient test & 0.787 & 0.621 [0.612--0.632] & 0.694\\
+P01: BioViL$^{\dagger}$ & VLP transfer & 0.642 & 0.634 [0.625--0.644] & 0.638\\
+P02: CheXzero$^{\dagger}$ & VLP transfer & 0.713 & 0.619 [0.610--0.629] & 0.662\\
 \bottomrule
-\multicolumn{5}{@{}p{0.96\columnwidth}@{}}{\scriptsize $^{*}$Trained without No Finding (28,448 images), batch size 16, findings-only scheduler val subset, BioBERT.}
+\multicolumn{5}{@{}p{0.96\columnwidth}@{}}{\scriptsize $^{*}$B2 excludes No Finding (28,448 training images), uses batch size 16, a findings-only scheduler validation subset, and BioBERT. $^{\dagger}$MIMIC-CXR pretraining, direct inference without NIH fine-tuning. The S/U grouping for P01 and P02 follows our NIH protocol for descriptive comparison.}\\
 \end{tabular}
 \end{table}
+
+P01 evaluates BioViL with our validated T3 observation prompts and T1 disease names, following the classification-by-description approach of Xplainer~\cite{pellegrini2023}. P02 evaluates a single released CheXzero checkpoint with positive and negative T1 disease-name prompts~\cite{tiu2022}. Both models process the same 25,596 NIH test images as E02 without NIH training or validation-based model selection. P01 reaches unseen AUROC of 0.634, which exceeds E02 seed 42 by 0.012, and P02 reaches 0.619. The seen AUROC values for P01 and P02 are 0.642 and 0.713, respectively, relative to 0.787 for E02. The resulting H values are 0.638 and 0.662, relative to 0.694 for E02. The 95\% bootstrap intervals in Table~\ref{tab:hayat} quantify test-image sampling uncertainty for each fixed run. Differences among these models remain descriptive. Their pretraining corpora, source supervision, and prompting procedures differ, and their source training can include diseases that our NIH protocol defines as unseen. P01 also adapts the observation prompts to the T3 texts in this study, while P02 uses one checkpoint from the published CheXzero family.
+
+\begin{table*}[t]
+\caption{Published external results and protocol differences. All metrics retain the source papers' definitions and evaluation scope.}
+\label{tab:prior_papers}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.20\textwidth}p{0.27\textwidth}p{0.26\textwidth}p{0.21\textwidth}@{}}
+\toprule
+Study & Training or pretraining & Evaluation protocol & Published result\\
+\midrule
+Soysal et al.~\cite{soysal2023} & NIH labels and DBpedia attributes & NIH, random image split, unseen label combinations & Exact-match precision 23.25\%\\
+Hayat et al.~\cite{hayat2021} & NIH seen labels and BioBERT & NIH, random split, 10 seen/4 unseen diseases & AUROC S/U/H 0.79/0.66/0.72\\
+Mahapatra et al.~\cite{mahapatra2025} & CheXpert fine-tuning, generative GZSL with unlabeled unseen images & NIH, patient-level 70/10/20 split, 25 combinations of 7 seen/7 unseen & Per-class accuracy S/U/H 88.3/87.2/87.7\% (MedCLIP-Joint)\\
+Tiu et al.~\cite{tiu2022} (CheXzero) & MIMIC-CXR image--report pretraining & CheXpert test, 5 competition diseases, ensemble of 10 checkpoints & Mean AUROC 0.889\\
+Pellegrini et al.~\cite{pellegrini2023} (Xplainer) & MIMIC-CXR BioViL and curated observation prompts & Official NIH test, 25,596 images, 14 diseases & Mean AUROC 0.717\\
+Zhang et al.~\cite{zhang2023} (KAD) & MIMIC-CXR pretraining and UMLS knowledge & Official NIH test, 14 diseases, 13 represented in source disease queries & Mean AUROC 0.789 (ResNet-50, 224 pixels)\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:prior_papers} extends the comparison to published results across related paradigms. Soysal et al.~\cite{soysal2023} evaluate label-combination precision, whereas Mahapatra et al.~\cite{mahapatra2025} report per-class accuracy for a transductive 7/7 disease split. Their metric definitions and training access prevent a numerical comparison with our disease-level AUROC. CheXzero's published result concerns five CheXpert diseases, while Xplainer and KAD report mean AUROC across all 14 NIH labels. KAD's 0.789 and Xplainer's 0.717 describe their original report-pretrained models. The transfer evaluations of P01 and P02 therefore provide empirical comparisons on our held-out patient-level test set under documented prompts and checkpoint choices. The literature values provide context for alternative supervision and evaluation settings.
+
 
 \subsection{Few-shot comparison}
 Fig.~\ref{fig:fewshot} shows the unseen AUROC of the few-shot setting (not ZSL) against the number of support images $k$; seen AUROC is identical to E04 (0.780) because the backbone is frozen. Across 20 episodes, the linear head (N01b) already matches E02 at $k=1$ (mean 0.615, 2.5--97.5 percentiles [0.505, 0.697]) and clearly exceeds it from $k=5$ (0.693 [0.651, 0.737]) and $k=10$ (mean 0.718 [0.681, 0.744]). On the single representative median episode at $k=10$ (episode 14, U 0.720), N01b improves over its own backbone E04 (0.562) by $\Delta$U $=+$0.159 [0.145, 0.172]—a single-episode test-image bootstrap that does not capture cross-episode support-set variance—and exceeds the selected E02 (0.621) by $+$0.099 ($+$0.097 by 20-episode mean). At $k=50$ (mean 0.750 [0.739, 0.759]), N01b closes about 75\% of the E04--E08 unseen gap and about 67\% of the E02--E08 unseen gap without re-training the backbone. In contrast, the prototype variants stay within 0.575--0.646 across all $k$ (at $k=10$: N01a mean 0.614 [0.553, 0.656], N01c mean 0.627 [0.566, 0.668]). On the median episode at $k=10$, N01c shows a borderline edge over N01a ($\Delta$U $=+$0.011 [0.005, 0.017]) and is slightly higher at every $k$, but fusion remains far below the linear head. Because N01c fuses with E04's \textbf{T2} embeddings (the weakest text source, where all four unseen classes collapse onto Atelectasis), these results may underestimate text--prototype fusion relative to T1/E02.
