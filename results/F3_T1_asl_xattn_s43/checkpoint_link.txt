@@ -1,0 +1,1 @@
+/content/drive/MyDrive/fp-zsl-cxr/ckpt/F3_T1_asl_xattn_s43/best.pt
