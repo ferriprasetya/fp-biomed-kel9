@@ -1,0 +1,1 @@
+/kaggle/working/checkpoints/F1_T1_asl_bilinear_s43/best.pt

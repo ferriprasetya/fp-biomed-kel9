@@ -1,0 +1,1 @@
+/kaggle/working/checkpoints/E02_T1_asl_densenet121_s44/best.pt

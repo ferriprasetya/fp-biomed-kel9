@@ -1,0 +1,120 @@
+E02_T1_asl_densenet121_s44 | device cuda amp True | train 73901 val 7904 test 25596
+epoch 1 | batch 100/1155 | loss 0.0544 | 1.07 min
+epoch 1 | batch 200/1155 | loss 0.0530 | 1.44 min
+epoch 1 | batch 300/1155 | loss 0.0521 | 1.82 min
+epoch 1 | batch 400/1155 | loss 0.0517 | 2.19 min
+epoch 1 | batch 500/1155 | loss 0.0510 | 2.57 min
+epoch 1 | batch 600/1155 | loss 0.0507 | 2.95 min
+epoch 1 | batch 700/1155 | loss 0.0503 | 3.33 min
+epoch 1 | batch 800/1155 | loss 0.0499 | 3.71 min
+epoch 1 | batch 900/1155 | loss 0.0496 | 4.09 min
+epoch 1 | batch 1000/1155 | loss 0.0493 | 4.47 min
+epoch 1 | batch 1100/1155 | loss 0.0492 | 4.85 min
+epoch 1 | batch 1155/1155 | loss 0.0491 | 5.05 min
+epoch 1 | loss 0.0491 | val mAUROC_S 0.7816 | lr 1.0e-04 | 5.94 min
+epoch 2 | batch 100/1155 | loss 0.0460 | 1.10 min
+epoch 2 | batch 200/1155 | loss 0.0465 | 1.47 min
+epoch 2 | batch 300/1155 | loss 0.0468 | 1.84 min
+epoch 2 | batch 400/1155 | loss 0.0465 | 2.21 min
+epoch 2 | batch 500/1155 | loss 0.0465 | 2.59 min
+epoch 2 | batch 600/1155 | loss 0.0466 | 2.96 min
+epoch 2 | batch 700/1155 | loss 0.0465 | 3.34 min
+epoch 2 | batch 800/1155 | loss 0.0465 | 3.71 min
+epoch 2 | batch 900/1155 | loss 0.0464 | 4.09 min
+epoch 2 | batch 1000/1155 | loss 0.0464 | 4.48 min
+epoch 2 | batch 1100/1155 | loss 0.0464 | 4.86 min
+epoch 2 | batch 1155/1155 | loss 0.0465 | 5.06 min
+epoch 2 | loss 0.0465 | val mAUROC_S 0.8044 | lr 1.0e-04 | 6.00 min
+epoch 3 | batch 100/1155 | loss 0.0464 | 1.12 min
+epoch 3 | batch 200/1155 | loss 0.0460 | 1.49 min
+epoch 3 | batch 300/1155 | loss 0.0461 | 1.87 min
+epoch 3 | batch 400/1155 | loss 0.0461 | 2.24 min
+epoch 3 | batch 500/1155 | loss 0.0459 | 2.62 min
+epoch 3 | batch 600/1155 | loss 0.0458 | 3.00 min
+epoch 3 | batch 700/1155 | loss 0.0455 | 3.37 min
+epoch 3 | batch 800/1155 | loss 0.0455 | 3.75 min
+epoch 3 | batch 900/1155 | loss 0.0454 | 4.12 min
+epoch 3 | batch 1000/1155 | loss 0.0455 | 4.50 min
+epoch 3 | batch 1100/1155 | loss 0.0455 | 4.87 min
+epoch 3 | batch 1155/1155 | loss 0.0454 | 5.08 min
+epoch 3 | loss 0.0454 | val mAUROC_S 0.8103 | lr 1.0e-04 | 6.00 min
+epoch 4 | batch 100/1155 | loss 0.0443 | 1.09 min
+epoch 4 | batch 200/1155 | loss 0.0444 | 1.46 min
+epoch 4 | batch 300/1155 | loss 0.0441 | 1.83 min
+epoch 4 | batch 400/1155 | loss 0.0442 | 2.21 min
+epoch 4 | batch 500/1155 | loss 0.0442 | 2.58 min
+epoch 4 | batch 600/1155 | loss 0.0443 | 2.96 min
+epoch 4 | batch 700/1155 | loss 0.0446 | 3.33 min
+epoch 4 | batch 800/1155 | loss 0.0446 | 3.71 min
+epoch 4 | batch 900/1155 | loss 0.0448 | 4.08 min
+epoch 4 | batch 1000/1155 | loss 0.0446 | 4.46 min
+epoch 4 | batch 1100/1155 | loss 0.0447 | 4.83 min
+epoch 4 | batch 1155/1155 | loss 0.0446 | 5.04 min
+epoch 4 | loss 0.0446 | val mAUROC_S 0.8212 | lr 1.0e-04 | 6.00 min
+epoch 5 | batch 100/1155 | loss 0.0449 | 1.09 min
+epoch 5 | batch 200/1155 | loss 0.0439 | 1.46 min
+epoch 5 | batch 300/1155 | loss 0.0434 | 1.83 min
+epoch 5 | batch 400/1155 | loss 0.0435 | 2.21 min
+epoch 5 | batch 500/1155 | loss 0.0436 | 2.59 min
+epoch 5 | batch 600/1155 | loss 0.0436 | 2.96 min
+epoch 5 | batch 700/1155 | loss 0.0438 | 3.34 min
+epoch 5 | batch 800/1155 | loss 0.0438 | 3.71 min
+epoch 5 | batch 900/1155 | loss 0.0438 | 4.08 min
+epoch 5 | batch 1000/1155 | loss 0.0438 | 4.46 min
+epoch 5 | batch 1100/1155 | loss 0.0438 | 4.84 min
+epoch 5 | batch 1155/1155 | loss 0.0438 | 5.04 min
+epoch 5 | loss 0.0438 | val mAUROC_S 0.8252 | lr 1.0e-04 | 5.95 min
+epoch 6 | batch 100/1155 | loss 0.0420 | 1.08 min
+epoch 6 | batch 200/1155 | loss 0.0421 | 1.46 min
+epoch 6 | batch 300/1155 | loss 0.0427 | 1.83 min
+epoch 6 | batch 400/1155 | loss 0.0428 | 2.20 min
+epoch 6 | batch 500/1155 | loss 0.0426 | 2.57 min
+epoch 6 | batch 600/1155 | loss 0.0426 | 2.95 min
+epoch 6 | batch 700/1155 | loss 0.0426 | 3.32 min
+epoch 6 | batch 800/1155 | loss 0.0427 | 3.70 min
+epoch 6 | batch 900/1155 | loss 0.0428 | 4.07 min
+epoch 6 | batch 1000/1155 | loss 0.0429 | 4.45 min
+epoch 6 | batch 1100/1155 | loss 0.0431 | 4.83 min
+epoch 6 | batch 1155/1155 | loss 0.0430 | 5.03 min
+epoch 6 | loss 0.0430 | val mAUROC_S 0.8299 | lr 1.0e-04 | 5.99 min
+epoch 7 | batch 100/1155 | loss 0.0417 | 1.10 min
+epoch 7 | batch 200/1155 | loss 0.0422 | 1.47 min
+epoch 7 | batch 300/1155 | loss 0.0420 | 1.85 min
+epoch 7 | batch 400/1155 | loss 0.0420 | 2.22 min
+epoch 7 | batch 500/1155 | loss 0.0421 | 2.60 min
+epoch 7 | batch 600/1155 | loss 0.0421 | 2.98 min
+epoch 7 | batch 700/1155 | loss 0.0420 | 3.36 min
+epoch 7 | batch 800/1155 | loss 0.0420 | 3.73 min
+epoch 7 | batch 900/1155 | loss 0.0420 | 4.11 min
+epoch 7 | batch 1000/1155 | loss 0.0421 | 4.48 min
+epoch 7 | batch 1100/1155 | loss 0.0421 | 4.85 min
+epoch 7 | batch 1155/1155 | loss 0.0420 | 5.06 min
+epoch 7 | loss 0.0420 | val mAUROC_S 0.8347 | lr 1.0e-04 | 5.98 min
+epoch 8 | batch 100/1155 | loss 0.0402 | 1.31 min
+epoch 8 | batch 200/1155 | loss 0.0410 | 1.84 min
+epoch 8 | batch 300/1155 | loss 0.0408 | 2.37 min
+epoch 8 | batch 400/1155 | loss 0.0407 | 2.90 min
+epoch 8 | batch 500/1155 | loss 0.0409 | 3.43 min
+epoch 8 | batch 600/1155 | loss 0.0407 | 3.90 min
+epoch 8 | batch 700/1155 | loss 0.0407 | 4.28 min
+epoch 8 | batch 800/1155 | loss 0.0409 | 4.65 min
+epoch 8 | batch 900/1155 | loss 0.0408 | 5.03 min
+epoch 8 | batch 1000/1155 | loss 0.0410 | 5.41 min
+epoch 8 | batch 1100/1155 | loss 0.0410 | 5.78 min
+epoch 8 | batch 1155/1155 | loss 0.0410 | 5.99 min
+epoch 8 | loss 0.0410 | val mAUROC_S 0.8292 | lr 1.0e-04 | 6.86 min
+epoch 9 | batch 100/1155 | loss 0.0382 | 1.12 min
+epoch 9 | batch 200/1155 | loss 0.0393 | 1.49 min
+epoch 9 | batch 300/1155 | loss 0.0393 | 1.86 min
+epoch 9 | batch 400/1155 | loss 0.0396 | 2.24 min
+epoch 9 | batch 500/1155 | loss 0.0398 | 2.61 min
+epoch 9 | batch 600/1155 | loss 0.0397 | 2.99 min
+epoch 9 | batch 700/1155 | loss 0.0395 | 3.36 min
+epoch 9 | batch 800/1155 | loss 0.0396 | 3.74 min
+epoch 9 | batch 900/1155 | loss 0.0396 | 4.11 min
+epoch 9 | batch 1000/1155 | loss 0.0397 | 4.49 min
+epoch 9 | batch 1100/1155 | loss 0.0397 | 4.86 min
+epoch 9 | batch 1155/1155 | loss 0.0397 | 5.07 min
+epoch 9 | loss 0.0397 | val mAUROC_S 0.8264 | lr 1.0e-05 | 5.96 min
+early stopping di epoch 9 (patience 2)
+best epoch 7 | val S 0.8347 | test S 0.7858 U 0.6267462815277302 H 0.6973030821263884 | total 57.9 min

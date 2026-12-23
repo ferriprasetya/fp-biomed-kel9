@@ -1,0 +1,1 @@
+D:\Kulyehh\Semester 5\KB\final-project\fp-biomed-kel9\checkpoints\E02_T1_asl_densenet121_s44\best.pt

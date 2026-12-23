@@ -69,6 +69,10 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X25 | E06 DenseNet-121 · T3 · ASL · seed 44 | Ferri | Revisi · 19 Des | done | 18 Des · [E06_T3_asl_densenet121_s44](experiments/E06_T3_asl_densenet121_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 | X26 | F3 · Spatial Cross-Attention · seed 42 | Ferri | Revisi · 20 Des | done | 23 Des · Colab L4 · [F3_T1_asl_xattn_s42](experiments/F3_T1_asl_xattn_s42/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 | X27 | F3 · Spatial Cross-Attention · seed 43 | Ferri | Revisi · 20 Des | done | 23 Des · Colab L4 · [F3_T1_asl_xattn_s43](experiments/F3_T1_asl_xattn_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X28 | E02 DenseNet-121 · T1 · ASL · seed 44 | Fathur | Revisi · 20 Des | done | 23 Des · [E02_T1_asl_densenet121_s44](experiments/E02_T1_asl_densenet121_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X29 | E02 DenseNet-121 · T1 · ASL · seed 43 | Fathur | Revisi · 20 Des | done | 23 Des · [E02_T1_asl_densenet121_s43](experiments/E02_T1_asl_densenet121_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X30 | F1 · Low-Rank Bilinear · seed 42 | Fathur | Revisi · 20 Des | done | 23 Des · [F1_T1_asl_bilinear_s42](experiments/F1_T1_asl_bilinear_s42/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X31 | F1 · Low-Rank Bilinear · seed 43 | Fathur | Revisi · 20 Des | done | 23 Des · [F1_T1_asl_bilinear_s43](experiments/F1_T1_asl_bilinear_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
