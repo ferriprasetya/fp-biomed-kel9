@@ -1,0 +1,67 @@
+{
+  "run_id": "I01_imgonly_asl_densenet121_s42",
+  "best_epoch": 5,
+  "val": {
+    "mAUROC_S": 0.8339664646806273
+  },
+  "test": {
+    "auroc": {
+      "Atelectasis": 0.7646630900692939,
+      "Cardiomegaly": 0.8887993595532949,
+      "Effusion": 0.8194705172335597,
+      "Infiltration": 0.6754441370055534,
+      "Mass": 0.8111771879896135,
+      "Nodule": 0.7383530021122242,
+      "Pneumonia": null,
+      "Pneumothorax": 0.8304391763825795,
+      "Consolidation": 0.7274833614306302,
+      "Edema": null,
+      "Emphysema": null,
+      "Fibrosis": null,
+      "Pleural_Thickening": 0.7637508153463397,
+      "Hernia": 0.9151019208153665
+    },
+    "mAUROC_S": 0.7934682567938455,
+    "mAUROC_S_ci": [
+      0.7884646955527826,
+      0.7981842095220881
+    ],
+    "mAUROC_U": null,
+    "H": null,
+    "mAUROC_U_ci": [
+      null,
+      null
+    ],
+    "H_ci": [
+      null,
+      null
+    ],
+    "zsl_mAUROC_U": null,
+    "mAP": null,
+    "gzsl_at_k": {
+      "k2": {
+        "P": null,
+        "R": null,
+        "F1": null
+      },
+      "k3": {
+        "P": null,
+        "R": null,
+        "F1": null
+      }
+    },
+    "gzsl_at_k_findings": {
+      "k2": {
+        "P": null,
+        "R": null,
+        "F1": null
+      },
+      "k3": {
+        "P": null,
+        "R": null,
+        "F1": null
+      }
+    }
+  },
+  "train_time_min": 103.71
+}
