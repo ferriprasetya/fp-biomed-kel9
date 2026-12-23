@@ -250,7 +250,7 @@ h_c=\big[v';\, t'_c;\, v'\odot t'_c;\, |v'-t'_c|\big]\in\mathbb{R}^{1024},\quad 
 
 \textbf{F3: Spatial cross-attention.} Inspired by query-based CXR models~\cite{zhang2023}, each class text embedding acts as a query attending over the $7\times 7$ spatial feature map $F_{\text{sp}}\in\mathbb{R}^{49\times 1024}$ so different diseases can focus on distinct lung regions ($d=256$, $H=4$ heads, dropout 0.2):
 \begin{equation}
-q_c=W_q t_c,\quad K=V=W_{kv}F_{\text{sp}},\quad a_c=\text{MHA}(q_c,K,V),
+q_c=W_q t_c,\quad K=W_k F_{\text{sp}},\quad V=W_v F_{\text{sp}},\quad a_c=\text{MHA}(q_c,K,V),
 \end{equation}
 with class logit $z_c=\cos(\hat{a}_c,\hat{q}_c)/\tau+b$, where $\hat{a}_c,\hat{q}_c$ are L2-normalized.
 

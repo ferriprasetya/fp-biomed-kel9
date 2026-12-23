@@ -6,4 +6,6 @@ backbone: densenet121
 text: T1
 loss: asl
 seed: 42
+kv_projection: separate
+
 
