@@ -65,6 +65,8 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X21 | F2 · MLP Fusion · seed 43 | Fayyazi | Revisi · 20 Des | done | 22 Des · [F2_T1_asl_mlp_s43](experiments/F2_T1_asl_mlp_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 | X22 | F2 · MLP Fusion · seed 44 | Fayyazi | Revisi · 20 Des | done | 22 Des · [F2_T1_asl_mlp_s44](experiments/F2_T1_asl_mlp_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 | X23 | P01 · Inferensi BioViL/Xplainer | Fayyazi | Revisi · 20 Des | done | 22 Des · [P01_biovil_xplainer_test](experiments/P01_biovil_xplainer_test/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X24 | E06 DenseNet-121 · T3 · ASL · seed 43 | Ferri | Revisi · 19 Des | done | 18 Des · [E06_T3_asl_densenet121_s43](experiments/E06_T3_asl_densenet121_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X25 | E06 DenseNet-121 · T3 · ASL · seed 44 | Ferri | Revisi · 19 Des | done | 18 Des · [E06_T3_asl_densenet121_s44](experiments/E06_T3_asl_densenet121_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |

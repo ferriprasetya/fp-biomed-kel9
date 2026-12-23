@@ -1,0 +1,9 @@
+run_id: F3_T1_asl_xattn_s43
+experiment: F3
+model: zsl
+fusion: cross_attn
+backbone: densenet121
+text: T1
+loss: asl
+seed: 43
+

@@ -60,7 +60,9 @@ def paired_bootstrap(y, s_a, s_b, metric="mAUROC_U", n_boot=N_BOOT, seed=42):
             "p_le_0": float(np.nanmean(d <= 0))}
 
 
-def test_metrics(y, s, n_boot=N_BOOT):
+def test_metrics(y, s, n_boot=N_BOOT, seen_only=False):
+    if seen_only:
+        return seen_only_metrics(y, s, n_boot)
     auc = per_label(roc_auc_score, y, s)
     S, U, H = core(y, s)
     ci = bootstrap_ci(y, s, n_boot)
@@ -97,7 +99,7 @@ def seen_only_metrics(y, s, n_boot=N_BOOT):
 def build_metrics(run_id, y_val, s_val, y_test, s_test, best_epoch=None, train_time_min=0.0, n_boot=N_BOOT,
                   seen_only=False):
     return {"run_id": run_id, "best_epoch": best_epoch, "val": {"mAUROC_S": val_mauroc_s(y_val, s_val)},
-            "test": (seen_only_metrics if seen_only else test_metrics)(y_test, s_test, n_boot),
+            "test": test_metrics(y_test, s_test, n_boot, seen_only=seen_only),
             "train_time_min": round(float(train_time_min), 2)}
 
 

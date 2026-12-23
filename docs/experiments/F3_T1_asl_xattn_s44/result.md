@@ -29,6 +29,6 @@ Interval kepercayaan 95% memakai 1.000 bootstrap resample citra test.
 |---:|---:|---:|---:|
 | 0.4626 | 0.6571 | 0.6023 | 0.6068 |
 
-Hasil ini mencakup seed 44. Agregasi tiga seed F3 memerlukan hasil seed 42 dan 43 dari Ferri.
+Hasil seed 44 ini menggunakan proyeksi K dan V terpisah (`kv_projection: separate`). Implementasi F3 tim pada config seed 42 dan 43 menggunakan satu proyeksi K/V bersama. Kedua varian memiliki jumlah parameter serta inisialisasi berbeda. Untuk menghitung rata-rata tiga seed pada arsitektur yang sama, diperlukan seed 44 dengan proyeksi bersama atau seed 42 dan 43 dengan proyeksi terpisah.
 
 [Metrik lengkap](../../../results/F3_T1_asl_xattn_s44/metrics.json).

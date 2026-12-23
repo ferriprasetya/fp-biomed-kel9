@@ -1,0 +1,9 @@
+run_id: F1_T1_asl_bilinear_s44
+experiment: F1
+model: zsl
+fusion: bilinear
+backbone: densenet121
+text: T1
+loss: asl
+seed: 44
+

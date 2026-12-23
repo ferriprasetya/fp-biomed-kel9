@@ -23,3 +23,4 @@ n_boot: 10
 run_id: SMOKE_F3_T1_asl_xattn_s44
 experiment: F3
 fusion: cross_attn
+kv_projection: separate
