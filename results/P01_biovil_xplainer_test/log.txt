@@ -1,0 +1,1 @@
+P01_biovil_xplainer_test | cuda | test 25596 | inference 26.20 min | mAUROC_S=0.64221 mAUROC_U=0.63369 H=0.63792

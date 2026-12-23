@@ -1,0 +1,8 @@
+run_id: F2_T1_asl_mlp_s44
+experiment: F2
+model: zsl
+fusion: mlp_fusion
+backbone: densenet121
+text: T1
+loss: asl
+seed: 44

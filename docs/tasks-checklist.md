@@ -59,6 +59,12 @@ Status task saja. Detail (isi, kriteria "selesai jika", alasan) ada di `docs/pla
 | X15 | B2 reproduksi Hayat dkk., split & pemilihan model kita | Fayyazi | 6 Des | done | Hasil terbaru: batch 16, val 7.904/test 25.596, test sekali; S/U/H 0,7597/0,6208/0,6833. Training tanpa No Finding (28.448); [result.md](experiments/B2_hayat_s42/result.md). | §10.1, §10.2 |
 | X16 | Studi literatur metode selain ZSL | Ferri | 6 Des | done | [09_n01_metode_selain_zsl.md](plan/09_n01_metode_selain_zsl.md): 4 paper direview (ref §17 no. 13–16); N01 = generalized few-shot (MetaChest) + fusi teks–prototipe, disepakati tim 6 Des (§16 v1.7) | §14 revisi |
 | X17 | N01 eksperimen selain ZSL | Ferri | 7 Des | done | `N01a_T2_proto_densenet121_s42` → [result.md](experiments/N01a_T2_proto_densenet121_s42/result.md), `N01b_T2_linear_densenet121_s42` → [result.md](experiments/N01b_T2_linear_densenet121_s42/result.md), `N01c_T2_fusion_densenet121_s42` → [result.md](experiments/N01c_T2_fusion_densenet121_s42/result.md); k = 10: U 0,620 / 0,720 / 0,631 (E04 ZSL 0,562), N01b terbaik di semua k; `scripts/fewshot.py`, keputusan implementasi §10 `09_n01`; Kaggle T4 25 menit (kernel `prasetyaferri/n01-fewshot-e04`) | §10.1 |
+| X18 | E04 DenseNet-121 · T2 · ASL · seed 43 | Fayyazi | Revisi · 19 Des | done | 22 Des · [E04_T2_asl_densenet121_s43](experiments/E04_T2_asl_densenet121_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X19 | E04 DenseNet-121 · T2 · ASL · seed 44 | Fayyazi | Revisi · 19 Des | done | 22 Des · [E04_T2_asl_densenet121_s44](experiments/E04_T2_asl_densenet121_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X20 | F2 · MLP Fusion · seed 42 | Fayyazi | Revisi · 19 Des | done | 22 Des · [F2_T1_asl_mlp_s42](experiments/F2_T1_asl_mlp_s42/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X21 | F2 · MLP Fusion · seed 43 | Fayyazi | Revisi · 20 Des | done | 22 Des · [F2_T1_asl_mlp_s43](experiments/F2_T1_asl_mlp_s43/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X22 | F2 · MLP Fusion · seed 44 | Fayyazi | Revisi · 20 Des | done | 22 Des · [F2_T1_asl_mlp_s44](experiments/F2_T1_asl_mlp_s44/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
+| X23 | P01 · Inferensi BioViL/Xplainer | Fayyazi | Revisi · 20 Des | done | 22 Des · [P01_biovil_xplainer_test](experiments/P01_biovil_xplainer_test/result.md) | [§3.1](plan/10_revisi_pasca_demo.md) |
 
 ## Analisis
 | ID | Task | Assignee | Fase/target | Status | Notes | Ref |
