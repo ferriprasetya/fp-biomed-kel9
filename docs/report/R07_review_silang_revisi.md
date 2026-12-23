@@ -167,7 +167,7 @@ Temuan di bawah sudah diterapkan ke `final_report.tex`. Pemilik bagian tetap per
 | D1, D2, D4–D8 | Diterapkan. Bab 6 kini membahas fusion, image-only, VLP, dan varians seed dengan angka 3 seed. |
 | D3 | Diterapkan sebagai analisis eksploratif: `scripts/textfree_baseline.py` → `results/A10_textfree/`. Tim boleh mencabutnya; bagian terkait: Section IV, `sec:textfree`, Bab 6, Abstract, Conclusion. |
 | A1, A2, C1–C3 | Diterapkan. Abstract ±250 kata. |
-| G1 | **Belum**: `references.bib` dan `figures/` masih tidak ada di repo, jadi PDF belum bisa dikompilasi dari repo. |
+| G1 | Selesai 24 Des: `references.bib` disusun ulang dari daftar pustaka PDF lama, `figures/` diambil dari PDF lama, dan PDF dikompilasi dengan Tectonic 0.17.0. Kalau Ferri punya berkas aslinya, pakai yang asli. |
 
 Koreksi terhadap bagian E: selisih E02 terhadap baseline tanpa teks sekarang dihitung pada seed yang sama
 (+0,067, +0,045, +0,082) dengan 1.000 resample, bukan E02 seed 42 terhadap ketiga seed I01.
