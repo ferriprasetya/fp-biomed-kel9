@@ -18,7 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from common.evaluate import core, val_mauroc_s  # noqa: E402
-from common.labels import LABELS  # noqa: E402
+from common.labels import LABELS, UNSEEN  # noqa: E402
 
 FILES = ["config.yaml", "metrics.json", "scores_val.npy", "scores_test.npy", "log.txt", "checkpoint_link.txt"]
 ENV_KEYS = {"image_dir", "num_workers"}  # beda mesin, tidak memengaruhi perbandingan
@@ -41,9 +41,9 @@ def read_labels(split, cache={}):
 
 def load_run(d, plan):
     """Return (baris tabel, daftar peringatan); ValueError/KeyError jika run tidak valid."""
-    # P01 hanya mengukur transfer pada test, tanpa pemilihan checkpoint lewat validasi.
-    p01 = d.name == "P01_biovil_xplainer_test"
-    required = (set(FILES) - {"scores_val.npy"}) | {"prompts.json"} if p01 else FILES
+    # P01/P02 hanya mengukur transfer pada test, tanpa pemilihan checkpoint lewat validasi.
+    vlp = d.name in ("P01_biovil_xplainer_test", "P02_chexzero_test")
+    required = (set(FILES) - {"scores_val.npy"}) | ({"prompts.json"} if d.name == "P01_biovil_xplainer_test" else set()) if vlp else FILES
     missing = [f for f in required if not (d / f).is_file()]
     if missing:
         raise ValueError(f"file hilang: {missing}")
@@ -54,25 +54,30 @@ def load_run(d, plan):
         raise ValueError(f"frac {cfg['frac']}, bukan run penuh")
 
     model, t, zsl = cfg.get("model"), m["test"], cfg.get("model") == "zsl"
-    if p01 and (model != "biovil" or cfg["experiment"] != "P01" or cfg["labels"] != LABELS):
+    seen_only = model == "image_only_seen"
+    if d.name == "P01_biovil_xplainer_test" and (model != "biovil" or cfg["experiment"] != "P01" or cfg["labels"] != LABELS):
         raise ValueError("config P01 tidak sesuai model atau urutan label")
-    row = {"run_id": d.name, "experiment": cfg["experiment"], "model": model, "text": cfg["text"] if zsl or p01 else None,
+    if d.name == "P02_chexzero_test" and (model != "chexzero" or cfg["experiment"] != "P02" or cfg["labels"] != LABELS):
+        raise ValueError("config P02 tidak sesuai model atau urutan label")
+    row = {"run_id": d.name, "experiment": cfg["experiment"], "model": model, "text": cfg["text"] if zsl or vlp else None,
            "loss": cfg.get("loss"), "backbone": cfg.get("backbone"), "center_emb": cfg["center_emb"] if zsl else None,
-           "seed": None if p01 else cfg["seed"], "val_split": None if p01 else cfg.get("val_split", "val"),
-           "best_epoch": None if p01 else m["best_epoch"], "train_time_min": None if p01 else m["train_time_min"],
-           "val_mAUROC_S": None if p01 else m["val"]["mAUROC_S"]}
+           "seed": None if vlp else cfg["seed"], "val_split": None if vlp else cfg.get("val_split", "val"),
+           "best_epoch": None if vlp else m["best_epoch"], "train_time_min": None if vlp else m["train_time_min"],
+           "val_mAUROC_S": None if vlp else m["val"]["mAUROC_S"]}
     for k in ["mAUROC_S", "mAUROC_U", "H"]:
         row[k], (row[f"{k}_ci_lo"], row[f"{k}_ci_hi"]) = t[k], t[f"{k}_ci"]
     row |= {"zsl_mAUROC_U": t["zsl_mAUROC_U"], "mAP": t["mAP"]}
     for group, prefix in [("gzsl_at_k", ""), ("gzsl_at_k_findings", "findings_")]:
         row |= {f"{prefix}{s}@{k}": t[group][f"k{k}"][s] for k in (2, 3) for s in ("P", "R", "F1")}
     row |= {f"AUROC_{label}": t["auroc"][label] for label in LABELS}
-    bad = [k for k, v in row.items() if isinstance(v, float) and not np.isfinite(v)]
+    allow_nan = ({"mAUROC_U", "mAUROC_U_ci_lo", "mAUROC_U_ci_hi", "H", "H_ci_lo", "H_ci_hi", "zsl_mAUROC_U"}
+                 | {f"AUROC_{label}" for label in UNSEEN}) if seen_only else set()
+    bad = [k for k, v in row.items() if k not in allow_nan and isinstance(v, float) and not np.isfinite(v)]
     if bad:
         raise ValueError(f"nilai bukan angka: {bad}")
 
     scores = {}
-    splits = [("test", "test")] if p01 else [("val", row["val_split"]), ("test", "test")]
+    splits = [("test", "test")] if vlp else [("val", row["val_split"]), ("test", "test")]
     for name, split in splits:
         y, s = read_labels(split), np.load(d / f"scores_{name}.npy")
         if s.shape != y.shape or not (np.isfinite(s).all() and s.min() >= 0 and s.max() <= 1):
@@ -80,15 +85,17 @@ def load_run(d, plan):
         scores[name] = y, s
     again = list(core(*scores["test"]))
     saved = [row["mAUROC_S"], row["mAUROC_U"], row["H"]]
-    if not p01:
+    if seen_only:
+        again, saved = [again[0]], [saved[0]]
+    if not vlp:
         again.append(val_mauroc_s(*scores["val"]))
         saved.append(row["val_mAUROC_S"])
     if not np.allclose(again, saved, atol=1e-4):
         raise ValueError(f"metrics.json {saved} tidak cocok dengan skor {again}")
 
     warn, want = [], plan.get(d.name)
-    if p01:
-        if "huggingface.co/microsoft/BiomedVLP-CXR-BERT-specialized" not in (d / "checkpoint_link.txt").read_text():
+    if vlp:
+        if d.name == "P01_biovil_xplainer_test" and "huggingface.co/microsoft/BiomedVLP-CXR-BERT-specialized" not in (d / "checkpoint_link.txt").read_text():
             warn.append("Periksa URL checkpoint BioViL")
         return row, warn
     if want is None:

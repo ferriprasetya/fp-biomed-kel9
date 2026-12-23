@@ -44,6 +44,37 @@ class ZSLModel(nn.Module):
         return v @ self.class_emb.T / self.tau + self.bias
 
 
+def extract_spatial_features(backbone, name, x):
+    """Feature map spasial sebelum global pooling: return [B, H*W, C]."""
+    if name == "densenet121":
+        feat = F.relu(backbone.features(x), inplace=True)
+    elif name == "resnet50":
+        feat = backbone.maxpool(backbone.relu(backbone.bn1(backbone.conv1(x))))
+        feat = backbone.layer4(backbone.layer3(backbone.layer2(backbone.layer1(feat))))
+    else:
+        raise ValueError(f"backbone tidak dikenal: {name}")
+    return feat.flatten(2).transpose(1, 2)
+
+
+class BilinearFusionModel(nn.Module):
+    """F1 (ADR-01): low-rank bilinear compatibility u_v^T u_t / sqrt(r) + b."""
+
+    def __init__(self, class_emb, backbone="densenet121", rank=256, dropout=0.2, pretrained=True):
+        super().__init__()
+        assert class_emb.shape == (NUM_LABELS, 768), class_emb.shape
+        self.backbone, dim = build_backbone(backbone, pretrained)
+        self.register_buffer("class_emb", F.normalize(class_emb.detach().float(), dim=-1))
+        self.image_proj = nn.Sequential(nn.Linear(dim, rank), nn.Dropout(dropout))
+        self.text_proj = nn.Sequential(nn.Linear(768, rank), nn.Dropout(dropout))
+        self.scale = rank ** -0.5
+        self.bias = nn.Parameter(torch.zeros(()))
+
+    def forward(self, x):
+        u_v = self.image_proj(self.backbone(x))
+        u_t = self.text_proj(self.class_emb)
+        return (u_v @ u_t.T) * self.scale + self.bias
+
+
 class MLPFusionModel(nn.Module):
     """F2 (ADR-01): satu MLP untuk semua pasangan citra dan teks kelas."""
 
@@ -66,6 +97,46 @@ class MLPFusionModel(nn.Module):
         return self.shared_mlp(pairs).squeeze(-1)
 
 
+class CrossAttentionFusionModel(nn.Module):
+    """F3 (ADR-01): spatial cross-attention (7x7 feature map sebagai K/V, teks kelas sebagai Q)."""
+
+    def __init__(self, class_emb, backbone="densenet121", d_model=256, num_heads=4, tau=0.07, dropout=0.2,
+                 pretrained=True):
+        super().__init__()
+        assert class_emb.shape == (NUM_LABELS, 768), class_emb.shape
+        self.backbone_name = backbone
+        self.backbone, dim = build_backbone(backbone, pretrained)
+        self.register_buffer("class_emb", F.normalize(class_emb.detach().float(), dim=-1))
+        self.query_proj = nn.Linear(768, d_model)
+        self.kv_proj = nn.Linear(dim, d_model)
+        self.attn = nn.MultiheadAttention(d_model, num_heads, dropout=dropout, batch_first=True)
+        self.tau = tau
+        self.bias = nn.Parameter(torch.zeros(()))
+
+    def forward(self, x):
+        kv = self.kv_proj(extract_spatial_features(self.backbone, self.backbone_name, x))
+        q = self.query_proj(self.class_emb).unsqueeze(0).expand(x.size(0), -1, -1)
+        a, _ = self.attn(q, kv, kv, need_weights=False)
+        cos = (F.normalize(a, dim=-1) * F.normalize(q, dim=-1)).sum(dim=-1)
+        return cos / self.tau + self.bias
+
+
+class ImageOnlySeenModel(nn.Module):
+    """I01 (ADR-02): baseline foto saja tanpa teks, linear head khusus 10 kelas seen."""
+
+    def __init__(self, backbone="densenet121", pretrained=True):
+        super().__init__()
+        self.backbone, dim = build_backbone(backbone, pretrained)
+        self.head = nn.Linear(dim, len(SEEN_IDX))
+        self.register_buffer("seen_idx", torch.tensor(SEEN_IDX, dtype=torch.long))
+
+    def forward(self, x):
+        seen_logits = self.head(self.backbone(x))
+        out = seen_logits.new_zeros((seen_logits.size(0), NUM_LABELS))
+        out[:, self.seen_idx] = seen_logits
+        return out
+
+
 class SupervisedModel(nn.Module):
     """Upper bound E08 (§7.4): linear head 14 output."""
 
@@ -81,9 +152,17 @@ class SupervisedModel(nn.Module):
 def build_model(cfg, class_emb=None, pretrained=True):
     if cfg["model"] == "supervised":
         return SupervisedModel(cfg["backbone"], pretrained)
+    if cfg["model"] == "image_only_seen":
+        return ImageOnlySeenModel(cfg["backbone"], pretrained)
     fusion = cfg.get("fusion", "cosine")
+    if fusion == "bilinear":
+        return BilinearFusionModel(class_emb, cfg["backbone"], cfg.get("rank", 256), cfg.get("dropout", 0.2),
+                                   pretrained)
     if fusion == "mlp_fusion":
         return MLPFusionModel(class_emb, cfg["backbone"], cfg.get("dropout", 0.2), pretrained)
+    if fusion == "cross_attn":
+        return CrossAttentionFusionModel(class_emb, cfg["backbone"], cfg.get("d_model", 256), cfg.get("num_heads", 4),
+                                         cfg.get("tau", 0.07), cfg.get("dropout", 0.2), pretrained)
     if fusion != "cosine":
         raise ValueError(f"fusion tidak dikenal: {fusion}")
     return ZSLModel(class_emb, cfg["backbone"], cfg.get("tau", 0.07), cfg.get("dropout", 0.2), pretrained,
@@ -93,13 +172,18 @@ def build_model(cfg, class_emb=None, pretrained=True):
 if __name__ == "__main__":
     x, emb = torch.randn(2, 3, 224, 224), torch.randn(NUM_LABELS, 768)
     for cfg in [{"model": "zsl", "backbone": "densenet121"}, {"model": "zsl", "backbone": "resnet50"},
+                {"model": "zsl", "fusion": "bilinear", "backbone": "densenet121"},
+                {"model": "zsl", "fusion": "mlp_fusion", "backbone": "densenet121"},
+                {"model": "zsl", "fusion": "cross_attn", "backbone": "densenet121"},
+                {"model": "image_only_seen", "backbone": "densenet121"},
                 {"model": "supervised", "backbone": "densenet121"}]:
         m = build_model(cfg, emb, pretrained=False).eval()
         with torch.no_grad():
             out = m(x)
         assert out.shape == (2, NUM_LABELS), (cfg, out.shape)
         if cfg["model"] == "zsl":
-            assert out.abs().max() <= 1 / 0.07 + 1e-4, "logit harus terbatas |cos|/τ saat b=0"
+            if cfg.get("fusion", "cosine") in ("cosine", "cross_attn"):
+                assert out.abs().max() <= 1 / 0.07 + 1e-4, "logit harus terbatas |cos|/τ saat b=0"
             assert not m.class_emb.requires_grad and "class_emb" not in dict(m.named_parameters())
         print(cfg, tuple(out.shape), f"{sum(p.numel() for p in m.parameters()) / 1e6:.1f}M params")
     from pathlib import Path

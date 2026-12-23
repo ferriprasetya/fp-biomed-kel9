@@ -70,7 +70,8 @@ def main(cfg, out_root, ckpt_dir):
     log(f"{cfg['run_id']} | device {device} amp {amp} | train {len(train_dl.dataset)} val {len(val_dl.dataset)} "
         f"test {len(test_dl.dataset)}")
 
-    class_emb = None if cfg["model"] == "supervised" else torch.load(ROOT / "embeddings" / f"class_emb_{cfg['text']}.pt")
+    class_emb = (None if cfg["model"] in ("supervised", "image_only_seen")
+                 else torch.load(ROOT / "embeddings" / f"class_emb_{cfg['text']}.pt"))
     model = build_model(cfg, class_emb).to(device)
     # supervised (E08) memakai 14 label; ZSL hanya seen (inductive)
     loss_fn = build_loss(cfg["loss"], idx=range(NUM_LABELS)) if cfg["model"] == "supervised" else build_loss(cfg["loss"])
@@ -111,7 +112,8 @@ def main(cfg, out_root, ckpt_dir):
     model.load_state_dict(torch.load(ckpt, map_location=device))
     y_val, s_val = predict(model, val_dl, device, amp)
     y_test, s_test = predict(model, test_dl, device, amp)  # test sekali, dari checkpoint terbaik
-    m = build_metrics(cfg["run_id"], y_val, s_val, y_test, s_test, best_epoch, train_min, cfg["n_boot"])
+    m = build_metrics(cfg["run_id"], y_val, s_val, y_test, s_test, best_epoch, train_min, cfg["n_boot"],
+                      seen_only=(cfg["model"] == "image_only_seen"))
     t = m["test"]
     log(f"best epoch {best_epoch} | val S {m['val']['mAUROC_S']:.4f} | test S {t['mAUROC_S']:.4f} "
         f"U {t['mAUROC_U']:.4f} H {t['H']:.4f} | total {(time.time() - t_start) / 60:.1f} min")

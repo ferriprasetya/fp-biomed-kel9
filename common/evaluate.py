@@ -60,18 +60,29 @@ def paired_bootstrap(y, s_a, s_b, metric="mAUROC_U", n_boot=N_BOOT, seed=42):
             "p_le_0": float(np.nanmean(d <= 0))}
 
 
-def test_metrics(y, s, n_boot=N_BOOT):
+def test_metrics(y, s, n_boot=N_BOOT, seen_only=False):
     auc = per_label(roc_auc_score, y, s)
     S, U, H = core(y, s)
     ci = bootstrap_ci(y, s, n_boot)
+    if seen_only:
+        auc = auc.copy()
+        auc[UNSEEN_IDX] = np.nan
+        U, H = np.nan, np.nan
+        ci = ci.copy()
+        ci[1:] = np.nan
+        zsl_u = np.nan
+        map_val = float(np.nanmean(per_label(average_precision_score, y[:, SEEN_IDX], s[:, SEEN_IDX])))
+    else:
+        zsl_u = float(np.nanmean(per_label(roc_auc_score, y[:, UNSEEN_IDX], zsl_scores(s))))
+        map_val = float(np.nanmean(per_label(average_precision_score, y, s)))
     return {
         "auroc": {l: float(a) for l, a in zip(LABELS, auc)},
         "mAUROC_S": float(S), "mAUROC_U": float(U), "H": float(H),
         "mAUROC_S_ci": ci[0].tolist(), "mAUROC_U_ci": ci[1].tolist(), "H_ci": ci[2].tolist(),
-        "zsl_mAUROC_U": float(np.nanmean(per_label(roc_auc_score, y[:, UNSEEN_IDX], zsl_scores(s)))),
+        "zsl_mAUROC_U": zsl_u,
         "gzsl_at_k": {f"k{k}": topk_prf(y, s, k) for k in (2, 3)},
         "gzsl_at_k_findings": {f"k{k}": topk_prf(y[y.sum(1) > 0], s[y.sum(1) > 0], k) for k in (2, 3)},
-        "mAP": float(np.nanmean(per_label(average_precision_score, y, s))),
+        "mAP": map_val,
     }
 
 
@@ -80,9 +91,11 @@ def val_mauroc_s(y, s):
     return float(np.nanmean(per_label(roc_auc_score, y[:, SEEN_IDX], s[:, SEEN_IDX])))
 
 
-def build_metrics(run_id, y_val, s_val, y_test, s_test, best_epoch=None, train_time_min=0.0, n_boot=N_BOOT):
+def build_metrics(run_id, y_val, s_val, y_test, s_test, best_epoch=None, train_time_min=0.0, n_boot=N_BOOT,
+                  seen_only=False):
     return {"run_id": run_id, "best_epoch": best_epoch, "val": {"mAUROC_S": val_mauroc_s(y_val, s_val)},
-            "test": test_metrics(y_test, s_test, n_boot), "train_time_min": round(float(train_time_min), 2)}
+            "test": test_metrics(y_test, s_test, n_boot, seen_only=seen_only),
+            "train_time_min": round(float(train_time_min), 2)}
 
 
 def save_run(out_dir, config_text, metrics, s_val, s_test, log_text, checkpoint_link):
